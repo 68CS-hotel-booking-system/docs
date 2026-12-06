@@ -1,0 +1,818 @@
+paths:
+  /api/v1/admin/roles:
+    get:
+      operationId: user_list_roles
+      tags:
+      - user
+      summary: Danh sách vai trò
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Quản trị viên đủ điều kiện; tài khoản/vai trò đích tồn tại; cấp vai trò yêu cầu tài khoản đích đủ điều kiện
+        đăng nhập và vai trò đang hoạt động.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_array
+              example:
+                message: Lấy danh sách vai trò thành công.
+                data:
+                - mediaId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      x-source: src/main/java/com/team/hotelbooking/identity/api/controller/AdminRoleController.java:26
+      x-documentation: list-roles.md
+  /api/v1/admin/users:
+    get:
+      operationId: user_list_users
+      tags:
+      - user
+      summary: Danh sách người dùng
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Đăng nhập bằng tài khoản ACTIVE, đã xác minh email và đang có ADMIN trong DB.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_AdminUserResponse
+              example:
+                message: Lấy danh sách người dùng thành công.
+                data:
+                  content:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    fullName: Nguyễn Văn An
+                    email: customer@example.com
+                    phone: '+84901234567'
+                    roles:
+                    - CUSTOMER
+                    status: active
+                    emailVerified: true
+                    createdAt: '2026-12-05T10:00:00Z'
+                    updatedAt: '2026-12-05T10:00:00Z'
+                    version: 0
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+                  first: true
+                  last: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: query
+        name: search
+        required: false
+        schema:
+          type: string
+          maxLength: 255
+          nullable: true
+        example: Minh họa
+      - in: query
+        name: status
+        required: false
+        schema:
+          type: string
+          pattern: active|inactive|pending|banned
+          nullable: true
+        example: active
+      - in: query
+        name: role
+        required: false
+        schema:
+          type: string
+          maxLength: 50
+          nullable: true
+        example: CUSTOMER
+      - in: query
+        name: createdFrom
+        required: false
+        schema:
+          type: string
+          format: date-time
+          nullable: true
+        example: '2026-12-05T10:00:00Z'
+      - in: query
+        name: createdTo
+        required: false
+        schema:
+          type: string
+          format: date-time
+          nullable: true
+        example: '2026-12-31T10:00:00Z'
+      - in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+          pattern: (createdAt|fullName|email),(asc|desc)
+          nullable: true
+        example: createdAt,desc
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+          nullable: true
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+          nullable: true
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/identity/api/controller/AdminUserManagementController.java:51
+      x-documentation: list-users.md
+    post:
+      operationId: user_create_user
+      tags:
+      - user
+      summary: Tạo người dùng (chưa triển khai)
+      description: '**Chưa triển khai nghiệp vụ:** CreateAdminUserService hiện luôn ném NOT_IMPLEMENTED (501). Response
+        201 khai báo ở controller chưa phải hành vi thành công có thể sử dụng.
+
+
+        Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi ở dưới và
+        trong Use Case liên quan.
+
+
+        Endpoint yêu cầu ADMIN; request phải qua kiểm tra dữ liệu của controller.'
+      security:
+      - bearerAuth: []
+      responses:
+        '501':
+          description: Not Implemented
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+              example:
+                type: about:blank
+                title: Not Implemented
+                status: 501
+                detail: Chức năng đang ở dạng template, chưa được triển khai.
+                instance: /api/v1/admin/users
+                code: NOT_IMPLEMENTED
+                traceId: 0123456789abcdef0123456789abcdef
+                errors: []
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/CreateAdminUserRequest
+            example:
+              fullName: Nguyễn Văn An
+              email: customer@example.com
+              phone: '+84901234567'
+              roles:
+              - CUSTOMER
+      x-source: src/main/java/com/team/hotelbooking/identity/api/controller/AdminUserManagementController.java:74
+      x-documentation: create-user.md
+  /api/v1/admin/users/{userId}/status:
+    put:
+      operationId: user_update_status
+      tags:
+      - user
+      summary: Cập nhật trạng thái người dùng
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Quản trị viên đủ điều kiện; tài khoản đích tồn tại và có expectedVersion hiện tại.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_AdminUserResponse
+              example:
+                message: Cập nhật trạng thái tài khoản thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  fullName: Nguyễn Văn An
+                  email: customer@example.com
+                  phone: '+84901234567'
+                  roles:
+                  - CUSTOMER
+                  status: active
+                  emailVerified: true
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+                  version: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: userId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/UpdateUserStatusRequest
+            example:
+              status: active
+              reason: Lý do thao tác minh họa.
+              expectedVersion: 0
+      x-source: src/main/java/com/team/hotelbooking/identity/api/controller/AdminUserManagementController.java:94
+      x-documentation: update-status.md
+  /api/v1/admin/users/{userId}/email-verification-requests:
+    post:
+      operationId: user_resend_verification_email
+      tags:
+      - user
+      summary: Gửi lại email xác minh
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Quản trị viên đủ điều kiện; tài khoản đích tồn tại, PENDING, chưa xác minh và đã qua cooldown.'
+      security:
+      - bearerAuth: []
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_ResendUserVerificationEmailResponse
+              example:
+                message: Đã tiếp nhận yêu cầu gửi lại email xác minh.
+                data:
+                  accepted: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: userId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/identity/api/controller/AdminUserManagementController.java:116
+      x-documentation: resend-verification-email.md
+  /api/v1/admin/users/{userId}/roles:
+    get:
+      operationId: user_get_user_roles
+      tags:
+      - user
+      summary: Vai trò của người dùng
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Quản trị viên đủ điều kiện; tài khoản/vai trò đích tồn tại; cấp vai trò yêu cầu tài khoản đích đủ điều kiện
+        đăng nhập và vai trò đang hoạt động.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_UserRolesResponse
+              example:
+                message: Lấy vai trò của tài khoản thành công.
+                data:
+                  userId: 11111111-1111-4111-8111-111111111111
+                  roles:
+                  - CUSTOMER
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: userId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/identity/api/controller/AdminUserRoleController.java:36
+      x-documentation: get-user-roles.md
+  /api/v1/admin/users/{userId}/roles/{roleId}:
+    put:
+      operationId: user_grant_role
+      tags:
+      - user
+      summary: Cấp vai trò
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Quản trị viên đủ điều kiện; tài khoản/vai trò đích tồn tại; cấp vai trò yêu cầu tài khoản đích đủ điều kiện
+        đăng nhập và vai trò đang hoạt động.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_UserRolesResponse
+              example:
+                message: Cấp quyền thành công.
+                data:
+                  userId: 11111111-1111-4111-8111-111111111111
+                  roles:
+                  - CUSTOMER
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: userId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: roleId
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+        example: 1
+      x-source: src/main/java/com/team/hotelbooking/identity/api/controller/AdminUserRoleController.java:50
+      x-documentation: grant-role.md
+    delete:
+      operationId: user_revoke_role
+      tags:
+      - user
+      summary: Thu hồi vai trò
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Quản trị viên đủ điều kiện; tài khoản/vai trò đích tồn tại; cấp vai trò yêu cầu tài khoản đích đủ điều kiện
+        đăng nhập và vai trò đang hoạt động.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_UserRolesResponse
+              example:
+                message: Thu hồi quyền thành công.
+                data:
+                  userId: 11111111-1111-4111-8111-111111111111
+                  roles:
+                  - CUSTOMER
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: userId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: roleId
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+        example: 1
+      x-source: src/main/java/com/team/hotelbooking/identity/api/controller/AdminUserRoleController.java:67
+      x-documentation: revoke-role.md
+  /api/v1/users/me:
+    put:
+      operationId: user_update_profile
+      tags:
+      - user
+      summary: Cập nhật hồ sơ cá nhân
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Có phiên xác thực hợp lệ; tài khoản được phép truy cập; khi cập nhật có expectedVersion hiện tại.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_CurrentUserResponse
+              example:
+                message: Cập nhật hồ sơ thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  email: customer@example.com
+                  fullName: Nguyễn Văn An
+                  phone: '+84901234567'
+                  status: active
+                  emailVerified: true
+                  roles:
+                  - CUSTOMER
+                  version: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/UpdateProfileRequest
+            example:
+              fullName: Nguyễn Văn An
+              phone: '+84901234567'
+              expectedVersion: 0
+      x-source: src/main/java/com/team/hotelbooking/identity/api/controller/UserController.java:37
+      x-documentation: update-profile.md
+    get:
+      operationId: user_get_current_user
+      tags:
+      - user
+      summary: Hồ sơ người dùng hiện tại
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Có phiên xác thực hợp lệ; tài khoản được phép truy cập; khi cập nhật có expectedVersion hiện tại.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_CurrentUserResponse
+              example:
+                message: Lấy thông tin tài khoản thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  email: customer@example.com
+                  fullName: Nguyễn Văn An
+                  phone: '+84901234567'
+                  status: active
+                  emailVerified: true
+                  roles:
+                  - CUSTOMER
+                  version: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      x-source: src/main/java/com/team/hotelbooking/identity/api/controller/UserController.java:52
+      x-documentation: get-current-user.md
+  /api/v1/users/me/password:
+    post:
+      operationId: user_change_password
+      tags:
+      - user
+      summary: Đổi mật khẩu
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Có phiên xác thực hợp lệ; biết mật khẩu hiện tại; tài khoản không bị khóa.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_ChangePasswordResponse
+              example:
+                message: Đổi mật khẩu thành công. Vui lòng đăng nhập lại.
+                data:
+                  changed: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/ChangePasswordRequest
+            example:
+              currentPassword: DemoPass123
+              newPassword: NewDemoPass123
+      x-source: src/main/java/com/team/hotelbooking/identity/api/controller/UserController.java:66
+      x-documentation: change-password.md

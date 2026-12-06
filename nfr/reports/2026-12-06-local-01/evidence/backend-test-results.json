@@ -1,0 +1,5567 @@
+[
+  {
+    "name": "com.team.hotelbooking.AmenityCatalogIntegrationTests",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 20.67,
+    "cases": [
+      {
+        "seconds": "0.471",
+        "classname": "POST /api/v1/amenities",
+        "name": "shouldRejectRequestWhenNoTokenIsProvided"
+      },
+      {
+        "seconds": "0.176",
+        "classname": "GET /api/v1/amenities",
+        "name": "shouldRejectRequestWhenCategoryIsLowercase"
+      },
+      {
+        "seconds": "0.181",
+        "classname": "GET /api/v1/amenities",
+        "name": "shouldReturnOnlyRoomAmenitiesWhenCategoryIsRoom"
+      },
+      {
+        "seconds": "0.019",
+        "classname": "GET /api/v1/amenities",
+        "name": "shouldReturnSeededAmenitiesInDatabaseOrderWhenRequestHasNoToken"
+      },
+      {
+        "seconds": "0.01",
+        "classname": "GET /api/v1/amenities",
+        "name": "shouldRejectRequestWhenBearerTokenIsInvalid"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "GET /api/v1/amenities",
+        "name": "shouldReturnOnlyHotelAmenitiesWhenCategoryIsHotel"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.booking.api.controller.BookingControllerResponseTests",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.909,
+    "cases": [
+      {
+        "seconds": "0.603",
+        "classname": "POST /api/v1/bookings",
+        "name": "shouldReturn409WhenPriceChanged"
+      },
+      {
+        "seconds": "0.076",
+        "classname": "POST /api/v1/bookings",
+        "name": "shouldReturn201WhenBookingCreated"
+      },
+      {
+        "seconds": "0.042",
+        "classname": "POST /api/v1/bookings",
+        "name": "shouldReturn400WhenIdempotencyKeyHeaderIsBlankOrInvalid"
+      },
+      {
+        "seconds": "0.035",
+        "classname": "POST /api/v1/bookings",
+        "name": "shouldReturn409WhenIdempotencyKeyConflicts"
+      },
+      {
+        "seconds": "0.045",
+        "classname": "POST /api/v1/bookings",
+        "name": "shouldForwardValidIdempotencyKeyHeader"
+      },
+      {
+        "seconds": "0.027",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/bookings & GET /api/v1/management/hotels/{hotelId}/bookings/{bookingId}",
+        "name": "shouldReturnHotelBookingDetail"
+      },
+      {
+        "seconds": "0.021",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/bookings & GET /api/v1/management/hotels/{hotelId}/bookings/{bookingId}",
+        "name": "shouldReturnPaginatedHotelBookings"
+      },
+      {
+        "seconds": "0.024",
+        "classname": "GET /api/v1/bookings & GET /api/v1/bookings/{bookingId}",
+        "name": "shouldReturnCustomerBookingDetail"
+      },
+      {
+        "seconds": "0.017",
+        "classname": "GET /api/v1/bookings & GET /api/v1/bookings/{bookingId}",
+        "name": "shouldReturnPaginatedCustomerBookings"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.booking.application.usecase.impl.BookingServicesTests",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.444,
+    "cases": [
+      {
+        "seconds": "0.383",
+        "classname": "Truy vấn danh sách và chi tiết đơn đặt phòng",
+        "name": "shouldReturnManagementBookingsWhenActorOwnsHotel"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "Truy vấn danh sách và chi tiết đơn đặt phòng",
+        "name": "shouldReturnCustomerBookingsAndDetailWhenOwnedByCustomer"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "CreateBookingUseCase.execute",
+        "name": "shouldRejectWhenQuotedTotalAmountDiffersFromRecalculatedTotal"
+      },
+      {
+        "seconds": "0.006",
+        "classname": "CreateBookingUseCase.execute",
+        "name": "shouldThrowConflictWhenReplayedWithMismatchedPayload"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "CreateBookingUseCase.execute",
+        "name": "shouldMatchIdempotentReplayWhenItemsReorderedAndExpectedTimesNull"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "CreateBookingUseCase.execute",
+        "name": "shouldRejectWhenCustomerEmailNotVerified"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "CreateBookingUseCase.execute",
+        "name": "shouldCreateBookingWithBookerGuestAndPricingSnapshots"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "CreateBookingUseCase.execute",
+        "name": "shouldReturnSameBookingAndReserveOnceWhenReplayedWithSameIdempotencyKey"
+      },
+      {
+        "seconds": "0.006",
+        "classname": "CreateBookingUseCase.execute",
+        "name": "shouldRecoverCleanlyOnConcurrentUniqueConstraintRace"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.booking.application.usecase.impl.ExpirePendingBookingsServiceTests",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.425,
+    "cases": [
+      {
+        "seconds": "0.412",
+        "classname": "com.team.hotelbooking.booking.application.usecase.impl.ExpirePendingBookingsServiceTests",
+        "name": "shouldExpireOverduePendingBookingAndReleaseInventory"
+      },
+      {
+        "seconds": "0.009",
+        "classname": "com.team.hotelbooking.booking.application.usecase.impl.ExpirePendingBookingsServiceTests",
+        "name": "shouldSkipWhenNotExpiredOrSucceededPaymentExists"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.booking.complaint.application.usecase.impl.SubmitComplaintServiceTests",
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.185,
+    "cases": [
+      {
+        "seconds": "0.07",
+        "classname": "SubmitComplaintUseCase.execute",
+        "name": "shouldRejectWhenBookingPendingPayment"
+      },
+      {
+        "seconds": "0.005",
+        "classname": "SubmitComplaintUseCase.execute",
+        "name": "shouldRejectWithOpenIdWhenConcurrentRequestInsertedFirst"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "SubmitComplaintUseCase.execute",
+        "name": "shouldThrowBookingNotFoundWhenNotOwnedByCaller"
+      },
+      {
+        "seconds": "0.016",
+        "classname": "SubmitComplaintUseCase.execute",
+        "name": "shouldCreateOpenComplaintWhenBookingStatusAllowed(Status)[1]"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "SubmitComplaintUseCase.execute",
+        "name": "shouldCreateOpenComplaintWhenBookingStatusAllowed(Status)[2]"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "SubmitComplaintUseCase.execute",
+        "name": "shouldCreateOpenComplaintWhenBookingStatusAllowed(Status)[3]"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "SubmitComplaintUseCase.execute",
+        "name": "shouldCreateOpenComplaintWhenBookingStatusAllowed(Status)[4]"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "SubmitComplaintUseCase.execute",
+        "name": "shouldCreateOpenComplaintWhenBookingStatusAllowed(Status)[5]"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "SubmitComplaintUseCase.execute",
+        "name": "shouldCreateOpenComplaintWhenBookingStatusAllowed(Status)[6]"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "SubmitComplaintUseCase.execute",
+        "name": "shouldCreateOpenComplaintWhenPendingBookingHoldExpired"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "SubmitComplaintUseCase.execute",
+        "name": "shouldRejectWithOpenIdWhenComplaintAlreadyOpen"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.booking.complaint.domain.model.ComplaintTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.013,
+    "cases": [
+      {
+        "seconds": "0.003",
+        "classname": "Complaint.submit",
+        "name": "shouldRequireTwentyCharactersWhenCategoryIsOther"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "Complaint.submit",
+        "name": "shouldCreateOpenComplaintWithTrimmedContent"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Complaint.submit",
+        "name": "shouldRejectBlankTooLongOrMissingCategory"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.BookingCancellationIntegrationTests",
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 10.99,
+    "cases": [
+      {
+        "seconds": "0.669",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "manualRefundRequiresActualAdminAndReferenceAndRecordsHistoryAndNetCash"
+      },
+      {
+        "seconds": "0.114",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "shouldNeverReleaseInventoryOfAConcurrentSuccessfulConfirmation"
+      },
+      {
+        "seconds": "0.112",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "shouldSerializeTwoConcurrentCancellationRequests"
+      },
+      {
+        "seconds": "0.166",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "shouldRejectPaidStatesAndSucceededPaymentWithoutReleasingInventory"
+      },
+      {
+        "seconds": "0.134",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "shouldRollBackInventoryReleaseIfStatusWriteFails"
+      },
+      {
+        "seconds": "0.271",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "refundReadScopeMustHideOtherCustomersAndOtherOwnersEvenOnInactiveHotel"
+      },
+      {
+        "seconds": "0.144",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "processingMustBeAtomicAndRejectCompetingAdmins"
+      },
+      {
+        "seconds": "0.124",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "twoPaidCancellationsShouldCreateOnlyOneRefundAndHistory"
+      },
+      {
+        "seconds": "0.567",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "moderatePolicyShouldRefund100Then50Then0AcrossTiersAndUpdateFinanceDashboard"
+      },
+      {
+        "seconds": "0.128",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "shouldCancelReleaseInventoryAndReplayWithoutDuplicatingHistory"
+      },
+      {
+        "seconds": "0.109",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "shouldAllowCancellingPendingBookingWithPendingPaymentTransactionAndReleaseInventory"
+      },
+      {
+        "seconds": "0.321",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "settlementReferenceMustBeUniqueIgnoringCase"
+      },
+      {
+        "seconds": "0.143",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "paidCancellationMustRollbackRefundAndInventoryWhenBookingWriteFails"
+      },
+      {
+        "seconds": "0.256",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "changingHotelPolicyMustNotAffectExistingBookingsAndStaleTierQuoteMustConflict"
+      },
+      {
+        "seconds": "0.093",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "shouldExpireAtExactDeadlineAndReleaseHold"
+      },
+      {
+        "seconds": "0.196",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "paidCancellationShouldQuoteRefundReleaseAssignedRoomAndPreserveCommission"
+      },
+      {
+        "seconds": "0.077",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "shouldHideOtherCustomersBookingAndRequireAuthentication"
+      },
+      {
+        "seconds": "0.147",
+        "classname": "Hủy đơn và hoàn tiền an toàn",
+        "name": "cancellationCutoffMustUseVietnamTimeAndRejectCheckInAndStaleQuote"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.BookingRoleAccessIntegrationTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.137,
+    "cases": [
+      {
+        "seconds": "0.04",
+        "classname": "Tách tài khoản quản trị khỏi đặt phòng cá nhân",
+        "name": "shouldRejectAdminEvenWhenAccountAlsoHasCustomerRole"
+      },
+      {
+        "seconds": "0.025",
+        "classname": "Tách tài khoản quản trị khỏi đặt phòng cá nhân",
+        "name": "shouldRejectAdminUsingAuthoritativeAccountRolesEvenIfJwtOmitsAdmin"
+      },
+      {
+        "seconds": "0.042",
+        "classname": "Tách tài khoản quản trị khỏi đặt phòng cá nhân",
+        "name": "shouldKeepNonAdminAccountsOnTheNormalHotelValidationPath"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.CityCatalogIntegrationTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.144,
+    "cases": [
+      {
+        "seconds": "0.01",
+        "classname": "POST /api/v1/cities",
+        "name": "shouldRejectRequestWhenNoTokenIsProvided"
+      },
+      {
+        "seconds": "0.009",
+        "classname": "GET /api/v1/cities",
+        "name": "shouldRejectRequestWhenBearerTokenIsInvalid"
+      },
+      {
+        "seconds": "0.029",
+        "classname": "GET /api/v1/cities",
+        "name": "shouldReturnSeededCitiesInDatabaseOrderWhenRequestHasNoToken"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.ComplaintHandlingIntegrationTests",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.733,
+    "cases": [
+      {
+        "seconds": "0.114",
+        "classname": "Xử lý khiếu nại: phạm vi, lịch sử, cạnh tranh cập nhật và rollback",
+        "name": "shouldRejectCustomersStaffAndStaleRoles"
+      },
+      {
+        "seconds": "0.112",
+        "classname": "Xử lý khiếu nại: phạm vi, lịch sử, cạnh tranh cập nhật và rollback",
+        "name": "shouldScopeListDetailsAndActions"
+      },
+      {
+        "seconds": "0.122",
+        "classname": "Xử lý khiếu nại: phạm vi, lịch sử, cạnh tranh cập nhật và rollback",
+        "name": "shouldPersistLifecycleAndCustomerVisibleHistory"
+      },
+      {
+        "seconds": "0.051",
+        "classname": "Xử lý khiếu nại: phạm vi, lịch sử, cạnh tranh cập nhật và rollback",
+        "name": "shouldSerializeCompetingActionsByVersion"
+      },
+      {
+        "seconds": "0.074",
+        "classname": "Xử lý khiếu nại: phạm vi, lịch sử, cạnh tranh cập nhật và rollback",
+        "name": "shouldRollbackWhenHistoryInsertFails"
+      },
+      {
+        "seconds": "0.091",
+        "classname": "Xử lý khiếu nại: phạm vi, lịch sử, cạnh tranh cập nhật và rollback",
+        "name": "shouldSearchAndPaginateWithoutWildcardLeakage"
+      },
+      {
+        "seconds": "0.091",
+        "classname": "Xử lý khiếu nại: phạm vi, lịch sử, cạnh tranh cập nhật và rollback",
+        "name": "shouldValidateTransitionsAndVersions"
+      },
+      {
+        "seconds": "0.042",
+        "classname": "Xử lý khiếu nại: phạm vi, lịch sử, cạnh tranh cập nhật và rollback",
+        "name": "shouldFollowCurrentHotelOwnership"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.ComplaintIntegrationTests",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.497,
+    "cases": [
+      {
+        "seconds": "0.103",
+        "classname": "GET /api/v1/me/complaints và /{complaintId}",
+        "name": "shouldListAndShowOnlyOwnComplaints"
+      },
+      {
+        "seconds": "0.109",
+        "classname": "POST /api/v1/bookings/{bookingId}/complaints",
+        "name": "shouldAcceptEveryStatusExceptPendingPayment"
+      },
+      {
+        "seconds": "0.037",
+        "classname": "POST /api/v1/bookings/{bookingId}/complaints",
+        "name": "shouldReturnBadRequestWhenBodyInvalid"
+      },
+      {
+        "seconds": "0.025",
+        "classname": "POST /api/v1/bookings/{bookingId}/complaints",
+        "name": "shouldRejectPendingPaymentBooking"
+      },
+      {
+        "seconds": "0.079",
+        "classname": "POST /api/v1/bookings/{bookingId}/complaints",
+        "name": "shouldRejectSecondOpenComplaintUntilFirstClosed"
+      },
+      {
+        "seconds": "0.04",
+        "classname": "POST /api/v1/bookings/{bookingId}/complaints",
+        "name": "shouldHideOtherCustomersBookingAndRequireLogin"
+      },
+      {
+        "seconds": "0.036",
+        "classname": "POST /api/v1/bookings/{bookingId}/complaints",
+        "name": "shouldAcceptExactlyOneWhenTwoSubmissionsRace"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.ContractCommissionIntegrationTests",
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1.957,
+    "cases": [
+      {
+        "seconds": "0.253",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldHideOnlyHotelsWithoutEffectiveContractAndKeepDirectLinkInformative"
+      },
+      {
+        "seconds": "0.375",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldRetainRevenueForTheContractOwnerWhenHotelOwnershipChanges"
+      },
+      {
+        "seconds": "0.044",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldRejectMismatchedOwnerAndNonFixedBasis"
+      },
+      {
+        "seconds": "0.053",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldAuthorizeFinanceAgainstCurrentAccountStateInsteadOfJwtAlone"
+      },
+      {
+        "seconds": "0.025",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldRejectAdminOnIdempotentBookingCreation"
+      },
+      {
+        "seconds": "0.073",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldCalculateDiscountedRoomCommissionAndLeaveSurchargesToOwner"
+      },
+      {
+        "seconds": "0.211",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldReportOnlyCompletedCommissionAndScopeOwnerData"
+      },
+      {
+        "seconds": "0.198",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldSeparateCollectedPaymentsFromRevenueUntilCheckout"
+      },
+      {
+        "seconds": "0.102",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldStoreCommissionWithoutExposingItToCustomerAndKeepItAfterExpiry"
+      },
+      {
+        "seconds": "0.087",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldReplayBookingWithoutRecapturingCommissionAfterContractExpiry"
+      },
+      {
+        "seconds": "0.039",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldRestrictRenewalAndRejectOverlappingDates"
+      },
+      {
+        "seconds": "0.099",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldKeepExistingBookingPayableWithinHoldAfterContractExpires"
+      },
+      {
+        "seconds": "0.067",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldKeepLegacyCompletedRevenueAndFlagMissingCommission"
+      },
+      {
+        "seconds": "0.047",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldDeriveExpiredStatusAndLeaveHotelStateActive"
+      },
+      {
+        "seconds": "0.13",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldReportTheCapturedRatesSeparatelyAfterRenewal"
+      },
+      {
+        "seconds": "0.042",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldRenewWithoutEditingOldTermsAndKeepContinuousSalesAtBoundary"
+      },
+      {
+        "seconds": "0.059",
+        "classname": "Hợp đồng mở bán, gia hạn và snapshot hoa hồng",
+        "name": "shouldCreateOneCommissionSnapshotForConcurrentIdempotentRequests"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.ContractLifecycleIntegrationTests",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.572,
+    "cases": [
+      {
+        "seconds": "0.054",
+        "classname": "ContractDirectory.findEffective",
+        "name": "shouldReturnSnapshotOnlyInsideActivePeriod"
+      },
+      {
+        "seconds": "0.044",
+        "classname": "POST .../contracts/{contractId}/activate và /terminate",
+        "name": "shouldAllowAdjacentPeriodsWhenActivating"
+      },
+      {
+        "seconds": "0.02",
+        "classname": "POST .../contracts/{contractId}/activate và /terminate",
+        "name": "shouldReturnNotFoundWhenContractIdUnknownForHotel"
+      },
+      {
+        "seconds": "0.062",
+        "classname": "POST .../contracts/{contractId}/activate và /terminate",
+        "name": "shouldActivateTerminateAndActivateReplacement"
+      },
+      {
+        "seconds": "0.059",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/contracts",
+        "name": "shouldGenerateUniqueCodesConcurrentlyAndPreserveExistingCodes"
+      },
+      {
+        "seconds": "0.022",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/contracts",
+        "name": "shouldForbidNonAdminWithoutWriting"
+      },
+      {
+        "seconds": "0.031",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/contracts",
+        "name": "shouldInitializeSequenceAfterLegacyCodes"
+      },
+      {
+        "seconds": "0.032",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/contracts",
+        "name": "shouldRejectOverlappingActiveCreation"
+      },
+      {
+        "seconds": "0.027",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/contracts",
+        "name": "shouldCreateWithAdminAsCreatorWhenActorIsAdmin"
+      },
+      {
+        "seconds": "0.02",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/contracts",
+        "name": "shouldRejectClientSuppliedContractCode"
+      },
+      {
+        "seconds": "0.016",
+        "classname": "Đồng thời và ràng buộc DB",
+        "name": "shouldRejectOverlappingActiveRowsAtDatabaseLevel"
+      },
+      {
+        "seconds": "0.024",
+        "classname": "Đồng thời và ràng buộc DB",
+        "name": "shouldActivateExactlyOneWhenTwoOverlappingActivationsRace"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.CustomerDirectoryIntegrationTests",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.391,
+    "cases": [
+      {
+        "seconds": "0.047",
+        "classname": "Khách hàng theo quan hệ nghiệp vụ của admin và owner",
+        "name": "shouldScopeContactsAndStatisticsToHotelsOwnedByTheActor"
+      },
+      {
+        "seconds": "0.028",
+        "classname": "Khách hàng theo quan hệ nghiệp vụ của admin và owner",
+        "name": "shouldBackfillOnlyKnownActivationStatesWhenMigratingLegacyContracts"
+      },
+      {
+        "seconds": "0.059",
+        "classname": "Khách hàng theo quan hệ nghiệp vụ của admin và owner",
+        "name": "shouldKeepActivatedExpiredAndTerminatedPartnersButExcludeDraftsAndUnknownHistory"
+      },
+      {
+        "seconds": "0.041",
+        "classname": "Khách hàng theo quan hệ nghiệp vụ của admin và owner",
+        "name": "shouldEnforceRoleAndAccountStatusInBothDirectories"
+      },
+      {
+        "seconds": "0.059",
+        "classname": "Khách hàng theo quan hệ nghiệp vụ của admin và owner",
+        "name": "shouldPaginateDistinctBookersAndTreatSearchWildcardsAsLiteralText"
+      },
+      {
+        "seconds": "0.051",
+        "classname": "Khách hàng theo quan hệ nghiệp vụ của admin và owner",
+        "name": "shouldSearchAndPaginatePartnerProfilesOnTheServer"
+      },
+      {
+        "seconds": "0.021",
+        "classname": "Khách hàng theo quan hệ nghiệp vụ của admin và owner",
+        "name": "shouldPreserveActivationEvidenceWhenTerminatingAndRejectClearingTheFlag"
+      },
+      {
+        "seconds": "0.058",
+        "classname": "Khách hàng theo quan hệ nghiệp vụ của admin và owner",
+        "name": "shouldRejectInvalidQueriesAndReturnEmptyPagesWithoutUnrelatedContacts"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.DemoSeedExclusionIntegrationTests",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 5.205,
+    "cases": [
+      {
+        "seconds": "0.009",
+        "classname": "Flyway ở profile test",
+        "name": "shouldHaveNoDemoRowsWhenProfileIsTest"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "Flyway ở profile test",
+        "name": "shouldNotApplyDemoSeedMigrationWhenProfileIsTest"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.FinanceContractAccessIntegrationTests",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.239,
+    "cases": [
+      {
+        "seconds": "0.031",
+        "classname": "Hợp đồng chỉ dành cho admin hoặc chủ khách sạn; API cấp quyền cũ đã gỡ",
+        "name": "shouldDenyUnrelatedOwnerWithLegacyGrant"
+      },
+      {
+        "seconds": "0.029",
+        "classname": "Hợp đồng chỉ dành cho admin hoặc chủ khách sạn; API cấp quyền cũ đã gỡ",
+        "name": "shouldRemoveLegacyFinancialAccessEndpoints"
+      },
+      {
+        "seconds": "0.036",
+        "classname": "GET /api/v1/finance/hotels/{hotelId}/contracts",
+        "name": "shouldReturnContractsWhenActorIsHotelOwner"
+      },
+      {
+        "seconds": "0.023",
+        "classname": "GET /api/v1/finance/hotels/{hotelId}/contracts",
+        "name": "shouldReturnForbiddenEvenWhenActorHasLegacyFinancialGrant"
+      },
+      {
+        "seconds": "0.02",
+        "classname": "GET /api/v1/finance/hotels/{hotelId}/contracts",
+        "name": "shouldReturnNotFoundWhenHotelDoesNotExist"
+      },
+      {
+        "seconds": "0.021",
+        "classname": "GET /api/v1/finance/hotels/{hotelId}/contracts",
+        "name": "shouldReturnForbiddenWhenActorIsCustomerWithoutFinancialAccess"
+      },
+      {
+        "seconds": "0.02",
+        "classname": "GET /api/v1/finance/hotels/{hotelId}/contracts",
+        "name": "shouldReturnForbiddenWhenFinancialAccessIsRevoked"
+      },
+      {
+        "seconds": "0.023",
+        "classname": "GET /api/v1/finance/hotels/{hotelId}/contracts",
+        "name": "shouldReturnContractsWhenActorIsAdmin"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.GetOperationsReportServiceTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.076,
+    "cases": [
+      {
+        "seconds": "0.076",
+        "classname": "GetOperationsReportService unit tests",
+        "name": "rejectsInvalidDatesForeignHotelAndUnauthorizedCustomer"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "GetOperationsReportService unit tests",
+        "name": "returnsEmptyMonthSeriesWhenOwnerHasNoHotels"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "GetOperationsReportService unit tests",
+        "name": "calculatesOccupancyAdrAndRevparAccurately"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.GoogleAuthIntegrationTests",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 6.004,
+    "cases": [
+      {
+        "seconds": "0.362",
+        "classname": "com.team.hotelbooking.GoogleAuthIntegrationTests",
+        "name": "createsAndReusesGoogleAccountAndIssuesTheNormalSessionCookies"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.GuestReviewIntegrationTests",
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1.02,
+    "cases": [
+      {
+        "seconds": "0.202",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "ownerCanReplyAndEditWithVersionWithoutChangingGuestContent"
+      },
+      {
+        "seconds": "0.066",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "managementReplyFiltersAreServerSide"
+      },
+      {
+        "seconds": "0.127",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "otherBookingStatesCannotReviewAndUnauthenticatedCannotSubmit"
+      },
+      {
+        "seconds": "0.034",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "emptySummaryAndPaginationValidation"
+      },
+      {
+        "seconds": "0.029",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "guestFieldsAreImmutableAndReplyValidationDoesNotMutateReview"
+      },
+      {
+        "seconds": "0.046",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "hotelTransferMovesReplyPermissionToNewOwner"
+      },
+      {
+        "seconds": "0.028",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "simultaneousSubmissionsCreateOneReview"
+      },
+      {
+        "seconds": "0.067",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "ownerScopeAndActualRolesCannotBeForgedAndAdminIsReadOnly"
+      },
+      {
+        "seconds": "0.045",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "ownershipAndActualAccountStateAreChecked"
+      },
+      {
+        "seconds": "0.092",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "publicSummaryUsesAllReviewsWhilePageFiltersAndRoundsMeanOnce"
+      },
+      {
+        "seconds": "0.052",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "inactiveHotelReviewsStayPrivateButOwnerCanStillRespond"
+      },
+      {
+        "seconds": "0.065",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "completedCustomerCanReviewOnceAndPublicResponseProtectsPrivateData"
+      },
+      {
+        "seconds": "0.042",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "simultaneousRepliesRejectLostUpdate"
+      },
+      {
+        "seconds": "0.084",
+        "classname": "Đánh giá của khách đã hoàn thành lưu trú",
+        "name": "validatesIntegerStarsTextAndUnknownFields"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.api.controller.AdminHotelControllerResponseTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.222,
+    "cases": [
+      {
+        "seconds": "0.195",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/approve",
+        "name": "shouldReturnActiveHotelWhenApproving"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/approve",
+        "name": "shouldReturnBadRequestWhenHotelIsNotDraft"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/approve",
+        "name": "shouldReturnUnprocessableWithEveryReasonWhenHotelIsNotReady"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.api.controller.AmenityControllerResponseTests",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.119,
+    "cases": [
+      {
+        "seconds": "0.094",
+        "classname": "GET /api/v1/amenities",
+        "name": "shouldPassCategoryToUseCaseWhenCategoryIsProvided"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "GET /api/v1/amenities",
+        "name": "shouldReturnEmptyArrayWhenNoAmenityExists"
+      },
+      {
+        "seconds": "0.005",
+        "classname": "GET /api/v1/amenities",
+        "name": "shouldReturnProblemDetailWhenCategoryIsInvalid"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "GET /api/v1/amenities",
+        "name": "shouldReturnAllAmenitiesWhenCategoryIsMissing"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.api.controller.CityControllerResponseTests",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.113,
+    "cases": [
+      {
+        "seconds": "0.105",
+        "classname": "GET /api/v1/cities",
+        "name": "shouldReturnEmptyArrayWhenNoCityExists"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "GET /api/v1/cities",
+        "name": "shouldReturnCitiesInUseCaseOrderWhenCitiesExist"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.api.controller.HotelStatusControllerResponseTests",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.502,
+    "cases": [
+      {
+        "seconds": "0.422",
+        "classname": "POST /api/v1/management/hotels/{hotelId}/suspend và /resume",
+        "name": "shouldReturnConflictWithLockedCodeWhenManagerResumesLockedHotel"
+      },
+      {
+        "seconds": "0.015",
+        "classname": "POST /api/v1/management/hotels/{hotelId}/suspend và /resume",
+        "name": "shouldPassActorAndNonAdminFlagWhenOwnerSuspends"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "POST /api/v1/management/hotels/{hotelId}/suspend và /resume",
+        "name": "shouldReturnBadRequestWhenReasonIsLongerThanLimit"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/lock và /unlock",
+        "name": "shouldPassTrimmedReasonToUseCaseWhenLocking"
+      },
+      {
+        "seconds": "0.012",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/lock và /unlock",
+        "name": "shouldReturnBadRequestWithoutCallingUseCaseWhenLockReasonIsBlank"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/lock và /unlock",
+        "name": "shouldReturnSuspendedHotelWhenUnlocking"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/lock và /unlock",
+        "name": "shouldReturnBadRequestWhenUnlockBodyIsMissing"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.api.controller.ManagementAmenityControllerResponseTests",
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.378,
+    "cases": [
+      {
+        "seconds": "0.207",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/amenities",
+        "name": "shouldReturnAssignedAmenitiesWhenListIsReplaced"
+      },
+      {
+        "seconds": "0.019",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnAssignedAmenitiesWhenListIsReplaced"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/amenities",
+        "name": "shouldReturnNotFoundWhenRoomTypeIsNotInHotel"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/amenities",
+        "name": "shouldReturnBadRequestWhenRoomTypeIdIsNotUuid"
+      },
+      {
+        "seconds": "0.021",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnBadRequestWhenAmenityIdIsNotUuid"
+      },
+      {
+        "seconds": "0.022",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldPassAdminFlagFromPrincipalWhenActorHasAdminRole"
+      },
+      {
+        "seconds": "0.015",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnNotFoundWhenAmenityDoesNotExist"
+      },
+      {
+        "seconds": "0.012",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnBadRequestWhenAmenityCategoryIsWrong"
+      },
+      {
+        "seconds": "0.015",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnEmptyArrayWhenAllAmenitiesAreRemoved"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnForbiddenWhenActorIsReceptionistOfHotel"
+      },
+      {
+        "seconds": "0.009",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnValidationProblemWithoutCallingUseCaseWhenAmenityIdsAreMissing"
+      },
+      {
+        "seconds": "0.012",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnValidationProblemWhenAmenityIdIsNull"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.api.controller.ManagementHotelControllerResponseTests",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.548,
+    "cases": [
+      {
+        "seconds": "0.355",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnValidationProblemWhenStarRatingIsOutOfRange"
+      },
+      {
+        "seconds": "0.022",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldPassAdminFlagFromPrincipalWhenActorHasAdminRole"
+      },
+      {
+        "seconds": "0.017",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnConflictWhenVersionIsStale"
+      },
+      {
+        "seconds": "0.029",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnUpdatedHotelWithNewVersionWhenRequestIsValid"
+      },
+      {
+        "seconds": "0.017",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnValidationProblemWithoutCallingUseCaseWhenVersionIsMissing"
+      },
+      {
+        "seconds": "0.015",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnValidationProblemWhenLatitudeIsOutOfRange"
+      },
+      {
+        "seconds": "0.028",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnForbiddenWhenActorIsReceptionistOfHotel"
+      },
+      {
+        "seconds": "0.025",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnValidationProblemInsteadOfClearingWhenDescriptionIsEmpty"
+      },
+      {
+        "seconds": "0.017",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnValidationProblemInsteadOfClearingWhenNameIsBlank"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnBadRequestWhenNoFieldIsProvided"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.api.controller.ManagementRoomControllerResponseTests",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.208,
+    "cases": [
+      {
+        "seconds": "0.184",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldPassRoomTypeFilterAndPaginationWhenProvided"
+      },
+      {
+        "seconds": "0.006",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldReturnBadRequestWhenRoomTypeIdIsNotUuid"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldReturnPagedRoomsWithDefaultPaginationWhenNoQueryIsProvided"
+      },
+      {
+        "seconds": "0.005",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldReturnBadRequestWhenPageSizeExceedsLimit"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.api.controller.ManagementRoomControllerTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.085,
+    "cases": [
+      {
+        "seconds": "0.014",
+        "classname": "Người gọi lấy từ principal khi PATCH phòng",
+        "name": "shouldPassNonAdminFlagWhenPrincipalIsHotelOwner"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "Người gọi lấy từ principal khi PATCH phòng",
+        "name": "shouldPassActorAndAdminFlagFromPrincipalWhenUpdatingRoom"
+      },
+      {
+        "seconds": "0.025",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/rooms/{roomId}",
+        "name": "shouldReturn200WhenUpdateSuccessfully"
+      },
+      {
+        "seconds": "0.012",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/rooms/{roomId}",
+        "name": "shouldReturn404WhenRoomNotFound"
+      },
+      {
+        "seconds": "0.019",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/rooms/{roomId}",
+        "name": "shouldReturn409WhenDuplicateRoomNumber"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.api.controller.ManagementRoomTypeControllerResponseTests",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.234,
+    "cases": [
+      {
+        "seconds": "0.213",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types",
+        "name": "shouldReturnRoomTypesWithStatusAndVersionWhenActorManagesHotel"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types",
+        "name": "shouldReturnProblemDetailWhenHotelIsNotManagedByActor"
+      },
+      {
+        "seconds": "0.006",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types",
+        "name": "shouldExposeSavedBasePriceThroughManagementListMapping"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types",
+        "name": "shouldReturnProblemDetailWhenAccessIsDenied"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.api.controller.ManagementRoomTypeControllerTests",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.061,
+    "cases": [
+      {
+        "seconds": "0.015",
+        "classname": "Người gọi lấy từ principal khi PATCH loại phòng",
+        "name": "shouldPassActorAndAdminFlagFromPrincipalWhenUpdatingRoomType"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}",
+        "name": "shouldReturn200WhenUpdateSuccessfully"
+      },
+      {
+        "seconds": "0.016",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}",
+        "name": "shouldReturn404WhenRoomTypeNotFound"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}",
+        "name": "shouldReturn400WhenMaxAdultsIsInvalid"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.api.controller.PublicHotelControllerResponseTests",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.308,
+    "cases": [
+      {
+        "seconds": "0.207",
+        "classname": "GET /api/v1/hotels",
+        "name": "shouldKeepListContractWithoutAmenitiesWhenListingHotels"
+      },
+      {
+        "seconds": "0.02",
+        "classname": "GET /api/v1/hotels/{hotelId}",
+        "name": "shouldReturnOnlyPublicFieldsWhenHotelIsActive"
+      },
+      {
+        "seconds": "0.018",
+        "classname": "GET /api/v1/hotels/{hotelId}",
+        "name": "shouldReturnBadRequestWhenHotelIdIsNotUuid"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "GET /api/v1/hotels/{hotelId}",
+        "name": "shouldReturnProblemDetailWhenHotelIsNotPublic"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "GET /api/v1/hotels/{hotelId}/room-types",
+        "name": "shouldReturnProblemDetailWhenHotelIsNotPublic"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "GET /api/v1/hotels/{hotelId}/room-types",
+        "name": "shouldReturnEmptyArrayWhenHotelHasNoActiveRoomType"
+      },
+      {
+        "seconds": "0.018",
+        "classname": "GET /api/v1/hotels/{hotelId}/room-types",
+        "name": "shouldReturnRoomTypesInUseCaseOrderWhenHotelIsActive"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.ApproveHotelServiceTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.508,
+    "cases": [
+      {
+        "seconds": "0.493",
+        "classname": "ApproveHotelUseCase.execute",
+        "name": "shouldThrowHotelNotFoundWhenHotelDoesNotExist"
+      },
+      {
+        "seconds": "0.006",
+        "classname": "ApproveHotelUseCase.execute",
+        "name": "shouldThrowAccessDeniedWithoutLockingWhenActorIsNotActiveAdmin"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "ApproveHotelUseCase.execute",
+        "name": "shouldRejectWithAllReasonsWhenHotelIsNotReady"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "ApproveHotelUseCase.execute",
+        "name": "shouldApproveAndRecordHistoryWhenHotelIsReady"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "ApproveHotelUseCase.execute",
+        "name": "shouldRejectWithoutReadinessCheckWhenHotelIsAlreadyActive"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.GetPublicHotelServiceTests",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.192,
+    "cases": [
+      {
+        "seconds": "0.183",
+        "classname": "GetPublicHotelUseCase.execute",
+        "name": "shouldReturnEmptyAmenitiesWhenHotelHasNoAmenity"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "GetPublicHotelUseCase.execute",
+        "name": "shouldRejectRequestWhenHotelIdIsMissing"
+      },
+      {
+        "seconds": "0.005",
+        "classname": "GetPublicHotelUseCase.execute",
+        "name": "shouldReturnPublicFieldsWhenHotelIsActive"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "GetPublicHotelUseCase.execute",
+        "name": "shouldReturnNotFoundWhenHotelIsMissingOrNotPublished"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.ListAmenitiesServiceTests",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.016,
+    "cases": [
+      {
+        "seconds": "0.001",
+        "classname": "ListAmenitiesUseCase.execute",
+        "name": "shouldFilterByCategoryWhenCategoryIsHotel"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListAmenitiesUseCase.execute",
+        "name": "shouldReturnEmptyListWhenCategoryHasNoAmenity"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListAmenitiesUseCase.execute",
+        "name": "shouldReturnAllAmenitiesInRepositoryOrderWhenCategoryIsMissing"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "ListAmenitiesUseCase.execute",
+        "name": "shouldRejectRequestWhenCategoryIsNotExactlyHotelOrRoom(String)[1]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListAmenitiesUseCase.execute",
+        "name": "shouldRejectRequestWhenCategoryIsNotExactlyHotelOrRoom(String)[2]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListAmenitiesUseCase.execute",
+        "name": "shouldRejectRequestWhenCategoryIsNotExactlyHotelOrRoom(String)[3]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListAmenitiesUseCase.execute",
+        "name": "shouldRejectRequestWhenCategoryIsNotExactlyHotelOrRoom(String)[4]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListAmenitiesUseCase.execute",
+        "name": "shouldRejectRequestWhenCategoryIsNotExactlyHotelOrRoom(String)[5]"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.ListCitiesServiceTests",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.085,
+    "cases": [
+      {
+        "seconds": "0.083",
+        "classname": "ListCitiesUseCase.execute",
+        "name": "shouldReturnEmptyListWhenNoCityExists"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListCitiesUseCase.execute",
+        "name": "shouldMapCitiesInRepositoryOrderWhenCitiesExist"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.ListManagementRoomsServiceTests",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.041,
+    "cases": [
+      {
+        "seconds": "0.003",
+        "classname": "ListManagementRoomsUseCase.execute",
+        "name": "shouldFilterInsideRequestedHotelWhenRoomTypeIdIsProvided"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListManagementRoomsUseCase.execute",
+        "name": "shouldDenyAccessWhenActorIsInactive"
+      },
+      {
+        "seconds": "0.005",
+        "classname": "ListManagementRoomsUseCase.execute",
+        "name": "shouldReturnRoomsOfHotelWhenRoomTypeFilterIsMissing"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "ListManagementRoomsUseCase.execute",
+        "name": "shouldReturnNotFoundWhenOwnerDoesNotOwnHotel"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "ListManagementRoomsUseCase.execute",
+        "name": "shouldRejectRequestWhenPaginationIsOutOfRange(int, int)[1]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "ListManagementRoomsUseCase.execute",
+        "name": "shouldRejectRequestWhenPaginationIsOutOfRange(int, int)[2]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListManagementRoomsUseCase.execute",
+        "name": "shouldRejectRequestWhenPaginationIsOutOfRange(int, int)[3]"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.ListManagementRoomTypesServiceTests",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.017,
+    "cases": [
+      {
+        "seconds": "0.002",
+        "classname": "ListManagementRoomTypesUseCase.execute",
+        "name": "shouldReturnNotFoundWhenOwnerDoesNotOwnHotel"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "ListManagementRoomTypesUseCase.execute",
+        "name": "shouldRejectRequestWhenHotelIdIsMissing"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "ListManagementRoomTypesUseCase.execute",
+        "name": "shouldDenyAccessWhenActorAccountIsMissing"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "ListManagementRoomTypesUseCase.execute",
+        "name": "shouldReturnAllRoomTypesIncludingSuspendedWhenOwnerManagesHotel"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "ListManagementRoomTypesUseCase.execute",
+        "name": "shouldReadAnyHotelWhenActorIsAdmin"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListManagementRoomTypesUseCase.execute",
+        "name": "shouldDenyAccessWhenOwnerEmailIsNotVerified"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListManagementRoomTypesUseCase.execute",
+        "name": "shouldDenyAccessWhenActorHasNoManagementRole"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.ListPublicRoomTypesServiceTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.012,
+    "cases": [
+      {
+        "seconds": "0.002",
+        "classname": "ListPublicRoomTypesUseCase.execute",
+        "name": "shouldReturnNotFoundWithoutReadingRoomTypesWhenHotelIsNotPublic"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "ListPublicRoomTypesUseCase.execute",
+        "name": "shouldReturnActiveRoomTypesWhenHotelIsActive"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListPublicRoomTypesUseCase.execute",
+        "name": "shouldRejectRequestWhenHotelIdIsMissing"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "ListPublicRoomTypesUseCase.execute",
+        "name": "shouldReturnEmptyAmenitiesWhenRoomTypeHasNoAmenity"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "ListPublicRoomTypesUseCase.execute",
+        "name": "shouldReturnEmptyListWhenHotelHasNoActiveRoomType"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.LockHotelServiceTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.006,
+    "cases": [
+      {
+        "seconds": "0.004",
+        "classname": "LockHotelUseCase.execute",
+        "name": "shouldRejectWhenHotelIsAlreadyLocked"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "LockHotelUseCase.execute",
+        "name": "shouldLockAndRecordReasonWhenHotelIsActive"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "LockHotelUseCase.execute",
+        "name": "shouldRejectWithoutWritingWhenReasonIsBlank"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.ReplaceHotelAmenitiesServiceTests",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.022,
+    "cases": [
+      {
+        "seconds": "0.003",
+        "classname": "ReplaceHotelAmenitiesUseCase.execute",
+        "name": "shouldReturnAmenityNotFoundWithoutWritingWhenIdDoesNotExist"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "ReplaceHotelAmenitiesUseCase.execute",
+        "name": "shouldRemoveAllAmenitiesWhenListIsEmpty"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "ReplaceHotelAmenitiesUseCase.execute",
+        "name": "shouldRejectRequestWhenAmenityIdsAreMissing"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "ReplaceHotelAmenitiesUseCase.execute",
+        "name": "shouldRejectRoomAmenityWithoutWritingWhenCategoryIsWrong"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "ReplaceHotelAmenitiesUseCase.execute",
+        "name": "shouldDenyAccessBeforeWritingWhenActorIsReceptionistOfHotel"
+      },
+      {
+        "seconds": "0.006",
+        "classname": "ReplaceHotelAmenitiesUseCase.execute",
+        "name": "shouldReplaceWholeListAfterLockingHotelWhenAmenitiesAreHotelCategory"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "ReplaceHotelAmenitiesUseCase.execute",
+        "name": "shouldReturnNotFoundBeforeWritingWhenActorIsNotMemberOfHotel"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ReplaceHotelAmenitiesUseCase.execute",
+        "name": "shouldRejectRequestWhenAmenityIdsContainNull"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.ReplaceRoomTypeAmenitiesServiceTests",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.011,
+    "cases": [
+      {
+        "seconds": "0.0",
+        "classname": "ReplaceRoomTypeAmenitiesUseCase.execute",
+        "name": "shouldReplaceListAfterLockingRoomTypeWhenAmenitiesAreRoomCategory"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ReplaceRoomTypeAmenitiesUseCase.execute",
+        "name": "shouldRejectRequestWhenRoomTypeIdIsMissing"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ReplaceRoomTypeAmenitiesUseCase.execute",
+        "name": "shouldRejectHotelAmenityWithoutWritingWhenCategoryIsWrong"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "ReplaceRoomTypeAmenitiesUseCase.execute",
+        "name": "shouldReturnRoomTypeNotFoundWhenRoomTypeBelongsToAnotherHotel"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.ResumeHotelServiceTests",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.013,
+    "cases": [
+      {
+        "seconds": "0.002",
+        "classname": "ResumeHotelUseCase.execute",
+        "name": "shouldRejectWhenHotelIsLocked"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "ResumeHotelUseCase.execute",
+        "name": "shouldRejectWhenHotelIsStillDraft"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "ResumeHotelUseCase.execute",
+        "name": "shouldResumeAndRecordHistoryWhenHotelIsSuspendedAndReady"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "ResumeHotelUseCase.execute",
+        "name": "shouldRejectResumeWhenNoOperationalRoomRemains"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.SuspendHotelServiceTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.016,
+    "cases": [
+      {
+        "seconds": "0.002",
+        "classname": "SuspendHotelUseCase.execute",
+        "name": "shouldSuspendAndRecordHistoryWhenActorIsHotelManager"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "SuspendHotelUseCase.execute",
+        "name": "shouldThrowAccessDeniedWhenActorIsReceptionist"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "SuspendHotelUseCase.execute",
+        "name": "shouldThrowHotelLockedWhenHotelIsLocked"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.UnlockHotelServiceTests",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.015,
+    "cases": [
+      {
+        "seconds": "0.003",
+        "classname": "UnlockHotelUseCase.execute",
+        "name": "shouldUnlockToDraftWhenHotelWasDraftBeforeLock"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "UnlockHotelUseCase.execute",
+        "name": "shouldUnlockToDraftWhenLockHistoryIsMissing"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "UnlockHotelUseCase.execute",
+        "name": "shouldUnlockToSuspendedWhenHotelWasActiveBeforeLock"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "UnlockHotelUseCase.execute",
+        "name": "shouldRejectWhenHotelIsNotLocked"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.UpdateHotelServiceTests",
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.04,
+    "cases": [
+      {
+        "seconds": "0.002",
+        "classname": "UpdateHotelUseCase.execute - quyền",
+        "name": "shouldUpdateHotelWhenActorHasBothReceptionistAndManagerRoles"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "UpdateHotelUseCase.execute - quyền",
+        "name": "shouldDenyAccessWhenActorIsReceptionistOfHotel"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "UpdateHotelUseCase.execute - quyền",
+        "name": "shouldDenyAdminProfileWrites"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "UpdateHotelUseCase.execute - quyền",
+        "name": "shouldReturnNotFoundWhenActorIsNotMemberOfHotel"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "UpdateHotelUseCase.execute - quyền",
+        "name": "shouldUpdateHotelWhenActorIsActiveManagerOfSameHotel"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "UpdateHotelUseCase.execute - quyền",
+        "name": "shouldReturnNotFoundWithoutMembershipCheckWhenNonAdminTargetsMissingHotel"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "UpdateHotelUseCase.execute - quyền",
+        "name": "shouldDenyAdminEvenWhenHotelDoesNotExist"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "UpdateHotelUseCase.execute - quyền",
+        "name": "shouldUpdateOnlyProvidedFieldsWhenActorOwnsHotel"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "UpdateHotelUseCase.execute - dữ liệu",
+        "name": "shouldRejectRequestWhenVersionIsMissing"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "UpdateHotelUseCase.execute - dữ liệu",
+        "name": "shouldUpdateBothCoordinatesWhenPairIsProvided"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "UpdateHotelUseCase.execute - dữ liệu",
+        "name": "shouldRejectRequestWhenOnlyLatitudeIsProvided"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "UpdateHotelUseCase.execute - dữ liệu",
+        "name": "shouldRejectRequestWhenNoFieldIsProvided"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "UpdateHotelUseCase.execute - dữ liệu",
+        "name": "shouldPassClientVersionToRepositoryWhenVersionIsStale"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "UpdateHotelUseCase.execute - dữ liệu",
+        "name": "shouldRejectRequestInsteadOfClearingWhenDescriptionIsBlank"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "UpdateHotelUseCase.execute - dữ liệu",
+        "name": "shouldRejectRequestWhenNameIsBlank"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "UpdateHotelUseCase.execute - dữ liệu",
+        "name": "shouldRejectRequestWhenStarRatingIsOutOfRange"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "UpdateHotelUseCase.execute - dữ liệu",
+        "name": "shouldRejectRequestWhenLongitudeIsOutOfRange"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.UpdateRoomServiceTests",
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.167,
+    "cases": [
+      {
+        "seconds": "0.123",
+        "classname": "Dịch vụ cập nhật phòng vật lý (HT21)",
+        "name": "shouldRejectDeactivationWhenInventoryCannotServeExistingBookings"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "execute",
+        "name": "shouldThrowHotelNotFoundWhenHotelDoesNotExist"
+      },
+      {
+        "seconds": "0.005",
+        "classname": "execute",
+        "name": "shouldThrowDuplicateRoomNumberWhenNumberAlreadyExists"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "execute",
+        "name": "shouldThrowRoomNotFoundWhenRoomDoesNotExist"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "execute",
+        "name": "shouldDeactivateRoomSuccessfully"
+      },
+      {
+        "seconds": "0.005",
+        "classname": "execute",
+        "name": "shouldClearOperationalUntilWhenRoomIsReactivated"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "execute",
+        "name": "shouldThrowInvalidRequestWhenStatusIsInvalid"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "execute",
+        "name": "shouldKeepRoomNumberWhenNewNumberOnlyDiffersInCase"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "execute",
+        "name": "shouldUpdateRoomSuccessfully"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "execute",
+        "name": "shouldStoreDirtyAndKeepOtherFieldsWhenStatusIsMaintenance"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "execute",
+        "name": "shouldThrowInvalidRequestWhenRoomNumberIsBlank"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldDenyAdminProfileWrites"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldUpdateRoomWhenActorIsActiveHotelManager"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowAccessDeniedWhenActorIsReceptionist"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldDenyAdminEvenWhenHotelDoesNotExist"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowHotelNotFoundWhenActorIsNotHotelMember"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.application.usecase.impl.UpdateRoomTypeServiceTests",
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.029,
+    "cases": [
+      {
+        "seconds": "0.004",
+        "classname": "execute",
+        "name": "shouldKeepUnchangedFieldsWhenCommandOnlyHasName"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "execute",
+        "name": "shouldThrowHotelNotFoundWhenHotelDoesNotExist"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "execute",
+        "name": "shouldThrowInvalidRequestWhenNameIsBlank"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "execute",
+        "name": "shouldThrowRoomTypeNotFoundWhenRoomTypeDoesNotExist"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "execute",
+        "name": "shouldThrowInvalidPriceWhenBasePriceIsNegative"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "execute",
+        "name": "shouldUpdateRoomTypeSuccessfully"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "execute",
+        "name": "shouldSuspendRoomTypeSuccessfully"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "execute",
+        "name": "shouldThrowInvalidOccupancyWhenAdultsExceedOccupancy"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "execute",
+        "name": "shouldThrowInvalidOccupancyWhenAdultsExceedCurrentOccupancy"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldUpdateRoomTypeWhenActorIsActiveHotelManager"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldDenyAdminProfileWrites"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowAccessDeniedWhenActorIsReceptionist"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldDenyAdminEvenWhenHotelDoesNotExist"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowHotelNotFoundWhenActorIsNotHotelMember"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.domain.model.CancellationPolicyTests",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.001,
+    "cases": [
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.hotel.domain.model.CancellationPolicyTests",
+        "name": "shouldBuildDefaultsForAllThreePolicyTypes"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.hotel.domain.model.CancellationPolicyTests",
+        "name": "shouldRejectInvalidPolicyParameters"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.domain.model.CustomAmenityTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.004,
+    "cases": [
+      {
+        "seconds": "0.0",
+        "classname": "Tiện ích riêng của khách sạn và phòng vật lý",
+        "name": "shouldRejectBlankOrOversizedNamesWhenCreated"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Tiện ích riêng của khách sạn và phòng vật lý",
+        "name": "shouldKeepIdentityAndOwnershipWhenEditingOrReattaching"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Tiện ích riêng của khách sạn và phòng vật lý",
+        "name": "shouldAttachAndNormalizeWhenCreated"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Tiện ích riêng của khách sạn và phòng vật lý",
+        "name": "shouldRejectOversizedDescriptionWhenCreated"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Tiện ích riêng của khách sạn và phòng vật lý",
+        "name": "shouldRejectEmptyPatchWhenNoFieldIsProvided"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.domain.model.HotelSalesLifecycleTests",
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.026,
+    "cases": [
+      {
+        "seconds": "0.002",
+        "classname": "Lịch sử đổi trạng thái",
+        "name": "shouldRejectReasonLongerThanLimit"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Lịch sử đổi trạng thái",
+        "name": "shouldCaptureTransitionWhenRecordingStatusChange"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Lịch sử đổi trạng thái",
+        "name": "shouldRequireReasonOnlyWhenFlagIsSet"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Liên hệ khách sạn khi PATCH",
+        "name": "shouldNormalizeContactAndKeepOtherWhenOnlyEmailIsSent"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Liên hệ khách sạn khi PATCH",
+        "name": "shouldRejectMalformedContact"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Điều kiện mở bán HT-03",
+        "name": "shouldRequireOperationalRoomWhenSellableRoomTypeHasNoRoom"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Điều kiện mở bán HT-03",
+        "name": "shouldListAllUnmetRequirementsWhenContactAndRoomTypeAreMissing"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Điều kiện mở bán HT-03",
+        "name": "shouldHaveNoUnmetRequirementWhenHotelIsComplete"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldRejectSuspendWhenHotelIsAlreadySuspended"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldUnlockToSuspendedWhenHotelWasPublishedBeforeLock(Status)[1]"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldUnlockToSuspendedWhenHotelWasPublishedBeforeLock(Status)[2]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldMoveDraftToActiveWhenActivating"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldSuspendActiveHotelAndResumeIt"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldRejectLockWhenHotelIsAlreadyLocked"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldRejectActivateWhenHotelIsNotDraft(Status)[1]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldRejectActivateWhenHotelIsNotDraft(Status)[2]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldRejectActivateWhenHotelIsNotDraft(Status)[3]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldLockHotelFromAnyUnlockedStatus(Status)[1]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldLockHotelFromAnyUnlockedStatus(Status)[2]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldLockHotelFromAnyUnlockedStatus(Status)[3]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldUnlockToDraftWhenHotelWasLockedBeforeFirstPublish"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldRejectManagerTransitionsWhenHotelIsLocked"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldRejectUnlockWhenHotelIsNotLocked"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuyển trạng thái",
+        "name": "shouldRejectResumeWhenHotelIsDraft"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.hotel.domain.model.RoomTypeTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.002,
+    "cases": [
+      {
+        "seconds": "0.001",
+        "classname": "Cấu hình giới hạn sức chứa loại phòng",
+        "name": "shouldRejectChildrenLimitAboveTotalCapacity"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Cấu hình giới hạn sức chứa loại phòng",
+        "name": "shouldAllowCombinedLimitsAboveTotalCapacity"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Cấu hình giới hạn sức chứa loại phòng",
+        "name": "shouldCreateConsistentCapacityWhenAdultsExceedDefaultOccupancy"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.HotelAmenityIntegrationTests",
+    "tests": 42,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 2.2,
+    "cases": [
+      {
+        "seconds": "0.094",
+        "classname": "Tiện ích khách sạn/loại phòng và sửa thông tin khách sạn",
+        "name": "shouldReturnSavedBasePriceWhenReloadingManagementRoomTypes"
+      },
+      {
+        "seconds": "0.143",
+        "classname": "Tạo khách sạn có liên hệ riêng tư",
+        "name": "ownerCreatesContactAtomicallyAndPublicResponsesNeverExposeIt"
+      },
+      {
+        "seconds": "0.049",
+        "classname": "Tạo khách sạn có liên hệ riêng tư",
+        "name": "adminCanCreateForOwnerWithEmailOnly"
+      },
+      {
+        "seconds": "0.041",
+        "classname": "Tạo khách sạn có liên hệ riêng tư",
+        "name": "rejectsMissingOrMalformedContactWithoutCreatingADraft"
+      },
+      {
+        "seconds": "0.064",
+        "classname": "GET /api/v1/hotels/{hotelId} và /room-types công khai",
+        "name": "shouldIncludeHotelAmenitiesWhenHotelIsPublic"
+      },
+      {
+        "seconds": "0.066",
+        "classname": "GET /api/v1/hotels/{hotelId} và /room-types công khai",
+        "name": "shouldIncludeAmenitiesPerRoomTypeWhenListingPublicRoomTypes"
+      },
+      {
+        "seconds": "0.037",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/amenities",
+        "name": "shouldReturnNotFoundWhenCustomerReplacesRoomTypeAmenities"
+      },
+      {
+        "seconds": "0.045",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/amenities",
+        "name": "shouldReplaceListWhenManagerSendsRoomAmenities"
+      },
+      {
+        "seconds": "0.035",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/amenities",
+        "name": "shouldReturnNotFoundWhenRoomTypeBelongsToAnotherHotel"
+      },
+      {
+        "seconds": "0.043",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/amenities",
+        "name": "shouldReturnBadRequestWhenRequestContainsHotelAmenity"
+      },
+      {
+        "seconds": "0.046",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/amenities",
+        "name": "shouldDenyAccessWhenReceptionistReplacesRoomTypeAmenities"
+      },
+      {
+        "seconds": "0.044",
+        "classname": "Migration hotel_amenities và room_type_amenities",
+        "name": "shouldRejectRoomAmenityWhenInsertingIntoHotelAmenities"
+      },
+      {
+        "seconds": "0.037",
+        "classname": "Migration hotel_amenities và room_type_amenities",
+        "name": "shouldRejectHotelAmenityWhenInsertingIntoRoomTypeAmenities"
+      },
+      {
+        "seconds": "0.049",
+        "classname": "Migration hotel_amenities và room_type_amenities",
+        "name": "shouldDeleteLinksWhenRoomTypeIsDeleted"
+      },
+      {
+        "seconds": "0.042",
+        "classname": "Migration hotel_amenities và room_type_amenities",
+        "name": "shouldRejectUnknownAmenityWhenInsertingLink"
+      },
+      {
+        "seconds": "0.038",
+        "classname": "Migration hotel_amenities và room_type_amenities",
+        "name": "shouldCreateAmenityIdIndexesWhenMigrationRuns"
+      },
+      {
+        "seconds": "0.032",
+        "classname": "Migration hotel_amenities và room_type_amenities",
+        "name": "shouldRejectForcedCategoryWhenFixedColumnIsOverridden"
+      },
+      {
+        "seconds": "0.03",
+        "classname": "Migration hotel_amenities và room_type_amenities",
+        "name": "shouldRejectDuplicatePairWhenSameAmenityIsInsertedTwice"
+      },
+      {
+        "seconds": "0.085",
+        "classname": "com.team.hotelbooking.HotelAmenityIntegrationTests$RoomCreationAndPublishReadinessTests",
+        "name": "createsReadyRoomAtServerNowWithoutFollowUpPatch"
+      },
+      {
+        "seconds": "0.071",
+        "classname": "com.team.hotelbooking.HotelAmenityIntegrationTests$RoomCreationAndPublishReadinessTests",
+        "name": "scheduledReadyRoomIsNotOperationalAndNotEnoughForSubmission"
+      },
+      {
+        "seconds": "0.144",
+        "classname": "com.team.hotelbooking.HotelAmenityIntegrationTests$RoomCreationAndPublishReadinessTests",
+        "name": "notReadyRoomStillCountsAsOperatingAndCanStopAndResume"
+      },
+      {
+        "seconds": "0.045",
+        "classname": "com.team.hotelbooking.HotelAmenityIntegrationTests$RoomCreationAndPublishReadinessTests",
+        "name": "deniesUnrelatedOwnerAndCustomerReadinessAccess"
+      },
+      {
+        "seconds": "0.059",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldUpdateFieldsAndIncreaseVersionWhenActorOwnsHotel"
+      },
+      {
+        "seconds": "0.04",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldDenyAccessWhenActorIsReceptionistOfHotel"
+      },
+      {
+        "seconds": "0.038",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnNotFoundWhenManagerMembershipIsInactive"
+      },
+      {
+        "seconds": "0.04",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldRejectRequestWhenOnlyLatitudeIsProvided"
+      },
+      {
+        "seconds": "0.034",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldDenyAdminProfileWrites"
+      },
+      {
+        "seconds": "0.038",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnNotFoundWhenActorIsCustomer"
+      },
+      {
+        "seconds": "0.034",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnNotFoundWhenOwnerUpdatesAnotherOwnersHotel"
+      },
+      {
+        "seconds": "0.04",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnConflictWithoutChangingRowWhenVersionIsStale"
+      },
+      {
+        "seconds": "0.026",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldRejectRequestWhenNoTokenIsProvided"
+      },
+      {
+        "seconds": "0.031",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldUpdateHotelWhenActorIsActiveManagerOfSameHotel"
+      },
+      {
+        "seconds": "0.026",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnNotFoundWhenAdminUpdatesMissingHotel"
+      },
+      {
+        "seconds": "0.031",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}",
+        "name": "shouldReturnNotFoundWhenActorManagesAnotherHotel"
+      },
+      {
+        "seconds": "0.031",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnNotFoundWhenOtherHotelManagerReplacesHotelAmenities"
+      },
+      {
+        "seconds": "0.055",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReplaceWholeListWhenOwnerSendsNewList"
+      },
+      {
+        "seconds": "0.032",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldDenyAccessWithoutChangesWhenActorIsReceptionistOfHotel"
+      },
+      {
+        "seconds": "0.031",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnNotFoundWhenOwnerReplacesAnotherOwnersHotelAmenities"
+      },
+      {
+        "seconds": "0.035",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnNotFoundWhenCustomerReplacesHotelAmenities"
+      },
+      {
+        "seconds": "0.039",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnAmenitiesInDatabaseNameOrderWhenListIsSaved"
+      },
+      {
+        "seconds": "0.028",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldReturnNotFoundWhenAmenityDoesNotExist"
+      },
+      {
+        "seconds": "0.039",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/amenities",
+        "name": "shouldKeepOldListWhenRequestContainsRoomAmenity"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.HotelBookingApplicationTests",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.015,
+    "cases": [
+      {
+        "seconds": "0.002",
+        "classname": "com.team.hotelbooking.HotelBookingApplicationTests",
+        "name": "contextLoads"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.HotelReviewIntegrationTests",
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 9.1,
+    "cases": [
+      {
+        "seconds": "0.29",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "adminListsFilteredSummariesWithStablePagination"
+      },
+      {
+        "seconds": "0.071",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "legacyApproveRequiresPendingReviewAndUsesTheSameDecisionFlow"
+      },
+      {
+        "seconds": "0.057",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "concurrentApproveAndRejectCommitOnlyOneDecision"
+      },
+      {
+        "seconds": "0.329",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "roomTypeImageIsScopedAndBecomesPublicOnlyForAnActiveRoomType"
+      },
+      {
+        "seconds": "0.085",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "adminCannotMutateOwnersHotelRoomTypesRoomsAmenitiesImagesOrAlbums"
+      },
+      {
+        "seconds": "0.146",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "rejectRequiresReasonUnlocksEditsAndResubmissionKeepsOldSnapshotAndImages"
+      },
+      {
+        "seconds": "0.038",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "concurrentSubmissionsProduceExactlyOnePendingReview"
+      },
+      {
+        "seconds": "0.273",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "submissionWaitsForConcurrentContentEditAndSnapshotsCommittedData"
+      },
+      {
+        "seconds": "0.064",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "ownerSubmitsPersistedSnapshotAndOnlyAdminOrActualOwnerCanRead"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "postgresUniqueIndexAlsoProtectsConcurrentInsertsOutsideTheService"
+      },
+      {
+        "seconds": "0.057",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "uploadCannotBeUsedToEditAsAdminOrDuringReview"
+      },
+      {
+        "seconds": "0.053",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "approvalRechecksReadinessAndKeepsReviewPendingOnFailure"
+      },
+      {
+        "seconds": "0.107",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "ownerCanReloadLatestReviewAndHistoryOnlyForOwnHotel"
+      },
+      {
+        "seconds": "0.072",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "approveChangesReviewHotelAndHistoryTogetherAndChecksVersions"
+      },
+      {
+        "seconds": "0.081",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "customerCanReplaceAvatarAndOnlyReadTheirCurrentImage"
+      },
+      {
+        "seconds": "0.035",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "validatesHotelVersionAndReadinessBeforeAcceptingSubmission"
+      },
+      {
+        "seconds": "0.052",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "decisionWriteFailureRollsBackHotelAndHistoryAlreadyFlushed"
+      },
+      {
+        "seconds": "0.184",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "snapshotRetainsAmenitiesRoomContentAndAlbumMetadataAfterRejectionAndEdits"
+      },
+      {
+        "seconds": "0.118",
+        "classname": "com.team.hotelbooking.HotelReviewIntegrationTests",
+        "name": "pendingReviewLocksAllProfileWritesButKeepsOperationalRoomReadiness"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.HotelSalesLifecycleIntegrationTests",
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.711,
+    "cases": [
+      {
+        "seconds": "0.098",
+        "classname": "POST /api/v1/management/hotels/{hotelId}/suspend và /resume",
+        "name": "shouldHideHotelFromPublicAndBookingSearchWhileSuspendedThenShowAfterResume"
+      },
+      {
+        "seconds": "0.029",
+        "classname": "POST /api/v1/management/hotels/{hotelId}/suspend và /resume",
+        "name": "shouldReturnForbiddenForReceptionistAndNotFoundForCustomer"
+      },
+      {
+        "seconds": "0.028",
+        "classname": "POST /api/v1/management/hotels/{hotelId}/suspend và /resume",
+        "name": "shouldReturnUnprocessableOnResumeWhenLastRoomStoppedServingDuringSuspension"
+      },
+      {
+        "seconds": "0.018",
+        "classname": "Migration trạng thái và liên hệ",
+        "name": "shouldKeepOldValuesAndAddSuspendedAndLockedToHotelStatusEnum"
+      },
+      {
+        "seconds": "0.019",
+        "classname": "Migration trạng thái và liên hệ",
+        "name": "shouldRejectHistoryRowWhenFromAndToStatusAreEqual"
+      },
+      {
+        "seconds": "0.028",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/approve (HT-03)",
+        "name": "shouldForbidOwnerFromApprovingFirstTime"
+      },
+      {
+        "seconds": "0.032",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/approve (HT-03)",
+        "name": "shouldReturnUnprocessableWithEveryReasonAndKeepDraftWhenHotelIsIncomplete"
+      },
+      {
+        "seconds": "0.023",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/approve (HT-03)",
+        "name": "shouldReturnConflictWhenManagerResumesHotelNeverApproved"
+      },
+      {
+        "seconds": "0.108",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/approve (HT-03)",
+        "name": "shouldApproveRecordHistoryAndShowHotelPubliclyWhenHotelIsReady"
+      },
+      {
+        "seconds": "0.027",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/approve (HT-03)",
+        "name": "shouldReturnUnprocessableWhenRoomTypeHasNoServingRoom"
+      },
+      {
+        "seconds": "0.02",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/approve (HT-03)",
+        "name": "shouldReturnNotFoundForPublishEndpointRemovedInFavourOfApprove"
+      },
+      {
+        "seconds": "0.024",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/approve (HT-03)",
+        "name": "shouldRequirePendingReviewEvenWhenHotelIsAlreadyActive"
+      },
+      {
+        "seconds": "0.026",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/lock và /unlock",
+        "name": "shouldReturnBadRequestAndKeepStatusWhenLockReasonIsMissing"
+      },
+      {
+        "seconds": "0.066",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/lock và /unlock",
+        "name": "shouldBlockManagerUntilAdminUnlocksThenReturnToSuspended"
+      },
+      {
+        "seconds": "0.034",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/lock và /unlock",
+        "name": "shouldReturnHotelLockedFromDraftBackToDraftWhenUnlocking"
+      },
+      {
+        "seconds": "0.036",
+        "classname": "PATCH liên hệ khách sạn (HT-03)",
+        "name": "shouldPersistContactsWithoutExposingThemOnPublicApi"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.HotelSearchIntegrationTests",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.764,
+    "cases": [
+      {
+        "seconds": "0.082",
+        "classname": "GET /api/v1/hotels/search trên PostgreSQL (HT-05, IV-13, PR-02, MD-05)",
+        "name": "shouldReadPublicGalleryAndFilterPendingMediaWithoutAuthentication"
+      },
+      {
+        "seconds": "0.049",
+        "classname": "GET /api/v1/hotels/search trên PostgreSQL (HT-05, IV-13, PR-02, MD-05)",
+        "name": "shouldHideDraftSuspendedAndMissingHotelGalleries"
+      },
+      {
+        "seconds": "0.07",
+        "classname": "Tham số sai",
+        "name": "shouldNotRouteSearchToHotelDetailEndpoint"
+      },
+      {
+        "seconds": "0.045",
+        "classname": "Tham số sai",
+        "name": "shouldReturnBadRequestWhenCriteriaInvalid"
+      },
+      {
+        "seconds": "0.048",
+        "classname": "Không có ngày",
+        "name": "shouldFilterByCapacityWhenGuestsGiven"
+      },
+      {
+        "seconds": "0.045",
+        "classname": "Không có ngày",
+        "name": "shouldApplyStaticFiltersAndExcludeNonActiveHotelsWhenNoDates"
+      },
+      {
+        "seconds": "0.081",
+        "classname": "Không có ngày",
+        "name": "shouldRequireEveryAmenityAndMinimumStarsWhenFiltersGiven"
+      },
+      {
+        "seconds": "0.041",
+        "classname": "Không có ngày",
+        "name": "shouldSortByNameAndPaginateWhenRequested"
+      },
+      {
+        "seconds": "0.092",
+        "classname": "Có ngày nhận/trả phòng",
+        "name": "shouldUseConstantStatementCountWhenMoreHotelsMatch"
+      },
+      {
+        "seconds": "0.052",
+        "classname": "Có ngày nhận/trả phòng",
+        "name": "shouldFilterByNightlyPriceWhenPriceRangeGiven"
+      },
+      {
+        "seconds": "0.05",
+        "classname": "Có ngày nhận/trả phòng",
+        "name": "shouldIncludeHotelsMissingOnlyLaterNightWhenOneNight"
+      },
+      {
+        "seconds": "0.048",
+        "classname": "Có ngày nhận/trả phòng",
+        "name": "shouldReturnOnlyHotelWithStockAndPriceEveryNightWhenTwoNights"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.HotelStaffIntegrationTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.445,
+    "cases": [
+      {
+        "seconds": "0.239",
+        "classname": "Quản lý nhân sự khách sạn và quyền vận hành của nhân viên",
+        "name": "assignedReceptionistCanOperateBookingsAndLosesAccessWhenRevoked"
+      },
+      {
+        "seconds": "0.075",
+        "classname": "Quản lý nhân sự khách sạn và quyền vận hành của nhân viên",
+        "name": "ownerCanAddRevokeReactivateAndDetectVersionConflict"
+      },
+      {
+        "seconds": "0.115",
+        "classname": "Quản lý nhân sự khách sạn và quyền vận hành của nhân viên",
+        "name": "roleBoundariesAndTargetAccountEligibilityAreEnforced"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.HotelStaffServiceTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.08,
+    "cases": [
+      {
+        "seconds": "0.078",
+        "classname": "HotelStaffService unit tests",
+        "name": "managerCannotAssignAnotherManagerAndAdminIsForbidden"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "HotelStaffService unit tests",
+        "name": "unverifiedEmailReturnsFieldErrorAndStaleVersionReturnsConflict"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "HotelStaffService unit tests",
+        "name": "ownerCanAddNewReceptionist"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.identity.api.AuthCookieManagerTests",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.007,
+    "cases": [
+      {
+        "seconds": "0.0",
+        "classname": "Kiểm thử AuthCookieManager cho refresh token và CSRF",
+        "name": "shouldThrowWhenCsrfTokenMismatches"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Kiểm thử AuthCookieManager cho refresh token và CSRF",
+        "name": "shouldSetSecureWhenRequestHasHttpsHeader"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Kiểm thử AuthCookieManager cho refresh token và CSRF",
+        "name": "shouldClearCookiesWithMaxAgeZero"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Kiểm thử AuthCookieManager cho refresh token và CSRF",
+        "name": "shouldCreateSessionCookieWhenRememberMeIsFalse"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Kiểm thử AuthCookieManager cho refresh token và CSRF",
+        "name": "shouldPassCsrfValidationWithMatchingXsrfToken"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Kiểm thử AuthCookieManager cho refresh token và CSRF",
+        "name": "shouldPassCsrfValidationWithRequestedWithHeader"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "Kiểm thử AuthCookieManager cho refresh token và CSRF",
+        "name": "shouldCreatePersistentCookieWhenRememberMeIsTrue"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Kiểm thử AuthCookieManager cho refresh token và CSRF",
+        "name": "shouldExtractRefreshTokenFromCookies"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.identity.api.controller.AuthControllerResponseTests",
+    "tests": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1.256,
+    "cases": [
+      {
+        "seconds": "0.918",
+        "classname": "POST /api/v1/auth/login",
+        "name": "shouldPreserveNullFieldsWhenUserFieldsAreNull"
+      },
+      {
+        "seconds": "0.01",
+        "classname": "POST /api/v1/auth/refresh",
+        "name": "shouldPreserveNullFieldsWhenUserFieldsAreNull"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "POST /api/v1/auth/login",
+        "name": "shouldPreserveNullUserWhenUseCaseReturnsNullUser"
+      },
+      {
+        "seconds": "0.006",
+        "classname": "POST /api/v1/auth/refresh",
+        "name": "shouldPreserveNullUserWhenUseCaseReturnsNullUser"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "POST /api/v1/auth/login",
+        "name": "shouldExposeApiUserDtoWhenInspectingLoginResponse"
+      },
+      {
+        "seconds": "0.012",
+        "classname": "POST /api/v1/auth/login",
+        "name": "shouldPreserveJsonAndCacheHeadersWhenLoginSucceeds"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "POST /api/v1/auth/login",
+        "name": "shouldRedactTokensWhenResponseIsConvertedToString"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "POST /api/v1/auth/refresh",
+        "name": "shouldRedactTokensWhenResponseIsConvertedToString"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "POST /api/v1/auth/login",
+        "name": "shouldExposeLoginResponseWhenInspectingContract"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "POST /api/v1/auth/refresh",
+        "name": "shouldExposeLoginResponseWhenInspectingContract"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "POST /api/v1/auth/login",
+        "name": "shouldReturnProblemDetailWhenLoginFails(String, int)[1]"
+      },
+      {
+        "seconds": "0.009",
+        "classname": "POST /api/v1/auth/login",
+        "name": "shouldReturnProblemDetailWhenLoginFails(String, int)[2]"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "POST /api/v1/auth/register",
+        "name": "shouldExposeRegisterResponseWhenInspectingContract"
+      },
+      {
+        "seconds": "0.01",
+        "classname": "POST /api/v1/auth/register",
+        "name": "shouldReturnProblemDetailWhenEmailIsAlreadyUsed"
+      },
+      {
+        "seconds": "0.01",
+        "classname": "POST /api/v1/auth/register",
+        "name": "shouldPreserveJsonAndDefaultHeadersWhenRegistrationSucceeds"
+      },
+      {
+        "seconds": "0.01",
+        "classname": "POST /api/v1/auth/register",
+        "name": "shouldReturnProblemDetailWhenRegistrationFailsUnexpectedly"
+      },
+      {
+        "seconds": "0.023",
+        "classname": "POST /api/v1/auth/logout",
+        "name": "shouldPreserveVoidContractAndHeadersWhenLogoutSucceeds"
+      },
+      {
+        "seconds": "0.017",
+        "classname": "POST /api/v1/auth/logout",
+        "name": "shouldReturnProblemDetailWhenLogoutFailsUnexpectedly"
+      },
+      {
+        "seconds": "0.026",
+        "classname": "POST /api/v1/auth/forgot-password",
+        "name": "shouldReturnProblemDetailWhenForgotPasswordFailsUnexpectedly"
+      },
+      {
+        "seconds": "0.02",
+        "classname": "POST /api/v1/auth/forgot-password",
+        "name": "shouldPreserveAcceptedValueAndHeadersWhenUseCaseReturnsResult(boolean)[1]"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "POST /api/v1/auth/forgot-password",
+        "name": "shouldPreserveAcceptedValueAndHeadersWhenUseCaseReturnsResult(boolean)[2]"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "POST /api/v1/auth/forgot-password",
+        "name": "shouldExposeForgotPasswordResponseWhenInspectingContract"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "POST /api/v1/auth/email-verifications",
+        "name": "shouldExposeVerifyEmailResponseWhenInspectingContract"
+      },
+      {
+        "seconds": "0.016",
+        "classname": "POST /api/v1/auth/email-verifications",
+        "name": "shouldPreserveAcceptedValueWhenUseCaseReturnsResult(boolean)[1]"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "POST /api/v1/auth/email-verifications",
+        "name": "shouldPreserveAcceptedValueWhenUseCaseReturnsResult(boolean)[2]"
+      },
+      {
+        "seconds": "0.02",
+        "classname": "POST /api/v1/auth/email-verifications",
+        "name": "shouldReturnProblemDetailWhenVerificationFails(String, int)[1]"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "POST /api/v1/auth/email-verifications",
+        "name": "shouldReturnProblemDetailWhenVerificationFails(String, int)[2]"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "POST /api/v1/auth/email-verifications",
+        "name": "shouldReturnProblemDetailWhenVerificationFails(String, int)[3]"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "POST /api/v1/auth/refresh",
+        "name": "shouldPreserveJsonAndCacheHeadersWhenRefreshSucceeds"
+      },
+      {
+        "seconds": "0.012",
+        "classname": "POST /api/v1/auth/refresh",
+        "name": "shouldReturnProblemDetailWhenRefreshFails(String, int)[1]"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "POST /api/v1/auth/refresh",
+        "name": "shouldReturnProblemDetailWhenRefreshFails(String, int)[2]"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.identity.api.dto.request.PasswordRequestValidationTests",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.016,
+    "cases": [
+      {
+        "seconds": "0.001",
+        "classname": "HTTP đồng bộ chính sách mật khẩu cho đăng ký, đổi và đặt lại",
+        "name": "shouldKeepMaximumLengthAcrossAllWorkflows"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "HTTP đồng bộ chính sách mật khẩu cho đăng ký, đổi và đặt lại",
+        "name": "shouldRejectShortOrBlankPasswordAcrossAllWorkflows(String)[1]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "HTTP đồng bộ chính sách mật khẩu cho đăng ký, đổi và đặt lại",
+        "name": "shouldRejectShortOrBlankPasswordAcrossAllWorkflows(String)[2]"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "HTTP đồng bộ chính sách mật khẩu cho đăng ký, đổi và đặt lại",
+        "name": "shouldAcceptEightCharacterPasswordsAcrossAllWorkflows(String)[1]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "HTTP đồng bộ chính sách mật khẩu cho đăng ký, đổi và đặt lại",
+        "name": "shouldAcceptEightCharacterPasswordsAcrossAllWorkflows(String)[2]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "HTTP đồng bộ chính sách mật khẩu cho đăng ký, đổi và đặt lại",
+        "name": "shouldAcceptEightCharacterPasswordsAcrossAllWorkflows(String)[3]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "HTTP đồng bộ chính sách mật khẩu cho đăng ký, đổi và đặt lại",
+        "name": "shouldKeepLoginCompatibleWithExistingPasswords"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.identity.api.dto.request.PhoneNumberRequestValidationTests",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.029,
+    "cases": [
+      {
+        "seconds": "0.012",
+        "classname": "Kiểm tra số điện thoại ngay tại HTTP cho các luồng tài khoản",
+        "name": "shouldReturnPhoneFieldErrorsWhenInputIsInvalid(String)[1]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Kiểm tra số điện thoại ngay tại HTTP cho các luồng tài khoản",
+        "name": "shouldReturnPhoneFieldErrorsWhenInputIsInvalid(String)[2]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Kiểm tra số điện thoại ngay tại HTTP cho các luồng tài khoản",
+        "name": "shouldReturnPhoneFieldErrorsWhenInputIsInvalid(String)[3]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Kiểm tra số điện thoại ngay tại HTTP cho các luồng tài khoản",
+        "name": "shouldReturnPhoneFieldErrorsWhenInputIsInvalid(String)[4]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Kiểm tra số điện thoại ngay tại HTTP cho các luồng tài khoản",
+        "name": "shouldReturnPhoneFieldErrorsWhenInputIsInvalid(String)[5]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Kiểm tra số điện thoại ngay tại HTTP cho các luồng tài khoản",
+        "name": "shouldAcceptValidPhoneAcrossAllAccountWorkflows(String)[1]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Kiểm tra số điện thoại ngay tại HTTP cho các luồng tài khoản",
+        "name": "shouldAcceptValidPhoneAcrossAllAccountWorkflows(String)[2]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Kiểm tra số điện thoại ngay tại HTTP cho các luồng tài khoản",
+        "name": "shouldAcceptValidPhoneAcrossAllAccountWorkflows(String)[3]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Kiểm tra số điện thoại ngay tại HTTP cho các luồng tài khoản",
+        "name": "shouldAcceptValidPhoneAcrossAllAccountWorkflows(String)[4]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Kiểm tra số điện thoại ngay tại HTTP cho các luồng tài khoản",
+        "name": "shouldAllowGoogleLoginWithoutPhoneUntilEnrollmentIsNeeded"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.identity.application.usecase.impl.GoogleAccountServiceTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.465,
+    "cases": [
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.identity.application.usecase.impl.GoogleAccountServiceTests",
+        "name": "enrollsVerifiedCustomerWithPhoneBeforeIssuingSession"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "com.team.hotelbooking.identity.application.usecase.impl.GoogleAccountServiceTests",
+        "name": "resolvesReturningAccountByGoogleSubject"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.identity.application.usecase.impl.GoogleAccountServiceTests",
+        "name": "doesNotAttachGoogleToAnExistingEmail"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.identity.domain.service.PasswordPolicyTests",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.012,
+    "cases": [
+      {
+        "seconds": "0.004",
+        "classname": "Chính sách mật khẩu mới dễ sử dụng",
+        "name": "shouldAcceptPasswordWithoutCompositionRequirements(String)[1]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chính sách mật khẩu mới dễ sử dụng",
+        "name": "shouldAcceptPasswordWithoutCompositionRequirements(String)[2]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chính sách mật khẩu mới dễ sử dụng",
+        "name": "shouldAcceptPasswordWithoutCompositionRequirements(String)[3]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chính sách mật khẩu mới dễ sử dụng",
+        "name": "shouldAcceptMaximumLengthAndRejectLongerPassword"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Chính sách mật khẩu mới dễ sử dụng",
+        "name": "shouldRejectPasswordWhenMissingShortOrBlank(String)[1]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Chính sách mật khẩu mới dễ sử dụng",
+        "name": "shouldRejectPasswordWhenMissingShortOrBlank(String)[2]"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Chính sách mật khẩu mới dễ sử dụng",
+        "name": "shouldRejectPasswordWhenMissingShortOrBlank(String)[3]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Chính sách mật khẩu mới dễ sử dụng",
+        "name": "shouldRejectPasswordWhenMissingShortOrBlank(String)[4]"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.identity.domain.service.PhoneNumberPolicyTests",
+    "tests": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.027,
+    "cases": [
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[1]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[2]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[3]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[4]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[5]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[6]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[7]"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[8]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[9]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[10]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[11]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[12]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[13]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[14]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[15]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[16]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[17]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldRejectInvalidPhoneNumbers(String)[18]"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldNormalizeValidPhoneNumbers(String, String)[1]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldNormalizeValidPhoneNumbers(String, String)[2]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldNormalizeValidPhoneNumbers(String, String)[3]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldNormalizeValidPhoneNumbers(String, String)[4]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldNormalizeValidPhoneNumbers(String, String)[5]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldNormalizeValidPhoneNumbers(String, String)[6]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldNormalizeValidPhoneNumbers(String, String)[7]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldNormalizeValidPhoneNumbers(String, String)[8]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldNormalizeValidPhoneNumbers(String, String)[9]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Chuẩn hóa số điện thoại mặc định Việt Nam và hỗ trợ quốc tế",
+        "name": "shouldNormalizeValidPhoneNumbers(String, String)[10]"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.identity.infrastructure.integration.GoogleIdTokensTests",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.716,
+    "cases": [
+      {
+        "seconds": "0.398",
+        "classname": "com.team.hotelbooking.identity.infrastructure.integration.GoogleIdTokensTests",
+        "name": "rejectsWrongSignatureAudienceIssuerNonceAndExpiredOrUnverifiedTokens"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "com.team.hotelbooking.identity.infrastructure.integration.GoogleIdTokensTests",
+        "name": "acceptsOnlyVerifiedIdentitiesAndIdentifiesAuthoritativeAddresses"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.identity.infrastructure.integration.SmtpEmailQueuesTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.279,
+    "cases": [
+      {
+        "seconds": "0.205",
+        "classname": "Hàng đợi gửi email xác minh và đặt lại mật khẩu qua SMTP",
+        "name": "passwordResetLinkUsesEncodedFragmentInsteadOfQuery"
+      },
+      {
+        "seconds": "0.019",
+        "classname": "Hàng đợi gửi email xác minh và đặt lại mật khẩu qua SMTP",
+        "name": "verificationLinkUsesEncodedFragmentInsteadOfQuery"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "Hàng đợi gửi email xác minh và đặt lại mật khẩu qua SMTP",
+        "name": "verificationAfterCommitSwallowsSmtpAndExecutorFailures"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Hàng đợi gửi email xác minh và đặt lại mật khẩu qua SMTP",
+        "name": "passwordResetAfterCommitSwallowsSmtpAndExecutorFailures"
+      },
+      {
+        "seconds": "0.049",
+        "classname": "Hàng đợi gửi email xác minh và đặt lại mật khẩu qua SMTP",
+        "name": "springContextWiresApplicationTaskExecutorIntoBothQueues"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.api.controller.AvailabilityControllerTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.138,
+    "cases": [
+      {
+        "seconds": "0.111",
+        "classname": "GET /api/v1/hotels/{hotelId}/availability",
+        "name": "shouldReturn400WhenInvalidDateRange"
+      },
+      {
+        "seconds": "0.01",
+        "classname": "GET /api/v1/hotels/{hotelId}/availability",
+        "name": "shouldReturn404WhenHotelNotFound"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "GET /api/v1/hotels/{hotelId}/availability",
+        "name": "shouldReturnAvailabilitySuccessfully"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.api.controller.ManagementRoomBlockControllerTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.479,
+    "cases": [
+      {
+        "seconds": "0.455",
+        "classname": "POST /api/v1/management/hotels/{hotelId}/room-blocks",
+        "name": "shouldReturn201WhenRoomBlockCreated"
+      },
+      {
+        "seconds": "0.009",
+        "classname": "POST /api/v1/management/hotels/{hotelId}/room-blocks",
+        "name": "shouldReturn409WhenBlockConflictsWithExistingReservations"
+      },
+      {
+        "seconds": "0.015",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-calendar",
+        "name": "shouldReturn200AndRoomCalendar"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.api.controller.ManagementStayOperationControllerTests",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.661,
+    "cases": [
+      {
+        "seconds": "0.557",
+        "classname": "Controller phân phòng vật lý và vận hành lưu trú",
+        "name": "shouldCheckOutSuccessfully"
+      },
+      {
+        "seconds": "0.019",
+        "classname": "Controller phân phòng vật lý và vận hành lưu trú",
+        "name": "shouldMarkNoShowSuccessfully"
+      },
+      {
+        "seconds": "0.027",
+        "classname": "Controller phân phòng vật lý và vận hành lưu trú",
+        "name": "shouldRecordLateArrivalSuccessfully"
+      },
+      {
+        "seconds": "0.025",
+        "classname": "Controller phân phòng vật lý và vận hành lưu trú",
+        "name": "shouldAssignRoomsSuccessfully"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "Controller phân phòng vật lý và vận hành lưu trú",
+        "name": "shouldReturn409WhenCheckInRoomNotReady"
+      },
+      {
+        "seconds": "0.018",
+        "classname": "Controller phân phòng vật lý và vận hành lưu trú",
+        "name": "shouldUpdateRoomReadinessSuccessfully"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.application.service.CheckAvailabilityServiceTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.355,
+    "cases": [
+      {
+        "seconds": "0.348",
+        "classname": "CheckAvailabilityUseCase.execute",
+        "name": "shouldThrowWhenStayExceeds30Nights"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "CheckAvailabilityUseCase.execute",
+        "name": "shouldThrowWhenHotelNotFoundOrSuspended"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "CheckAvailabilityUseCase.execute",
+        "name": "shouldThrowWhenDatesInvalid"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "CheckAvailabilityUseCase.execute",
+        "name": "shouldMarkRoomTypeUnavailableWhenAnyNightLacksValidPositiveRate"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "CheckAvailabilityUseCase.execute",
+        "name": "shouldCalculateAvailabilityAndPriceCorrectly"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.application.usecase.impl.RoomBlockServicesTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.146,
+    "cases": [
+      {
+        "seconds": "0.125",
+        "classname": "GetRoomCalendarUseCase.execute",
+        "name": "shouldBuildRoomCalendarWithDailySummary"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "CreateRoomBlockUseCase.execute",
+        "name": "shouldRejectWhenCandidateBlockBreaksExistingReservationAllocation"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "CreateRoomBlockUseCase.execute",
+        "name": "shouldCreateActiveRoomBlockWhenValid"
+      },
+      {
+        "seconds": "0.005",
+        "classname": "UpdateRoomBlockUseCase & ReleaseRoomBlockUseCase",
+        "name": "shouldReleaseBlockIdempotently"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "UpdateRoomBlockUseCase & ReleaseRoomBlockUseCase",
+        "name": "shouldRejectChangingPastStartDateOfOngoingBlock"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.application.usecase.impl.SearchHotelsServiceTests",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.351,
+    "cases": [
+      {
+        "seconds": "0.33",
+        "classname": "Dịch vụ tìm kiếm khách sạn",
+        "name": "shouldReturnEmptyPageWhenOffsetExceedsIntegerRange"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Kiểm tra điều kiện",
+        "name": "shouldRejectWhenOnlyOneDateGiven"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Kiểm tra điều kiện",
+        "name": "shouldRejectWhenStayTooLongOrCheckInInPast"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Kiểm tra điều kiện",
+        "name": "shouldRejectInvalidPriceRangeAndDuplicatedCity"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Có ngày nhận/trả phòng",
+        "name": "shouldKeepOnlyHotelWithStockPriceAndCapacityWhenDatesGiven"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Có ngày nhận/trả phòng",
+        "name": "shouldUseRoomTypeInsidePriceRangeWhenPriceFilterGiven"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Có ngày nhận/trả phòng",
+        "name": "shouldSkipInventoryAndPricingWhenNoServingRoomType"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "Không có ngày",
+        "name": "shouldSortByRatingAndPaginateWhenRatingSortRequested"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Không có ngày",
+        "name": "shouldApplyStaticFiltersOnlyWhenNoDates"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.application.usecase.impl.StayOperationServicesTests",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.377,
+    "cases": [
+      {
+        "seconds": "0.343",
+        "classname": "UpdateRoomReadinessService",
+        "name": "shouldUpdateRoomReadinessSuccessfully"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "MarkNoShowService & RecordLateArrivalService (BK-09, BK-10, BK-14, IV-11)",
+        "name": "shouldBeIdempotentWhenAlreadyNoShow"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "MarkNoShowService & RecordLateArrivalService (BK-09, BK-10, BK-14, IV-11)",
+        "name": "shouldReleaseOnlyUnusedNightsFromTodayAndNotDirtyRoom"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "MarkNoShowService & RecordLateArrivalService (BK-09, BK-10, BK-14, IV-11)",
+        "name": "shouldRejectNoShowWhenValidLateArrivalExists"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "MarkNoShowService & RecordLateArrivalService (BK-09, BK-10, BK-14, IV-11)",
+        "name": "shouldRecordLateArrivalSuccessfully"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "CheckInBookingService & CheckOutBookingService (BK-08, BK-18, IV-10)",
+        "name": "shouldRejectCheckInWhenAssignedRoomIsDirty"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "CheckInBookingService & CheckOutBookingService (BK-08, BK-18, IV-10)",
+        "name": "shouldMarkRoomDirtyAndNotReleaseRemainingNightsOnEarlyCheckOut"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "AssignRoomsService (BK-15, BK-16, BK-17)",
+        "name": "shouldPreserveHistoryWhenReassigningRoom"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "AssignRoomsService (BK-15, BK-16, BK-17)",
+        "name": "shouldRejectWhenRoomAlreadyAssignedToOverlappingBooking"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.domain.service.NightlyAvailabilityCalculatorTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.002,
+    "cases": [
+      {
+        "seconds": "0.001",
+        "classname": "NightlyAvailabilityCalculator.minAvailable",
+        "name": "shouldCountPhysicalRoomOnceWhenBlocksOverlap"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "NightlyAvailabilityCalculator.minAvailable",
+        "name": "shouldNotReturnNegativeWhenOverbooked"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "NightlyAvailabilityCalculator.minAvailable",
+        "name": "shouldReturnLowestNightWhenBlocksAndReservationsDiffer"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "NightlyAvailabilityCalculator.minAvailable",
+        "name": "shouldIgnoreCheckOutDateWhenBlockStartsThatDay"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "NightlyAvailabilityCalculator.minAvailable",
+        "name": "shouldReturnZeroWhenNoOperationalRooms"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.domain.service.RoomAllocationPlannerTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.008,
+    "cases": [
+      {
+        "seconds": "0.003",
+        "classname": "RoomAllocationPlanner.calculateMaxAllocatable",
+        "name": "shouldReturnOneWhenSequentialSingleNightDemandsCanShareOneRoom"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "RoomAllocationPlanner.calculateMaxAllocatable",
+        "name": "shouldReturnZeroWhenNoSingleRoomIsContinuouslyFreeAcrossStay"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "RoomAllocationPlanner.calculateMaxAllocatable",
+        "name": "shouldExcludeRoomWhenDeactivatedBeforeSecondNight"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "RoomAllocationPlanner.calculateMaxAllocatable",
+        "name": "shouldReturnZeroWhenExistingDemandForcesConflictOnOnlyUnblockedRoom"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "RoomAllocationPlanner.canAllocate",
+        "name": "shouldValidateAllocationCorrectly"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.infrastructure.integration.InventoryReservationDirectoryAdapterTests",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.194,
+    "cases": [
+      {
+        "seconds": "0.182",
+        "classname": "InventoryReservationDirectory.hold",
+        "name": "shouldHoldInventoryWhenAvailableAndRatesAreValid"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "InventoryReservationDirectory.hold",
+        "name": "shouldThrowRateNotSetWhenAnyNightHasZeroOrMissingPrice"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "InventoryReservationDirectory.hold",
+        "name": "shouldReturnReplayedOutcomeWhenHoldCalledRepeatedlyWithSameBookingId"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "InventoryReservationDirectory.hold",
+        "name": "shouldThrowInsufficientInventoryWhenAvailableLessThanRequested"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "InventoryReservationDirectory.confirm",
+        "name": "shouldThrowHoldExpiredWhenConfirmingAtExactExpirationTime"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "InventoryReservationDirectory.confirm",
+        "name": "shouldTransitionHeldToConfirmedWhenNotExpired"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "InventoryReservationDirectory.release & releaseUnusedNights",
+        "name": "shouldReleaseOnceAndReturnZeroOnDuplicateReleaseCall"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "InventoryReservationDirectory.release & releaseUnusedNights",
+        "name": "shouldOnlyReleaseUnusedFutureNightsOnNoShow"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.infrastructure.integration.InventoryRoomDirectoryAdapterTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.148,
+    "cases": [
+      {
+        "seconds": "0.144",
+        "classname": "com.team.hotelbooking.inventory.infrastructure.integration.InventoryRoomDirectoryAdapterTests",
+        "name": "shouldRejectAssignedRoomEvenWhenOtherCapacityExists"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "com.team.hotelbooking.inventory.infrastructure.integration.InventoryRoomDirectoryAdapterTests",
+        "name": "shouldRejectWhenConfirmedDemandCannotBeReallocated"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "com.team.hotelbooking.inventory.infrastructure.integration.InventoryRoomDirectoryAdapterTests",
+        "name": "shouldAllowWhenRemainingRoomsCanServeAllBookings"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.inventory.infrastructure.persistence.adapter.JpaInventoryQueryAdapterTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.164,
+    "cases": [
+      {
+        "seconds": "0.153",
+        "classname": "Adapter truy vấn khả dụng phòng vật lý (JpaInventoryQueryAdapter)",
+        "name": "shouldReturnZeroInBatchWhenNoRoomIsFreeForWholeStay"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "JpaInventoryQueryAdapter.calculateAvailableQuantity",
+        "name": "shouldReturnZeroWhenBlocksAlternateAcrossTwoRooms"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "JpaInventoryQueryAdapter.calculateAvailableQuantity",
+        "name": "shouldGroupReservationsByBookingItemAndCalculateRemainingRooms"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.InventoryConcurrencyIntegrationTests",
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 8.319,
+    "cases": [
+      {
+        "seconds": "0.157",
+        "classname": "Kiểm thử tích hợp tồn kho, phân bổ liên tục và chống tranh phòng cuối trên PostgreSQL",
+        "name": "shouldAllowOnlyOneReceptionistToAssignSamePhysicalRoomToOverlappingBookings"
+      },
+      {
+        "seconds": "0.087",
+        "classname": "Kiểm thử tích hợp tồn kho, phân bổ liên tục và chống tranh phòng cuối trên PostgreSQL",
+        "name": "shouldRollbackWhenBookingStatusCannotBeUpdated"
+      },
+      {
+        "seconds": "0.18",
+        "classname": "Kiểm thử tích hợp tồn kho, phân bổ liên tục và chống tranh phòng cuối trên PostgreSQL",
+        "name": "shouldEnforceRoomReadinessAcrossCheckInAndCheckOutLifecycle"
+      },
+      {
+        "seconds": "0.124",
+        "classname": "Kiểm thử tích hợp tồn kho, phân bổ liên tục và chống tranh phòng cuối trên PostgreSQL",
+        "name": "shouldProtectLongerUnassignedStay"
+      },
+      {
+        "seconds": "0.101",
+        "classname": "Kiểm thử tích hợp tồn kho, phân bổ liên tục và chống tranh phòng cuối trên PostgreSQL",
+        "name": "shouldSaveNightlyPricesAndRollbackSecondBookingWhenLastRoomAlreadyHeld"
+      },
+      {
+        "seconds": "0.039",
+        "classname": "Kiểm thử tích hợp tồn kho, phân bổ liên tục và chống tranh phòng cuối trên PostgreSQL",
+        "name": "shouldAllowEitherHoldOrBlockWhenRacingForSingleRoom"
+      },
+      {
+        "seconds": "0.046",
+        "classname": "Kiểm thử tích hợp tồn kho, phân bổ liên tục và chống tranh phòng cuối trên PostgreSQL",
+        "name": "shouldRejectRoomBlockUpdateOutsideHotelScope"
+      },
+      {
+        "seconds": "0.055",
+        "classname": "Kiểm thử tích hợp tồn kho, phân bổ liên tục và chống tranh phòng cuối trên PostgreSQL",
+        "name": "shouldReleaseOnlyFutureNightsOnceWhenMarkedNoShow"
+      },
+      {
+        "seconds": "0.09",
+        "classname": "Kiểm thử tích hợp tồn kho, phân bổ liên tục và chống tranh phòng cuối trên PostgreSQL",
+        "name": "shouldReportZeroAvailabilityWhenSplitRoomBlocksPreventContinuousStay"
+      },
+      {
+        "seconds": "0.305",
+        "classname": "Kiểm thử tích hợp tồn kho, phân bổ liên tục và chống tranh phòng cuối trên PostgreSQL",
+        "name": "shouldAllowExactlyOneWinnerWhenTwentyThreadsRaceForLastRoom"
+      },
+      {
+        "seconds": "0.043",
+        "classname": "Kiểm thử tích hợp tồn kho, phân bổ liên tục và chống tranh phòng cuối trên PostgreSQL",
+        "name": "shouldReleaseInventoryAtMostOnceUnderConcurrentReleaseCalls"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.JpaInventoryQueryAdapterIntegrationTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.149,
+    "cases": [
+      {
+        "seconds": "0.031",
+        "classname": "calculateAvailableQuantity (một loại phòng)",
+        "name": "shouldCountOverlappingBlocksOfSameRoomOnceWhenOnlyFirstNight"
+      },
+      {
+        "seconds": "0.018",
+        "classname": "calculateAvailableQuantity (một loại phòng)",
+        "name": "shouldIgnoreExpiredHoldAndReleasedBlockWhenThirdNight"
+      },
+      {
+        "seconds": "0.018",
+        "classname": "calculateAvailableQuantity (một loại phòng)",
+        "name": "shouldReturnMinimumAcrossNightsWhenSecondNightIsFull"
+      },
+      {
+        "seconds": "0.015",
+        "classname": "calculateAvailableQuantity (một loại phòng)",
+        "name": "shouldReturnZeroWhenNoOperationalRooms"
+      },
+      {
+        "seconds": "0.024",
+        "classname": "calculateMinAvailableQuantities (theo lô)",
+        "name": "shouldMatchSingleCalculationWhenBatched"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.LegacyCommissionMigrationUpgradeTests",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 4.163,
+    "cases": [
+      {
+        "seconds": "4.159",
+        "classname": "com.team.hotelbooking.LegacyCommissionMigrationUpgradeTests",
+        "name": "shouldAlignLegacyHistoryAndApplyMissingMigrationsWithoutChangingExistingData"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.ManagementCatalogIntegrationTests",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.517,
+    "cases": [
+      {
+        "seconds": "0.045",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types",
+        "name": "shouldDenyAccessWhenActorIsCustomer"
+      },
+      {
+        "seconds": "0.036",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types",
+        "name": "shouldReturnActiveAndSuspendedRoomTypesWhenOwnerManagesHotel"
+      },
+      {
+        "seconds": "0.021",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types",
+        "name": "shouldRejectRequestWhenNoTokenIsProvided"
+      },
+      {
+        "seconds": "0.022",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldRejectRequestWhenNoTokenIsProvided"
+      },
+      {
+        "seconds": "0.029",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types",
+        "name": "shouldReadAnyHotelWhenActorIsAdmin"
+      },
+      {
+        "seconds": "0.028",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types",
+        "name": "shouldReturnNotFoundWhenOwnerRequestsAnotherOwnersHotel"
+      },
+      {
+        "seconds": "0.028",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldReturnNotFoundWhenOwnerRequestsAnotherOwnersHotel"
+      },
+      {
+        "seconds": "0.033",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldSplitResultIntoPagesWhenSizeIsProvided"
+      },
+      {
+        "seconds": "0.03",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldReturnEmptyPageWhenRoomTypeBelongsToAnotherHotel"
+      },
+      {
+        "seconds": "0.022",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldReturnBadRequestWhenRoomTypeIdIsNotUuid"
+      },
+      {
+        "seconds": "0.046",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldPlaceRoomsWithoutFloorLastAcrossPagesWhenSortingByFloor"
+      },
+      {
+        "seconds": "0.026",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldUseSameErrorCodeAsHotelListWhenQueryParameterHasWrongType"
+      },
+      {
+        "seconds": "0.03",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldReturnRoomsInFloorRoomNumberOrderWhenOwnerManagesHotel"
+      },
+      {
+        "seconds": "0.028",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/rooms",
+        "name": "shouldReturnOnlyRoomsOfRoomTypeWhenRoomTypeIdIsProvided"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.ManagementHotelOwnerFilterIntegrationTests",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.362,
+    "cases": [
+      {
+        "seconds": "0.06",
+        "classname": "Admin lọc khách sạn theo owner trước khi phân trang",
+        "name": "shouldReturnEmptyPageForUnknownOwnerInsteadOfFallingBackToAllHotels"
+      },
+      {
+        "seconds": "0.047",
+        "classname": "Admin lọc khách sạn theo owner trước khi phân trang",
+        "name": "shouldCheckCurrentAdminAccountStatusVerificationAndRole"
+      },
+      {
+        "seconds": "0.05",
+        "classname": "Admin lọc khách sạn theo owner trước khi phân trang",
+        "name": "shouldRejectOwnerAndStaffUsingTheAdminOnlyFilterEvenWithForgedJwtRole"
+      },
+      {
+        "seconds": "0.049",
+        "classname": "Admin lọc khách sạn theo owner trước khi phân trang",
+        "name": "shouldFilterOwnerBeforePaginationAndKeepAllHotelStatuses"
+      },
+      {
+        "seconds": "0.063",
+        "classname": "Admin lọc khách sạn theo owner trước khi phân trang",
+        "name": "shouldKeepUnfilteredAdminOwnerAndStaffScopes"
+      },
+      {
+        "seconds": "0.033",
+        "classname": "Admin lọc khách sạn theo owner trước khi phân trang",
+        "name": "shouldValidateOwnerIdAndPagination"
+      },
+      {
+        "seconds": "0.038",
+        "classname": "Admin lọc khách sạn theo owner trước khi phân trang",
+        "name": "shouldSwitchOwnersAndExcludeHotelsWhereTargetIsOnlyAStaffMember"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.ManagementRateAccessIntegrationTests",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.508,
+    "cases": [
+      {
+        "seconds": "0.063",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldStoreRateWhenActorIsHotelManager"
+      },
+      {
+        "seconds": "0.03",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldReturnForbiddenWithoutStoringRateWhenActorIsReceptionist"
+      },
+      {
+        "seconds": "0.022",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldReturnNotFoundWithoutStoringRateWhenActorIsCustomer"
+      },
+      {
+        "seconds": "0.053",
+        "classname": "Giá hiệu lực của lịch quản lý",
+        "name": "shouldResolveGridAndReflectBasePriceUpdate"
+      },
+      {
+        "seconds": "0.025",
+        "classname": "Giá hiệu lực của lịch quản lý",
+        "name": "shouldReturnNoneWithoutCreatingDailyRates"
+      },
+      {
+        "seconds": "0.025",
+        "classname": "Giá hiệu lực của lịch quản lý",
+        "name": "shouldAllowPastCalendarReadAndRejectPastWrite"
+      },
+      {
+        "seconds": "0.023",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldReturnForbiddenWhenActorIsReceptionist"
+      },
+      {
+        "seconds": "0.036",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldReturnRatesWhenActorIsOwnerAdminOrHotelManager"
+      },
+      {
+        "seconds": "0.027",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldReturnNotFoundWhenActorIsCustomerOrManagesAnotherHotel"
+      },
+      {
+        "seconds": "0.034",
+        "classname": "Trạng thái khách sạn khi quản lý giá phòng",
+        "name": "shouldReturnNotFoundForOutsiderWhenHotelIsLocked"
+      },
+      {
+        "seconds": "0.062",
+        "classname": "Trạng thái khách sạn khi quản lý giá phòng",
+        "name": "shouldAllowRatesWhenHotelIsDraftOrSuspended"
+      },
+      {
+        "seconds": "0.028",
+        "classname": "Trạng thái khách sạn khi quản lý giá phòng",
+        "name": "shouldReturnConflictWithoutStoringRateWhenHotelIsLocked"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.ManagementRoomUpdateIntegrationTests",
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.754,
+    "cases": [
+      {
+        "seconds": "0.03",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/rooms/{roomId}",
+        "name": "shouldReturnBadRequestWhenStatusIsUnknown"
+      },
+      {
+        "seconds": "0.035",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/rooms/{roomId}",
+        "name": "shouldPersistRoomNumberFloorAndDirtyReadinessWhenOwnerUpdatesRoom"
+      },
+      {
+        "seconds": "0.042",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/rooms/{roomId}",
+        "name": "shouldSetAndClearOperationalUntilWhenRoomIsDeactivatedThenReactivated"
+      },
+      {
+        "seconds": "0.042",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/rooms/{roomId}",
+        "name": "shouldReturnConflictAndKeepRowWhenRoomNumberBelongsToAnotherRoom"
+      },
+      {
+        "seconds": "0.039",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/rooms/{roomId}",
+        "name": "shouldReturnNotFoundWhenRoomBelongsToAnotherHotel"
+      },
+      {
+        "seconds": "0.078",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}",
+        "name": "shouldPersistChangedFieldsAndKeepOthersWhenOwnerUpdatesRoomType"
+      },
+      {
+        "seconds": "0.036",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}",
+        "name": "shouldRejectAndKeepRowWhenAdultsExceedCurrentOccupancy"
+      },
+      {
+        "seconds": "0.042",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}",
+        "name": "shouldStopSellingRoomTypeWhenActiveIsFalse"
+      },
+      {
+        "seconds": "0.037",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}",
+        "name": "shouldReturnNotFoundWhenRoomTypeBelongsToAnotherHotel"
+      },
+      {
+        "seconds": "0.031",
+        "classname": "PATCH /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}",
+        "name": "shouldRejectRequestWhenNoTokenIsProvided"
+      },
+      {
+        "seconds": "0.041",
+        "classname": "Phân quyền PATCH loại phòng và phòng (cùng quy tắc PATCH khách sạn)",
+        "name": "shouldReturnNotFoundAndKeepRowsWhenActorIsCustomer"
+      },
+      {
+        "seconds": "0.027",
+        "classname": "Phân quyền PATCH loại phòng và phòng (cùng quy tắc PATCH khách sạn)",
+        "name": "shouldDenyAdminChangesToRoomTypeAndRoom"
+      },
+      {
+        "seconds": "0.035",
+        "classname": "Phân quyền PATCH loại phòng và phòng (cùng quy tắc PATCH khách sạn)",
+        "name": "shouldReturnForbiddenAndKeepRowsWhenActorIsReceptionist"
+      },
+      {
+        "seconds": "0.05",
+        "classname": "Phân quyền PATCH loại phòng và phòng (cùng quy tắc PATCH khách sạn)",
+        "name": "shouldAllowActiveHotelManagerToUpdateRoomTypeAndRoom"
+      },
+      {
+        "seconds": "0.034",
+        "classname": "Phân quyền PATCH loại phòng và phòng (cùng quy tắc PATCH khách sạn)",
+        "name": "shouldReturnNotFoundWhenActorManagesAnotherHotel"
+      },
+      {
+        "seconds": "0.022",
+        "classname": "Phân quyền PATCH loại phòng và phòng (cùng quy tắc PATCH khách sạn)",
+        "name": "shouldDenyAdminProfileWritesEvenForMissingHotel"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.media.application.usecase.impl.GetPublicHotelGalleryServiceTests",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.289,
+    "cases": [
+      {
+        "seconds": "0.285",
+        "classname": "com.team.hotelbooking.media.application.usecase.impl.GetPublicHotelGalleryServiceTests",
+        "name": "shouldRejectUnpublishedHotelBeforeReadingImages"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.media.application.usecase.impl.GetPublicHotelGalleryServiceTests",
+        "name": "shouldReturnPublishedPhotosAndOnlyNonEmptyAlbums"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.ModularityTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 7.893,
+    "cases": [
+      {
+        "seconds": "1.155",
+        "classname": "com.team.hotelbooking.ModularityTests",
+        "name": "verifyModularity"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.ModularityTests",
+        "name": "shouldKeepPricingModuleClosed"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "com.team.hotelbooking.ModularityTests",
+        "name": "printModules"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.OperationsReportIntegrationTests",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.18,
+    "cases": [
+      {
+        "seconds": "0.096",
+        "classname": "Báo cáo vận hành (occupancy, ADR, RevPAR, doanh thu theo tháng)",
+        "name": "shouldEnforceScopeDateValidationAndRoleAccess"
+      },
+      {
+        "seconds": "0.046",
+        "classname": "Báo cáo vận hành (occupancy, ADR, RevPAR, doanh thu theo tháng)",
+        "name": "shouldCalculateOccupancyAdrRevparAndMonthlyBreakdown"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.PackageInfoPlacementTests",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.014,
+    "cases": [
+      {
+        "seconds": "0.014",
+        "classname": "Duyệt src/main/java/com/team/hotelbooking",
+        "name": "shouldOnlyContainSharedPackageInfoWhenScanningMainSources"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.payment.api.controller.AdminContractControllerTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.519,
+    "cases": [
+      {
+        "seconds": "0.478",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/contracts",
+        "name": "shouldReturn409WhenContractCodeAlreadyExists"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/contracts",
+        "name": "shouldCreateContractSuccessfully"
+      },
+      {
+        "seconds": "0.006",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/contracts/{contractId}/activate và /terminate",
+        "name": "shouldReturnConflictWhenActivationOverlaps"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/contracts/{contractId}/activate và /terminate",
+        "name": "shouldActivateContractWhenAdmin"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "POST /api/v1/admin/hotels/{hotelId}/contracts/{contractId}/activate và /terminate",
+        "name": "shouldTerminateThenRejectSecondTermination"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.payment.api.controller.FinanceContractControllerTests",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.202,
+    "cases": [
+      {
+        "seconds": "0.132",
+        "classname": "GET /api/v1/finance/hotels/{hotelId}/contracts",
+        "name": "shouldReturnContractsPageSuccessfully"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "GET /api/v1/finance/hotels/{hotelId}/contracts",
+        "name": "shouldReturn403WhenAccessDenied"
+      },
+      {
+        "seconds": "0.025",
+        "classname": "Người gọi lấy từ principal khi tra cứu hợp đồng",
+        "name": "shouldPassActorAndAdminFlagFromPrincipalInsteadOfHardcodedAdmin"
+      },
+      {
+        "seconds": "0.034",
+        "classname": "Người gọi lấy từ principal khi tra cứu hợp đồng",
+        "name": "shouldPassNonAdminFlagWhenPrincipalIsNotAdmin"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.payment.application.service.CreateContractServiceTests",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.4,
+    "cases": [
+      {
+        "seconds": "0.395",
+        "classname": "CreateContractUseCase.execute",
+        "name": "shouldCreateContractWithAdminAsCreatorWhenDataIsValid"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "CreateContractUseCase.execute",
+        "name": "shouldRejectWithoutSavingWhenCreatorIsMissing"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "CreateContractUseCase.execute",
+        "name": "shouldThrowWhenHotelOrUserNotFound"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "CreateContractUseCase.execute",
+        "name": "shouldRejectWhenCreatingActiveContractThatOverlaps"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.712,
+    "cases": [
+      {
+        "seconds": "0.55",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "rejectsBadSignaturesAndDuplicateQueryParametersBeforeDatabaseAccess"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "onlyReadsOwnedPaymentAndHidesExpiredUrl"
+      },
+      {
+        "seconds": "0.137",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "rejectsWrongAmountWithoutRoundingOrConfirmingBooking"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "rejectsDisabledAndAnotherCustomersBooking"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "rejectsOtherMerchantBeforeDatabaseAccess"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "unknownReferenceIsNotFound"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "cancellationDoesNotConfirmBookingAndRetryUsesNewPayment"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "paymentAfterDeadlineIsRecordedWithoutTakingRoomsBack"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "createsUsingServerAmountAndReusesPendingUrl"
+      },
+      {
+        "seconds": "0.005",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "rejectsAmountsOutsideGatewayRange(long)[1]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "rejectsAmountsOutsideGatewayRange(long)[2]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "successWithoutAvailableHoldIsRecordedForReview"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "malformedSuccessDateDoesNotMutatePayment"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "cachesQrForPendingPaymentAndDoesNotRegenerateItOnRepeatedRequests"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "successConfirmsBookingOnceAndDuplicateCallbackIsAcknowledged"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.payment.application.service.VnpayPaymentServiceTests",
+        "name": "rejectsExpiredOrNonPayableBooking"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.payment.application.usecase.impl.ContractStatusServiceTests",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.013,
+    "cases": [
+      {
+        "seconds": "0.0",
+        "classname": "ActivateContractUseCase.execute",
+        "name": "shouldThrowContractNotFoundWhenContractBelongsToAnotherHotel"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ActivateContractUseCase.execute",
+        "name": "shouldRejectWhenNotDraftOrAlreadyEnded"
+      },
+      {
+        "seconds": "0.006",
+        "classname": "ActivateContractUseCase.execute",
+        "name": "shouldActivateDraftAndKeepTermsWhenNoOverlap"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ActivateContractUseCase.execute",
+        "name": "shouldRejectWithoutWritingWhenPeriodOverlaps"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "TerminateContractUseCase.execute",
+        "name": "shouldRejectWithoutLockingWhenActorMissing"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "TerminateContractUseCase.execute",
+        "name": "shouldRejectWhenAlreadyTerminated"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "TerminateContractUseCase.execute",
+        "name": "shouldTerminateActiveContractAndKeepPeriod"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.payment.infrastructure.integration.PaymentBookingAdapterTests",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.081,
+    "cases": [
+      {
+        "seconds": "0.081",
+        "classname": "Adapter bàn giao dữ liệu tính toán đơn đặt phòng sang module thanh toán",
+        "name": "shouldMapBookingCheckoutSnapshotForPayment"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.payment.infrastructure.integration.VnpayGatewayAdapterTests",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.253,
+    "cases": [
+      {
+        "seconds": "0.006",
+        "classname": "com.team.hotelbooking.payment.infrastructure.integration.VnpayGatewayAdapterTests",
+        "name": "verifiesIndependentNodeHmacVectorAndRejectsTamperedAmount"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "com.team.hotelbooking.payment.infrastructure.integration.VnpayGatewayAdapterTests",
+        "name": "createsSignedUrlWithAmountTimes100AndVietnamTime"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.payment.infrastructure.integration.VnpayGatewayAdapterTests",
+        "name": "disabledGatewayRejectsCallbacksAndInvalidEnabledConfigFailsEarly"
+      },
+      {
+        "seconds": "0.211",
+        "classname": "com.team.hotelbooking.payment.infrastructure.integration.VnpayGatewayAdapterTests",
+        "name": "requestsSignedMerchantHostedQrWithoutFollowingPaymentPage"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "com.team.hotelbooking.payment.infrastructure.integration.VnpayGatewayAdapterTests",
+        "name": "rejectsProviderErrorsAndMalformedQrResponses(String)[1]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.payment.infrastructure.integration.VnpayGatewayAdapterTests",
+        "name": "rejectsProviderErrorsAndMalformedQrResponses(String)[2]"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "com.team.hotelbooking.payment.infrastructure.integration.VnpayGatewayAdapterTests",
+        "name": "rejectsProviderErrorsAndMalformedQrResponses(String)[3]"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "com.team.hotelbooking.payment.infrastructure.integration.VnpayGatewayAdapterTests",
+        "name": "rejectsProviderErrorsAndMalformedQrResponses(String)[4]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.payment.infrastructure.integration.VnpayGatewayAdapterTests",
+        "name": "rejectsProviderErrorsAndMalformedQrResponses(String)[5]"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.payment.infrastructure.integration.VnpayRefundGatewayTests",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.005,
+    "cases": [
+      {
+        "seconds": "0.002",
+        "classname": "com.team.hotelbooking.payment.infrastructure.integration.VnpayRefundGatewayTests",
+        "name": "shouldSendPartialRefund03AndParseVnpaySuccess"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "com.team.hotelbooking.payment.infrastructure.integration.VnpayRefundGatewayTests",
+        "name": "shouldReturnFailureDetailsWhenVnpayDeclinesOrNetworkErrors"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.pricing.api.controller.ManagementRateControllerTests",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.279,
+    "cases": [
+      {
+        "seconds": "0.174",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldReturn400WhenAmountIsZeroOrNegative"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldSetRoomRatesSuccessfully"
+      },
+      {
+        "seconds": "0.021",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldReturn404WhenRoomTypeNotFound"
+      },
+      {
+        "seconds": "0.012",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldReturn404WhenRoomTypeNotFound"
+      },
+      {
+        "seconds": "0.009",
+        "classname": "PUT /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldReturn400WhenDateRangeIsInvalid"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "GET /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates",
+        "name": "shouldReturnRatesSuccessfully"
+      },
+      {
+        "seconds": "0.02",
+        "classname": "Người gọi lấy từ principal khi tra cứu và đặt giá",
+        "name": "shouldPassActorAndAdminFlagFromPrincipalWhenReadingRates"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "Người gọi lấy từ principal khi tra cứu và đặt giá",
+        "name": "shouldPassNonAdminFlagWhenPrincipalIsHotelOwnerSettingRates"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.pricing.api.controller.PublicQuoteControllerResponseTests",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.123,
+    "cases": [
+      {
+        "seconds": "0.11",
+        "classname": "POST /api/v1/hotels/{hotelId}/quote",
+        "name": "shouldReturn400WhenOccupancyInvalid"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "POST /api/v1/hotels/{hotelId}/quote",
+        "name": "shouldReturn200AndQuoteBreakdownWhenRequestIsValid"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.pricing.application.service.GetRoomRatesServiceTests",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.21,
+    "cases": [
+      {
+        "seconds": "0.19",
+        "classname": "Dịch vụ tra cứu giá phòng theo ngày",
+        "name": "shouldResolveSevenDayGridAndReflectBasePriceChanges"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "Dịch vụ tra cứu giá phòng theo ngày",
+        "name": "shouldReturnAllDaysIncludingUnpricedAndInvalidOverrides"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "GetRoomRatesUseCase.execute",
+        "name": "shouldReturnRatesSuccessfully"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "GetRoomRatesUseCase.execute",
+        "name": "shouldThrowWhenHotelOrRoomTypeNotFound"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "GetRoomRatesUseCase.execute",
+        "name": "shouldThrowWhenDatesInvalid"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowAccessDeniedWhenHotelReportsDenied"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldAllowManagerWhenHotelIsSuspended"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowHotelLockedWhenHotelIsLocked"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowHotelNotFoundWhenActorHasNoRelationToHotel"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowHotelNotFoundWhenHotelReportsNotFound"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.pricing.application.service.SetRoomRatesServiceTests",
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.027,
+    "cases": [
+      {
+        "seconds": "0.0",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowAccessDeniedWhenHotelReportsDenied"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldAllowManagerWhenHotelIsDraft"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowHotelLockedWhenHotelIsLocked"
+      },
+      {
+        "seconds": "0.004",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowHotelNotFoundWhenActorHasNoRelationToHotel"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "Phân quyền theo khách sạn",
+        "name": "shouldThrowHotelNotFoundWhenHotelReportsNotFound"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "SetRoomRatesUseCase.execute",
+        "name": "shouldSetRateSuccessfullyForSingleDayWhenEndDateNull"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "SetRoomRatesUseCase.execute",
+        "name": "shouldThrowExceptionWhenHotelNotFound"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "SetRoomRatesUseCase.execute",
+        "name": "shouldThrowExceptionWhenStartDateInPast"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "SetRoomRatesUseCase.execute",
+        "name": "shouldSetRatesSuccessfullyForDateRange"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "SetRoomRatesUseCase.execute",
+        "name": "shouldThrowExceptionWhenAmountIsZeroOrNegative"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "SetRoomRatesUseCase.execute",
+        "name": "shouldThrowExceptionWhenRoomTypeNotFound"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.pricing.application.usecase.impl.CalculateStayQuoteServiceTests",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.032,
+    "cases": [
+      {
+        "seconds": "0.007",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldRejectInvalidGuestDistribution(int, int, int)[1]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldRejectInvalidGuestDistribution(int, int, int)[2]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldRejectInvalidGuestDistribution(int, int, int)[3]"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldRejectInvalidGuestDistribution(int, int, int)[4]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldRejectInvalidGuestDistribution(int, int, int)[5]"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldRejectInvalidGuestDistribution(int, int, int)[6]"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldThrowRateNotAvailableWhenNightHasZeroPrice"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldKeepRoomPriceWhenExpectedHoursAndGuestCountsChange"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldThrowInvalidOccupancyWhenGuestsExceedMaxOccupancy"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldSumMultipleItemsWithinCombinedCapacityWithoutSurcharges"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldValidateCheckInAgainstVietnamDateAtUtcDayBoundary"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "CalculateStayQuoteUseCase.execute",
+        "name": "shouldCalculateStandardQuoteWithoutSurchargesWhenUsingStandardHoursAndCapacity"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.pricing.application.usecase.impl.ListNightlyRatesServiceTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.007,
+    "cases": [
+      {
+        "seconds": "0.0",
+        "classname": "ListNightlyRatesUseCase.execute",
+        "name": "shouldReturnEmptyWithoutQueriesWhenNoRoomTypes"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListNightlyRatesUseCase.execute",
+        "name": "shouldRejectLikeQuoteWhenStayExceedsThirtyNights"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "ListNightlyRatesUseCase.execute",
+        "name": "shouldResolveAllRoomTypesWithOneRateQueryWhenBatchRequested"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.pricing.domain.service.NightlyPriceResolverTests",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.006,
+    "cases": [
+      {
+        "seconds": "0.0",
+        "classname": "Quy tắc giá từng đêm dùng chung cho báo giá và tìm kiếm (PR-02)",
+        "name": "shouldUseSameEffectivePriceForGridAndStay"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "NightlyPriceResolver.resolve",
+        "name": "shouldBeUnsellableWhenDailyRateIsZero"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "NightlyPriceResolver.resolve",
+        "name": "shouldBeUnsellableWhenNightFallsBackToZeroBasePrice"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "NightlyPriceResolver.resolve",
+        "name": "shouldPreferDailyRateAndFallBackToBasePrice"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "NightlyPriceResolver.validateStay",
+        "name": "shouldRejectWhenStayExceedsThirtyNights"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "NightlyPriceResolver.validateStay",
+        "name": "shouldRejectWhenCheckInIsInPast"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.PublicHotelIntegrationTests",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.25,
+    "cases": [
+      {
+        "seconds": "0.026",
+        "classname": "POST /api/v1/hotels/{hotelId}",
+        "name": "shouldRejectRequestWhenNoTokenIsProvided"
+      },
+      {
+        "seconds": "0.024",
+        "classname": "GET /api/v1/hotels/{hotelId}",
+        "name": "shouldReturnSameNotFoundWhenHotelIsDraftOrMissing"
+      },
+      {
+        "seconds": "0.012",
+        "classname": "GET /api/v1/hotels/{hotelId}",
+        "name": "shouldRejectRequestWhenHotelIdIsNotUuid"
+      },
+      {
+        "seconds": "0.018",
+        "classname": "GET /api/v1/hotels/{hotelId}",
+        "name": "shouldReturnPublicFieldsWhenHotelIsActiveAndRequestHasNoToken"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "GET /api/v1/hotels/{hotelId}",
+        "name": "shouldRejectRequestWhenBearerTokenIsInvalid"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "GET /api/v1/hotels/{hotelId}/room-types",
+        "name": "shouldRejectRequestWhenBearerTokenIsInvalid"
+      },
+      {
+        "seconds": "0.023",
+        "classname": "GET /api/v1/hotels/{hotelId}/room-types",
+        "name": "shouldReturnSameNotFoundAsHotelDetailWhenHotelIsDraftOrMissing"
+      },
+      {
+        "seconds": "0.02",
+        "classname": "GET /api/v1/hotels/{hotelId}/room-types",
+        "name": "shouldReturnOnlyActiveRoomTypesInDatabaseOrderWhenHotelIsActive"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "GET /api/v1/hotels/{hotelId}/room-types",
+        "name": "shouldRejectCreateRequestWhenNoTokenIsProvided"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "GET /api/v1/hotels/{hotelId}/room-types",
+        "name": "shouldReturnEmptyArrayWhenActiveHotelHasNoRoomType"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.RefundMigrationUpgradeTests",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 3.313,
+    "cases": [
+      {
+        "seconds": "3.312",
+        "classname": "com.team.hotelbooking.RefundMigrationUpgradeTests",
+        "name": "upgradeShouldBackfillOnlyUnconfirmedReceiptsWithoutChangingOriginalPayments"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.ScopedAmenityIntegrationTests",
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1.186,
+    "cases": [
+      {
+        "seconds": "0.086",
+        "classname": "API tiện ích riêng và tiện ích phòng vật lý với PostgreSQL",
+        "name": "shouldRejectOneConcurrentEditWhenBothUseSameVersion"
+      },
+      {
+        "seconds": "0.058",
+        "classname": "API tiện ích riêng và tiện ích phòng vật lý với PostgreSQL",
+        "name": "shouldReadRoomTypeAmenitiesWhenDraftAndInactive"
+      },
+      {
+        "seconds": "0.029",
+        "classname": "API tiện ích riêng và tiện ích phòng vật lý với PostgreSQL",
+        "name": "shouldRejectRoomTypeReadForAnotherHotel"
+      },
+      {
+        "seconds": "0.037",
+        "classname": "API tiện ích riêng và tiện ích phòng vật lý với PostgreSQL",
+        "name": "shouldSerializeConcurrentCreatesWithSameName"
+      },
+      {
+        "seconds": "0.072",
+        "classname": "Danh mục có sẵn, tiện ích kế thừa và ràng buộc DB",
+        "name": "shouldKeepCustomAndInheritedAmenitiesWhenDirectRoomSelectionIsCleared"
+      },
+      {
+        "seconds": "0.055",
+        "classname": "Danh mục có sẵn, tiện ích kế thừa và ràng buộc DB",
+        "name": "shouldNotReplaceExistingListWhenAnyAmenityHasWrongCategoryOrDoesNotExist"
+      },
+      {
+        "seconds": "0.051",
+        "classname": "Danh mục có sẵn, tiện ích kế thừa và ràng buộc DB",
+        "name": "shouldKeepHotelCustomAmenitiesWhenLegacyPutChangesOnlyCatalog"
+      },
+      {
+        "seconds": "0.021",
+        "classname": "Danh mục có sẵn, tiện ích kế thừa và ràng buộc DB",
+        "name": "shouldRejectHotelAmenityAndWrongRoomHotelEvenWhenSqlBypassesApi"
+      },
+      {
+        "seconds": "0.054",
+        "classname": "Sửa, tháo và gắn lại",
+        "name": "shouldKeepVersionWhenAlreadyDetachedAndSameVersionIsSent"
+      },
+      {
+        "seconds": "0.056",
+        "classname": "Sửa, tháo và gắn lại",
+        "name": "shouldEditDetachAndReattachSameAmenityWithVersions"
+      },
+      {
+        "seconds": "0.04",
+        "classname": "Sửa, tháo và gắn lại",
+        "name": "shouldRejectRenameToAnotherExistingCustomName"
+      },
+      {
+        "seconds": "0.053",
+        "classname": "Sửa, tháo và gắn lại",
+        "name": "shouldPreserveSavedStateWhenVersionIsStale"
+      },
+      {
+        "seconds": "0.035",
+        "classname": "Sửa, tháo và gắn lại",
+        "name": "shouldRejectEmptyPatchAndMissingVersion"
+      },
+      {
+        "seconds": "0.025",
+        "classname": "Đọc và tạo tiện ích riêng",
+        "name": "shouldRejectInvalidBodyWithoutCreatingAnything"
+      },
+      {
+        "seconds": "0.032",
+        "classname": "Đọc và tạo tiện ích riêng",
+        "name": "shouldRejectDuplicateNameWithinScopeEvenWhenCaseAndWhitespaceDiffer"
+      },
+      {
+        "seconds": "0.023",
+        "classname": "Đọc và tạo tiện ích riêng",
+        "name": "shouldReadEmptyAmenitiesWhenHotelIsDraft"
+      },
+      {
+        "seconds": "0.033",
+        "classname": "Đọc và tạo tiện ích riêng",
+        "name": "shouldCreateAndAttachHotelCustomAmenityWithoutChangingSharedCatalog"
+      },
+      {
+        "seconds": "0.058",
+        "classname": "Đọc và tạo tiện ích riêng",
+        "name": "shouldCreateAmenityOnlyForSelectedPhysicalRoom"
+      },
+      {
+        "seconds": "0.064",
+        "classname": "Đọc và tạo tiện ích riêng",
+        "name": "shouldAllowSameNameForDifferentRoomsOrHotels"
+      },
+      {
+        "seconds": "0.041",
+        "classname": "Phân quyền và cách ly phạm vi",
+        "name": "shouldRejectPhysicalRoomBelongingToAnotherHotel"
+      },
+      {
+        "seconds": "0.033",
+        "classname": "Phân quyền và cách ly phạm vi",
+        "name": "shouldDenyReceptionistAndHideHotelFromOtherOwner"
+      },
+      {
+        "seconds": "0.032",
+        "classname": "Phân quyền và cách ly phạm vi",
+        "name": "shouldDenyAdminWritesAndPermitActiveHotelManager"
+      },
+      {
+        "seconds": "0.033",
+        "classname": "Phân quyền và cách ly phạm vi",
+        "name": "shouldDenyAnonymousRequests"
+      },
+      {
+        "seconds": "0.062",
+        "classname": "Phân quyền và cách ly phạm vi",
+        "name": "shouldHideAmenityWhenItsIdBelongsToAnotherScope"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.shared.persistence.PageResultMapperTests",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.0,
+    "cases": [
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.shared.persistence.PageResultMapperTests",
+        "name": "convertsSpringPageAndMapsContent"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.207,
+    "cases": [
+      {
+        "seconds": "0.008",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "handlesMalformedJsonWithoutParserDetails"
+      },
+      {
+        "seconds": "0.01",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "treatsReturnValueValidationAsServerFailure"
+      },
+      {
+        "seconds": "0.006",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "handlesMissingEndpoint"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "handlesMissingQueryParameter"
+      },
+      {
+        "seconds": "0.017",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "retainsAllowHeaderOnUnsupportedMethod"
+      },
+      {
+        "seconds": "0.014",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "handlesUnsupportedContentType"
+      },
+      {
+        "seconds": "0.01",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "serializesSuccessEnvelope"
+      },
+      {
+        "seconds": "0.012",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "hidesUnexpectedExceptionDetails"
+      },
+      {
+        "seconds": "0.017",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "handlesControllerParameterConstraints"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "handlesAuthenticationFailureRaisedInMvc"
+      },
+      {
+        "seconds": "0.012",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "mapsOptimisticLockFailuresToConflict(String)[1]"
+      },
+      {
+        "seconds": "0.016",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "mapsOptimisticLockFailuresToConflict(String)[2]"
+      },
+      {
+        "seconds": "0.015",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "returnsFieldErrorsWithoutRejectedValues"
+      },
+      {
+        "seconds": "0.011",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "handlesAuthorizationFailureRaisedInMvc"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "handlesInvalidQueryParameterType"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "handlesNestedBeanErrorsDuringMethodValidation"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "com.team.hotelbooking.shared.web.GlobalExceptionHandlerTests",
+        "name": "handlesMissingRequestBody"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.shared.web.PageResponseTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.002,
+    "cases": [
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.shared.web.PageResponseTests",
+        "name": "copiesPageResultMetadata"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.shared.web.PageResponseTests",
+        "name": "supportsEmptyPages"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.shared.web.PageResponseTests",
+        "name": "responseContentDoesNotChangeWhenSourceListChanges"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.shared.web.ProblemDetailFactoryTests",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.006,
+    "cases": [
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.shared.web.ProblemDetailFactoryTests",
+        "name": "reusesActiveTraceIdWithoutModifyingMdc"
+      },
+      {
+        "seconds": "0.003",
+        "classname": "com.team.hotelbooking.shared.web.ProblemDetailFactoryTests",
+        "name": "doesNotTrustClientSuppliedTraceId"
+      },
+      {
+        "seconds": "0.002",
+        "classname": "com.team.hotelbooking.shared.web.ProblemDetailFactoryTests",
+        "name": "snapshotsFieldErrors"
+      },
+      {
+        "seconds": "0.001",
+        "classname": "com.team.hotelbooking.shared.web.ProblemDetailFactoryTests",
+        "name": "fallbackTraceIdIsStableWithinRequestAndDistinctAcrossRequests"
+      },
+      {
+        "seconds": "0.0",
+        "classname": "com.team.hotelbooking.shared.web.ProblemDetailFactoryTests",
+        "name": "createsProblemWithDefaultMessageCodeAndRequestPath"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.UserProfileIntegrationTests",
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.225,
+    "cases": [
+      {
+        "seconds": "0.03",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldRejectUnavailableAccounts(String)[1]"
+      },
+      {
+        "seconds": "0.015",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldRejectUnavailableAccounts(String)[2]"
+      },
+      {
+        "seconds": "0.015",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldRejectUnavailableAccounts(String)[3]"
+      },
+      {
+        "seconds": "0.018",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldAllowOnlyOneWriterWhenTwoTabsSaveTheSameVersion"
+      },
+      {
+        "seconds": "0.03",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldSaveNormalizedProfileAndPreserveIdentityAndSessionWhenUpdating"
+      },
+      {
+        "seconds": "0.007",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldRequireAuthentication"
+      },
+      {
+        "seconds": "0.009",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldRejectInvalidProfileWithoutChangingDatabase(String)[1]"
+      },
+      {
+        "seconds": "0.009",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldRejectInvalidProfileWithoutChangingDatabase(String)[2]"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldRejectInvalidProfileWithoutChangingDatabase(String)[3]"
+      },
+      {
+        "seconds": "0.009",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldRejectInvalidProfileWithoutChangingDatabase(String)[4]"
+      },
+      {
+        "seconds": "0.008",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldRejectInvalidProfileWithoutChangingDatabase(String)[5]"
+      },
+      {
+        "seconds": "0.013",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldRejectDuplicateNormalizedPhoneAndRollBackName"
+      },
+      {
+        "seconds": "0.009",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldAllowUnchangedProfileWithoutIncreasingVersion"
+      },
+      {
+        "seconds": "0.017",
+        "classname": "Cập nhật hồ sơ cá nhân qua HTTP và PostgreSQL",
+        "name": "shouldRejectStaleVersionWithoutOverwritingSavedProfile"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.VnpayPaymentIntegrationTests",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 7.158,
+    "cases": [
+      {
+        "seconds": "0.212",
+        "classname": "com.team.hotelbooking.VnpayPaymentIntegrationTests",
+        "name": "authenticatedCreateAndReadThenPublicIpnConfirmBookingAndInventoryExactlyOnce"
+      },
+      {
+        "seconds": "0.27",
+        "classname": "com.team.hotelbooking.VnpayPaymentIntegrationTests",
+        "name": "concurrentCreatesReuseOnePaymentAndConcurrentIpnsConfirmOnce"
+      },
+      {
+        "seconds": "0.119",
+        "classname": "com.team.hotelbooking.VnpayPaymentIntegrationTests",
+        "name": "databaseFailureRollsBackPaymentBookingAndInventoryAndIpnCanRetry"
+      },
+      {
+        "seconds": "0.092",
+        "classname": "com.team.hotelbooking.VnpayPaymentIntegrationTests",
+        "name": "ownerIsolationAndPublicCallbackWithoutSignature"
+      },
+      {
+        "seconds": "0.1",
+        "classname": "com.team.hotelbooking.VnpayPaymentIntegrationTests",
+        "name": "lateSuccessAfterUnpaidCancellationRegistersRefundWithoutRestoringHold"
+      },
+      {
+        "seconds": "0.098",
+        "classname": "com.team.hotelbooking.VnpayPaymentIntegrationTests",
+        "name": "lateReceiptMustRollbackIfRefundCannotBePersistedAndRetrySafely"
+      },
+      {
+        "seconds": "0.097",
+        "classname": "com.team.hotelbooking.VnpayPaymentIntegrationTests",
+        "name": "ownedQrIsPersistedReusedAndConfirmedOnlyBySignedIpn"
+      },
+      {
+        "seconds": "0.082",
+        "classname": "com.team.hotelbooking.VnpayPaymentIntegrationTests",
+        "name": "cancelledPaymentCanBeRetriedBeforeBookingDeadline"
+      },
+      {
+        "seconds": "0.068",
+        "classname": "com.team.hotelbooking.VnpayPaymentIntegrationTests",
+        "name": "lateSuccessIsSavedForReviewWithoutTakingExpiredInventory"
+      },
+      {
+        "seconds": "0.054",
+        "classname": "com.team.hotelbooking.VnpayPaymentIntegrationTests",
+        "name": "tamperingWrongMerchantAndWrongAmountNeverConfirm"
+      }
+    ]
+  },
+  {
+    "name": "com.team.hotelbooking.VoucherIntegrationTests",
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1.043,
+    "cases": [
+      {
+        "seconds": "0.087",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "publicQuoteUsesRoomPricePercentFloorCapAndMinimum"
+      },
+      {
+        "seconds": "0.045",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "transferredOwnerLosesManagementRights"
+      },
+      {
+        "seconds": "0.083",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "replayDoesNotUseAnotherSlotAndDifferentCodeWithSameDiscountConflicts"
+      },
+      {
+        "seconds": "0.057",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "wrongHotelFutureExpiredPausedAndEmptyCodesBehaveCorrectly"
+      },
+      {
+        "seconds": "0.059",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "bookingSnapshotsDiscountAndCommissionAndDoesNotExposeInternalCommission"
+      },
+      {
+        "seconds": "0.056",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "ownerCanCreatePauseAndResumeButCannotOverwriteWithStaleVersion"
+      },
+      {
+        "seconds": "0.086",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "expiredReservationReturnsSlotButCannotConfirmLatePayment"
+      },
+      {
+        "seconds": "0.072",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "inventoryFailureRollsBackReservationAndPriceChangeRejectsTamperedTotal"
+      },
+      {
+        "seconds": "0.036",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "duplicateCodesAndFractionalMoneyAreRejected"
+      },
+      {
+        "seconds": "0.065",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "concurrentLastSlotAllowsOnlyOneBookingAndRollsBackLoser"
+      },
+      {
+        "seconds": "0.225",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "paidCancellationRefundsOnlyActualPaymentAndDoesNotReturnUsedSlot"
+      },
+      {
+        "seconds": "0.107",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "unpaidCancellationReturnsSlotImmediately"
+      },
+      {
+        "seconds": "0.043",
+        "classname": "Voucher khách sạn, giữ lượt và chốt số tiền thực trả",
+        "name": "actualOwnerAndVerifiedActiveRoleAreRequiredEvenWithForgedJwt"
+      }
+    ]
+  }
+]

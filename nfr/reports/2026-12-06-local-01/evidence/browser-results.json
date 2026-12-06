@@ -1,0 +1,3598 @@
+{
+  "startedAt": "2026-12-06T05:43:26.839Z",
+  "base": "http://127.0.0.1:15174",
+  "backend": "restored test backend :18082",
+  "axeVersion": "4.14.1",
+  "engines": [
+    {
+      "channel": "chrome",
+      "version": "158.0.8127.108"
+    },
+    {
+      "channel": "msedge",
+      "version": "158.0.4370.61"
+    }
+  ],
+  "cases": [
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 6
+          }
+        ],
+        "passes": 29
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 446,
+        "horizontalOverflow": true
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-home-360.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Đăng ký</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 29
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-login-360.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Quay lại đăng nhập</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 29
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-forgot-password-360.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 5
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 446,
+        "horizontalOverflow": true
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-search-360.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 2
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000005/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/availability",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/guest-reviews",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand.active[aria-label=\"StayHub — về trang chủ\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" aria-current=\"page\" class=\"ref-brand active\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 5
+          }
+        ],
+        "passes": 29
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 461,
+        "horizontalOverflow": true
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-home-390.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Đăng ký</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false,
+      "screenshot": "browser-chrome-login-390.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Quay lại đăng nhập</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false,
+      "screenshot": "browser-chrome-forgot-password-390.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 4
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 461,
+        "horizontalOverflow": true
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-search-390.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 2
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/availability",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000005/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/guest-reviews",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true,
+      "screenshot": "browser-chrome-hotel-390.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand.active[aria-label=\"StayHub — về trang chủ\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" aria-current=\"page\" class=\"ref-brand active\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 5
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-home-768.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Đăng ký</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false,
+      "screenshot": "browser-chrome-login-768.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Quay lại đăng nhập</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false,
+      "screenshot": "browser-chrome-forgot-password-768.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 4
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-search-768.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ],
+        "passes": 25
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/availability",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000005/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/guest-reviews",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-hotel-768.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand.active[aria-label=\"StayHub — về trang chủ\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" aria-current=\"page\" class=\"ref-brand active\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-home-1366.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Đăng ký</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false,
+      "screenshot": "browser-chrome-login-1366.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Quay lại đăng nhập</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false,
+      "screenshot": "browser-chrome-forgot-password-1366.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-search-1366.png"
+    },
+    {
+      "channel": "chrome",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"hotel-stay-date-trigger\" aria-label=\"Nhận phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span>Nhận phòng</span><span>20/12/2026</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"hotel-stay-date-trigger\" aria-label=\"Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span>Trả phòng</span><span>22/12/2026</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/availability",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000005/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/guest-reviews",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false,
+      "screenshot": "browser-chrome-hotel-1366.png"
+    },
+    {
+      "channel": "chrome",
+      "page": "login-functional",
+      "pass": false,
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Đăng nhập', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" title=\"Đăng nhập\" class=\"ref-user-pill\" aria-label=\"Đăng nhập\" aria-haspopup=\"dialog\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div aria-hidden=\"true\" class=\"auth-modal-backdrop\"></div> from <main id=\"main\" tabindex=\"-1\" class=\"flex-1 w-full\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div aria-hidden=\"true\" class=\"auth-modal-backdrop\"></div> from <main id=\"main\" tabindex=\"-1\" class=\"flex-1 w-full\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div aria-hidden=\"true\" class=\"auth-modal-backdrop\"></div> from <main id=\"main\" tabindex=\"-1\" class=\"flex-1 w-full\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 6
+          }
+        ],
+        "passes": 29
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 446,
+        "horizontalOverflow": true
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Đăng ký</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 29
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Quay lại đăng nhập</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 29
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 5
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 446,
+        "horizontalOverflow": true
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 2
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/availability",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000005/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/guest-reviews",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand.active[aria-label=\"StayHub — về trang chủ\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" aria-current=\"page\" class=\"ref-brand active\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 5
+          }
+        ],
+        "passes": 29
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 461,
+        "horizontalOverflow": true
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Đăng ký</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Quay lại đăng nhập</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 4
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 461,
+        "horizontalOverflow": true
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 2
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/availability",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000005/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000005/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/guest-reviews",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand.active[aria-label=\"StayHub — về trang chủ\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" aria-current=\"page\" class=\"ref-brand active\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 5
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Đăng ký</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Quay lại đăng nhập</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 4
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ],
+        "passes": 25
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/availability",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000005/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/guest-reviews",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand.active[aria-label=\"StayHub — về trang chủ\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" aria-current=\"page\" class=\"ref-brand active\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Đăng ký</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/google",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".auth-modal-brand-name"
+                ],
+                "html": "<span class=\"auth-modal-brand-name\">StayHub</span>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.2 (foreground color: #ff385c, background color: #fff1f3, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".auth-switch-btn"
+                ],
+                "html": "<button type=\"button\" class=\"auth-switch-btn\">Quay lại đăng nhập</button>",
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #ff385c, background color: #ffffff, font size: 10.1pt (13.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 2,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Điểm đến\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Điểm đến\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span class=\"ref-seg-label\">Điểm đến</span><span class=\"ref-seg-value\">Tìm kiếm điểm đến</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng · Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"ref-seg-btn\" aria-label=\"Nhận phòng · Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span class=\"ref-seg-label\">Nhận phòng · Trả phòng</span><span class=\"ref-seg-value\">Thêm ngày</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "#client-sort"
+                ],
+                "html": "<button type=\"button\" id=\"client-sort\" class=\"ant-dropdown-trigger ref-sort-trigger\" aria-label=\"Sắp xếp: Tên khách sạn\" aria-haspopup=\"menu\" aria-expanded=\"false\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".ref-header-inner > .ref-brand[aria-label=\"StayHub — về trang chủ\"][href=\"/\"]"
+                ],
+                "html": "<a aria-label=\"StayHub — về trang chủ\" class=\"ref-brand\" href=\"/\" data-discover=\"true\">",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Nhận phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"hotel-stay-date-trigger\" aria-label=\"Nhận phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span>Nhận phòng</span><span>20/12/2026</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Trả phòng\"]"
+                ],
+                "html": "<button type=\"button\" class=\"hotel-stay-date-trigger\" aria-label=\"Trả phòng\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><span>Trả phòng</span><span>22/12/2026</span></button>",
+                "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "apiResponses": [
+        {
+          "path": "/api/v1/auth/refresh",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/cities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/search",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/availability",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/gallery",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000001/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000002/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000003/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000005/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/room-types/30000000-0000-4000-8000-000000000004/images",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/hotels/20000000-0000-4000-8000-000000000001/guest-reviews",
+          "status": 200
+        }
+      ],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 1,
+      "pass": false
+    },
+    {
+      "channel": "msedge",
+      "page": "login-functional",
+      "pass": false,
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Đăng nhập', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" title=\"Đăng nhập\" class=\"ref-user-pill\" aria-label=\"Đăng nhập\" aria-haspopup=\"dialog\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div aria-hidden=\"true\" class=\"auth-modal-backdrop\"></div> from <main id=\"main\" tabindex=\"-1\" class=\"flex-1 w-full\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div aria-hidden=\"true\" class=\"auth-modal-backdrop\"></div> from <main id=\"main\" tabindex=\"-1\" class=\"flex-1 w-full\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div aria-hidden=\"true\" class=\"auth-modal-backdrop\"></div> from <main id=\"main\" tabindex=\"-1\" class=\"flex-1 w-full\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    }
+  ],
+  "limits": [
+    "Installed desktop Chrome and Edge only; no two-version coverage, Firefox, Android device or iOS Safari.",
+    "Viewport emulation is not real mobile-browser testing.",
+    "Automated WCAG A/AA checks only; screen reader, complete keyboard flows and true browser 200% zoom not certified.",
+    "Frontend served by Vite dev server, not public gateway or production FE artifact."
+  ],
+  "finishedAt": "2026-12-06T05:46:02.487Z"
+}

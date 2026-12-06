@@ -1,0 +1,39 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.5
+skinparam actorBorderColor #222222
+skinparam actorBorderThickness 1.5
+skinparam actorFontColor #111111
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #222222
+skinparam usecaseBorderThickness 1.5
+skinparam usecaseFontColor #111111
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #222222
+skinparam rectangleBorderThickness 1.5
+skinparam nodesep 35
+skinparam ranksep 60
+skinparam defaultFontSize 14
+title Media — Các Use Case trọng tâm
+actor "Người quản lý ảnh" as editor
+actor "Người dùng" as user
+actor "Người xem ảnh" as viewer
+rectangle "Hệ thống StayHub — Media" {
+  usecase "UC-047\nCập nhật bộ ảnh khách sạn" as UC047
+  usecase "UC-048\nQuản lý album ảnh khách sạn" as UC048
+  usecase "UC-049\nGắn ảnh cho loại phòng" as UC049
+  usecase "UC-050\nCập nhật ảnh đại diện" as UC050
+  usecase "UC-051\nXem bộ ảnh và truy cập ảnh" as UC051
+}
+editor -- UC047
+editor -- UC048
+editor -- UC049
+user -- UC050
+viewer -- UC051
+@enduml

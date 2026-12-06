@@ -1,0 +1,39 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.5
+skinparam actorBorderColor #222222
+skinparam actorBorderThickness 1.5
+skinparam actorFontColor #111111
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #222222
+skinparam usecaseBorderThickness 1.5
+skinparam usecaseFontColor #111111
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #222222
+skinparam rectangleBorderThickness 1.5
+skinparam nodesep 35
+skinparam ranksep 60
+skinparam defaultFontSize 14
+title Booking — Đánh giá sau lưu trú
+actor "Khách hàng" as customer
+actor "Người xem" as viewer
+actor "Chủ khách sạn" as owner
+actor "Quản trị viên" as admin
+rectangle "Hệ thống StayHub — Booking" {
+  usecase "UC-025\nĐánh giá sau lưu trú" as UC025
+  usecase "UC-026\nXem đánh giá công khai" as UC026
+  usecase "UC-027\nTra cứu đánh giá quản lý" as UC027
+  usecase "UC-028\nPhản hồi đánh giá" as UC028
+}
+customer -- UC025
+viewer -- UC026
+owner -- UC027
+admin -- UC027
+owner -- UC028
+@enduml

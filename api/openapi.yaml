@@ -1,0 +1,786 @@
+openapi: 3.0.3
+info:
+  title: StayHub — Backend API
+  version: snapshot-8489b76
+  description: Đặc tả từ source ngày 05/12/2026. Các ví dụ minh họa; chưa xác nhận giao dịch hoặc deployment. Xem
+    tài liệu Markdown về điều kiện nghiệp vụ.
+servers:
+- url: http://localhost:8080
+  description: Local; SERVER_PORT mặc định 8080
+tags:
+- name: auth
+- name: booking
+- name: hotel
+- name: inventory
+- name: media
+- name: payment
+- name: pricing
+- name: user
+paths:
+  /api/v1/bookings/{bookingId}/cancellation:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1bookings~1{bookingId}~1cancellation
+  /api/v1/bookings/{bookingId}/cancel:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1bookings~1{bookingId}~1cancel
+  /api/v1/bookings:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1bookings
+  /api/v1/bookings/{bookingId}:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1bookings~1{bookingId}
+  /api/v1/management/customers:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1management~1customers
+  /api/v1/management/hotels/{hotelId}/bookings:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1bookings
+  /api/v1/management/hotels/{hotelId}/bookings/{bookingId}:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1bookings~1{bookingId}
+  /api/v1/management/reports/operations:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1management~1reports~1operations
+  /api/v1/bookings/{bookingId}/complaints:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1bookings~1{bookingId}~1complaints
+  /api/v1/management/complaints:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1management~1complaints
+  /api/v1/management/complaints/{complaintId}:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1management~1complaints~1{complaintId}
+  /api/v1/management/complaints/{complaintId}/actions:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1management~1complaints~1{complaintId}~1actions
+  /api/v1/me/complaints:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1me~1complaints
+  /api/v1/me/complaints/{complaintId}:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1me~1complaints~1{complaintId}
+  /api/v1/bookings/{bookingId}/review:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1bookings~1{bookingId}~1review
+  /api/v1/hotels/{hotelId}/guest-reviews:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1hotels~1{hotelId}~1guest-reviews
+  /api/v1/management/hotels/{hotelId}/guest-reviews:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1guest-reviews
+  /api/v1/management/hotels/{hotelId}/guest-reviews/{reviewId}/reply:
+    $ref: ./modules/booking/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1guest-reviews~1{reviewId}~1reply
+  /api/v1/management/hotels:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels
+  /api/v1/management/hotels/{hotelId}/approve:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1approve
+  /api/v1/admin/hotels/{hotelId}/lock:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1admin~1hotels~1{hotelId}~1lock
+  /api/v1/admin/hotels/{hotelId}/unlock:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1admin~1hotels~1{hotelId}~1unlock
+  /api/v1/amenities:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1amenities
+  /api/v1/cities:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1cities
+  /api/v1/management/hotels/{hotelId}/publish-readiness:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1publish-readiness
+  /api/v1/management/hotels/{hotelId}/review-requests:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1review-requests
+  /api/v1/admin/hotel-review-requests:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1admin~1hotel-review-requests
+  /api/v1/hotel-review-requests/{requestId}:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1hotel-review-requests~1{requestId}
+  /api/v1/admin/hotel-review-requests/{requestId}/approve:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1admin~1hotel-review-requests~1{requestId}~1approve
+  /api/v1/admin/hotel-review-requests/{requestId}/reject:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1admin~1hotel-review-requests~1{requestId}~1reject
+  /api/v1/management/staff-hotels:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1staff-hotels
+  /api/v1/management/hotels/{hotelId}/members:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1members
+  /api/v1/management/hotels/{hotelId}/members/{memberId}:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1members~1{memberId}
+  /api/v1/me/workplaces:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1me~1workplaces
+  /api/v1/management/hotels/{hotelId}/amenities:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1amenities
+  /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/amenities:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1room-types~1{roomTypeId}~1amenities
+  /api/v1/management/hotels/{hotelId}:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}
+  /api/v1/management/hotels/{hotelId}/suspend:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1suspend
+  /api/v1/management/hotels/{hotelId}/resume:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1resume
+  /api/v1/management/hotels/{hotelId}/rooms/{roomId}/amenities:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1rooms~1{roomId}~1amenities
+  /api/v1/management/hotels/{hotelId}/rooms:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1rooms
+  /api/v1/management/hotels/{hotelId}/rooms/{roomId}:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1rooms~1{roomId}
+  /api/v1/management/hotels/{hotelId}/room-types:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1room-types
+  /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1room-types~1{roomTypeId}
+  /api/v1/management/hotels/{hotelId}/amenities/{amenityId}:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1amenities~1{amenityId}
+  /api/v1/management/hotels/{hotelId}/rooms/{roomId}/amenities/{amenityId}:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1rooms~1{roomId}~1amenities~1{amenityId}
+  /api/v1/hotels/{hotelId}:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1hotels~1{hotelId}
+  /api/v1/hotels/{hotelId}/room-types:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1hotels~1{hotelId}~1room-types
+  /api/v1/hotels:
+    $ref: ./modules/hotel/openapi.yaml#/paths/~1api~1v1~1hotels
+  /api/v1/admin/roles:
+    $ref: ./modules/user/openapi.yaml#/paths/~1api~1v1~1admin~1roles
+  /api/v1/admin/users:
+    $ref: ./modules/user/openapi.yaml#/paths/~1api~1v1~1admin~1users
+  /api/v1/admin/users/{userId}/status:
+    $ref: ./modules/user/openapi.yaml#/paths/~1api~1v1~1admin~1users~1{userId}~1status
+  /api/v1/admin/users/{userId}/email-verification-requests:
+    $ref: ./modules/user/openapi.yaml#/paths/~1api~1v1~1admin~1users~1{userId}~1email-verification-requests
+  /api/v1/admin/users/{userId}/roles:
+    $ref: ./modules/user/openapi.yaml#/paths/~1api~1v1~1admin~1users~1{userId}~1roles
+  /api/v1/admin/users/{userId}/roles/{roleId}:
+    $ref: ./modules/user/openapi.yaml#/paths/~1api~1v1~1admin~1users~1{userId}~1roles~1{roleId}
+  /api/v1/users/me:
+    $ref: ./modules/user/openapi.yaml#/paths/~1api~1v1~1users~1me
+  /api/v1/users/me/password:
+    $ref: ./modules/user/openapi.yaml#/paths/~1api~1v1~1users~1me~1password
+  /api/v1/auth/register:
+    $ref: ./modules/auth/openapi.yaml#/paths/~1api~1v1~1auth~1register
+  /api/v1/auth/email-verifications:
+    $ref: ./modules/auth/openapi.yaml#/paths/~1api~1v1~1auth~1email-verifications
+  /api/v1/auth/login:
+    $ref: ./modules/auth/openapi.yaml#/paths/~1api~1v1~1auth~1login
+  /api/v1/auth/refresh:
+    $ref: ./modules/auth/openapi.yaml#/paths/~1api~1v1~1auth~1refresh
+  /api/v1/auth/logout:
+    $ref: ./modules/auth/openapi.yaml#/paths/~1api~1v1~1auth~1logout
+  /api/v1/auth/forgot-password:
+    $ref: ./modules/auth/openapi.yaml#/paths/~1api~1v1~1auth~1forgot-password
+  /api/v1/auth/reset-password:
+    $ref: ./modules/auth/openapi.yaml#/paths/~1api~1v1~1auth~1reset-password
+  /api/v1/auth/google:
+    $ref: ./modules/auth/openapi.yaml#/paths/~1api~1v1~1auth~1google
+  /api/v1/hotels/{hotelId}/availability:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1hotels~1{hotelId}~1availability
+  /api/v1/hotels/search:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1hotels~1search
+  /api/v1/management/hotels/{hotelId}/room-blocks:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1room-blocks
+  /api/v1/management/hotels/{hotelId}/room-blocks/{blockId}:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1room-blocks~1{blockId}
+  /api/v1/management/hotels/{hotelId}/room-blocks/{blockId}/release:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1room-blocks~1{blockId}~1release
+  /api/v1/management/hotels/{hotelId}/room-calendar:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1room-calendar
+  /api/v1/management/hotels/{hotelId}/bookings/{bookingId}/room-assignments:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1bookings~1{bookingId}~1room-assignments
+  /api/v1/management/hotels/{hotelId}/bookings/{bookingId}/check-in:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1bookings~1{bookingId}~1check-in
+  /api/v1/management/hotels/{hotelId}/bookings/{bookingId}/check-out:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1bookings~1{bookingId}~1check-out
+  /api/v1/management/hotels/{hotelId}/bookings/{bookingId}/late-arrival:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1bookings~1{bookingId}~1late-arrival
+  /api/v1/management/hotels/{hotelId}/bookings/{bookingId}/no-show:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1bookings~1{bookingId}~1no-show
+  /api/v1/management/hotels/{hotelId}/rooms/{roomId}/readiness:
+    $ref: ./modules/inventory/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1rooms~1{roomId}~1readiness
+  /api/v1/management/hotels/{hotelId}/image-albums:
+    $ref: ./modules/media/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1image-albums
+  /api/v1/management/hotels/{hotelId}/image-albums/{albumId}:
+    $ref: ./modules/media/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1image-albums~1{albumId}
+  /api/v1/management/hotels/{hotelId}/image-albums/order:
+    $ref: ./modules/media/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1image-albums~1order
+  /api/v1/management/hotels/{hotelId}/images:
+    $ref: ./modules/media/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1images
+  /api/v1/media:
+    $ref: ./modules/media/openapi.yaml#/paths/~1api~1v1~1media
+  /api/v1/users/me/avatar:
+    $ref: ./modules/media/openapi.yaml#/paths/~1api~1v1~1users~1me~1avatar
+  /api/v1/media/{mediaId}/access:
+    $ref: ./modules/media/openapi.yaml#/paths/~1api~1v1~1media~1{mediaId}~1access
+  /api/v1/hotels/{hotelId}/gallery:
+    $ref: ./modules/media/openapi.yaml#/paths/~1api~1v1~1hotels~1{hotelId}~1gallery
+  /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/images:
+    $ref: ./modules/media/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1room-types~1{roomTypeId}~1images
+  /api/v1/hotels/{hotelId}/room-types/{roomTypeId}/images:
+    $ref: ./modules/media/openapi.yaml#/paths/~1api~1v1~1hotels~1{hotelId}~1room-types~1{roomTypeId}~1images
+  /api/v1/admin/hotels/{hotelId}/contracts/{contractId}/renewals:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1admin~1hotels~1{hotelId}~1contracts~1{contractId}~1renewals
+  /api/v1/admin/hotels/{hotelId}/contracts:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1admin~1hotels~1{hotelId}~1contracts
+  /api/v1/admin/hotels/{hotelId}/contracts/{contractId}/activate:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1admin~1hotels~1{hotelId}~1contracts~1{contractId}~1activate
+  /api/v1/admin/hotels/{hotelId}/contracts/{contractId}/terminate:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1admin~1hotels~1{hotelId}~1contracts~1{contractId}~1terminate
+  /api/v1/finance/hotels/{hotelId}/contracts:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1finance~1hotels~1{hotelId}~1contracts
+  /api/v1/finance/dashboard:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1finance~1dashboard
+  /api/v1/admin/customers:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1admin~1customers
+  /api/v1/management/refunds:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1management~1refunds
+  /api/v1/me/refunds:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1me~1refunds
+  /api/v1/management/refunds/{id}:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1management~1refunds~1{id}
+  /api/v1/me/refunds/{id}:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1me~1refunds~1{id}
+  /api/v1/admin/refunds/{id}/actions:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1admin~1refunds~1{id}~1actions
+  /api/v1/admin/refunds/{id}/vnpay-refund:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1admin~1refunds~1{id}~1vnpay-refund
+  /api/v1/payments/bookings/{bookingId}/vnpay:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1payments~1bookings~1{bookingId}~1vnpay
+  /api/v1/payments/{paymentId}:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1payments~1{paymentId}
+  /api/v1/payments/vnpay/ipn:
+    $ref: ./modules/payment/openapi.yaml#/paths/~1api~1v1~1payments~1vnpay~1ipn
+  /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates:
+    $ref: ./modules/pricing/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1room-types~1{roomTypeId}~1rates
+  /api/v1/hotels/{hotelId}/quote:
+    $ref: ./modules/pricing/openapi.yaml#/paths/~1api~1v1~1hotels~1{hotelId}~1quote
+  /api/v1/management/hotels/{hotelId}/vouchers:
+    $ref: ./modules/pricing/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1vouchers
+  /api/v1/management/hotels/{hotelId}/vouchers/{voucherId}:
+    $ref: ./modules/pricing/openapi.yaml#/paths/~1api~1v1~1management~1hotels~1{hotelId}~1vouchers~1{voucherId}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    CancellationQuoteResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/CancellationQuoteResponse
+    ApiResponse_CancellationQuoteResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_CancellationQuoteResponse
+    CancelRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CancelRequest
+    CancelBookingResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/CancelBookingResponse
+    Cancellation:
+      $ref: ./schemas/components.yaml#/components/schemas/Cancellation
+    ApiResponse_CancelBookingResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_CancelBookingResponse
+    CreateBookingRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateBookingRequest
+    ContactRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ContactRequest
+    BookingItemRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/BookingItemRequest
+    BookingDetailResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/BookingDetailResponse
+    ContactResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ContactResponse
+    BookingItemResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/BookingItemResponse
+    booking_api_dto_response_BookingDetailResponse_NightlyPriceResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/booking_api_dto_response_BookingDetailResponse_NightlyPriceResponse
+    PaymentHandoffResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PaymentHandoffResponse
+    ApiResponse_BookingDetailResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_BookingDetailResponse
+    BookingSummaryResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/BookingSummaryResponse
+    PageResponse_BookingSummaryResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_BookingSummaryResponse
+    ApiResponse_PageResponse_BookingSummaryResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_BookingSummaryResponse
+    HotelCustomerResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelCustomerResponse
+    PageResponse_HotelCustomerResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_HotelCustomerResponse
+    ApiResponse_PageResponse_HotelCustomerResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_HotelCustomerResponse
+    OperationsReportResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/OperationsReportResponse
+    TotalsResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/TotalsResponse
+    MonthRowResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/MonthRowResponse
+    HotelRowResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelRowResponse
+    ScopeHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ScopeHotelResponse
+    ApiResponse_OperationsReportResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_OperationsReportResponse
+    SubmitComplaintRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/SubmitComplaintRequest
+    ComplaintResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ComplaintResponse
+    ComplaintActionResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ComplaintActionResponse
+    ApiResponse_ComplaintResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_ComplaintResponse
+    booking_complaint_domain_model_Complaint_Status:
+      $ref: ./schemas/components.yaml#/components/schemas/booking_complaint_domain_model_Complaint_Status
+    ManagedComplaintResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ManagedComplaintResponse
+    PageResponse_ManagedComplaintResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_ManagedComplaintResponse
+    ApiResponse_PageResponse_ManagedComplaintResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_ManagedComplaintResponse
+    ApiResponse_ManagedComplaintResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_ManagedComplaintResponse
+    HandleComplaintRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/HandleComplaintRequest
+    PageResponse_ComplaintResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_ComplaintResponse
+    ApiResponse_PageResponse_ComplaintResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_ComplaintResponse
+    BookingGuestReviewResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/BookingGuestReviewResponse
+    GuestReviewResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/GuestReviewResponse
+    ApiResponse_BookingGuestReviewResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_BookingGuestReviewResponse
+    SubmitGuestReviewRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/SubmitGuestReviewRequest
+    ApiResponse_GuestReviewResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_GuestReviewResponse
+    PublicGuestReviewPageResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PublicGuestReviewPageResponse
+    PublicGuestReviewResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PublicGuestReviewResponse
+    PageResponse_PublicGuestReviewResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_PublicGuestReviewResponse
+    GuestReviewSummaryResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/GuestReviewSummaryResponse
+    booking_review_api_dto_response_GuestReviewSummaryResponse_RatingCount:
+      $ref: ./schemas/components.yaml#/components/schemas/booking_review_api_dto_response_GuestReviewSummaryResponse_RatingCount
+    ApiResponse_PublicGuestReviewPageResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PublicGuestReviewPageResponse
+    ManagedGuestReviewPageResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ManagedGuestReviewPageResponse
+    PageResponse_GuestReviewResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_GuestReviewResponse
+    ApiResponse_ManagedGuestReviewPageResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_ManagedGuestReviewPageResponse
+    ReplyGuestReviewRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ReplyGuestReviewRequest
+    CreateHotelRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateHotelRequest
+    CreateHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateHotelResponse
+    ApiResponse_CreateHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_CreateHotelResponse
+    ManagementHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ManagementHotelResponse
+    ApiResponse_ManagementHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_ManagementHotelResponse
+    LockHotelRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/LockHotelRequest
+    UnlockHotelRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UnlockHotelRequest
+    ListAmenitiesResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ListAmenitiesResponse
+    ApiResponse_array:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_array
+    ListCitiesResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ListCitiesResponse
+    HotelPublishReadinessResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelPublishReadinessResponse
+    hotel_api_dto_response_HotelPublishReadinessResponse_Requirement:
+      $ref: ./schemas/components.yaml#/components/schemas/hotel_api_dto_response_HotelPublishReadinessResponse_Requirement
+    ApiResponse_HotelPublishReadinessResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_HotelPublishReadinessResponse
+    SubmitHotelReviewRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/SubmitHotelReviewRequest
+    HotelReviewResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelReviewResponse
+    HotelReviewSnapshot:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelReviewSnapshot
+    hotel_domain_model_Hotel:
+      $ref: ./schemas/components.yaml#/components/schemas/hotel_domain_model_Hotel
+    CancellationPolicy:
+      $ref: ./schemas/components.yaml#/components/schemas/CancellationPolicy
+    Type:
+      $ref: ./schemas/components.yaml#/components/schemas/Type
+    hotel_domain_model_Hotel_Status:
+      $ref: ./schemas/components.yaml#/components/schemas/hotel_domain_model_Hotel_Status
+    hotel_domain_model_Amenity:
+      $ref: ./schemas/components.yaml#/components/schemas/hotel_domain_model_Amenity
+    hotel_domain_model_Amenity_Category:
+      $ref: ./schemas/components.yaml#/components/schemas/hotel_domain_model_Amenity_Category
+    CustomAmenity:
+      $ref: ./schemas/components.yaml#/components/schemas/CustomAmenity
+    RoomTypeSnapshot:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomTypeSnapshot
+    RoomType:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomType
+    RoomSnapshot:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomSnapshot
+    ImageSnapshot:
+      $ref: ./schemas/components.yaml#/components/schemas/ImageSnapshot
+    AlbumSnapshot:
+      $ref: ./schemas/components.yaml#/components/schemas/AlbumSnapshot
+    ApiResponse_HotelReviewResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_HotelReviewResponse
+    hotel_domain_model_HotelReviewRequest_Status:
+      $ref: ./schemas/components.yaml#/components/schemas/hotel_domain_model_HotelReviewRequest_Status
+    HotelReviewSummaryResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelReviewSummaryResponse
+    PageResponse_HotelReviewSummaryResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_HotelReviewSummaryResponse
+    ApiResponse_PageResponse_HotelReviewSummaryResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_HotelReviewSummaryResponse
+    ApproveHotelReviewRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ApproveHotelReviewRequest
+    RejectHotelReviewRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/RejectHotelReviewRequest
+    StaffHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/StaffHotelResponse
+    PageResponse_StaffHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_StaffHotelResponse
+    ApiResponse_PageResponse_StaffHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_StaffHotelResponse
+    HotelMemberResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelMemberResponse
+    HotelMemberRole:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelMemberRole
+    PageResponse_HotelMemberResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_HotelMemberResponse
+    ApiResponse_PageResponse_HotelMemberResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_HotelMemberResponse
+    AddHotelMemberRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/AddHotelMemberRequest
+    ApiResponse_HotelMemberResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_HotelMemberResponse
+    UpdateHotelMemberStatusRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UpdateHotelMemberStatusRequest
+    WorkplaceResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/WorkplaceResponse
+    ReplaceAmenitiesRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ReplaceAmenitiesRequest
+    PageResponse_ManagementHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_ManagementHotelResponse
+    ApiResponse_PageResponse_ManagementHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_ManagementHotelResponse
+    UpdateHotelRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UpdateHotelRequest
+    ChangeHotelStatusRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ChangeHotelStatusRequest
+    ManagementAmenitiesResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ManagementAmenitiesResponse
+    CustomAmenityResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/CustomAmenityResponse
+    ApiResponse_ManagementAmenitiesResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_ManagementAmenitiesResponse
+    ListManagementRoomsResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ListManagementRoomsResponse
+    PageResponse_ListManagementRoomsResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_ListManagementRoomsResponse
+    ApiResponse_PageResponse_ListManagementRoomsResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_ListManagementRoomsResponse
+    CreateRoomRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateRoomRequest
+    CreateRoomResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateRoomResponse
+    ApiResponse_CreateRoomResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_CreateRoomResponse
+    UpdateRoomRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UpdateRoomRequest
+    RoomResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomResponse
+    ApiResponse_RoomResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_RoomResponse
+    ListManagementRoomTypesResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ListManagementRoomTypesResponse
+    CreateRoomTypeRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateRoomTypeRequest
+    CreateRoomTypeResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateRoomTypeResponse
+    ApiResponse_CreateRoomTypeResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_CreateRoomTypeResponse
+    UpdateRoomTypeRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UpdateRoomTypeRequest
+    RoomTypeResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomTypeResponse
+    ApiResponse_RoomTypeResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_RoomTypeResponse
+    CreateCustomAmenityRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateCustomAmenityRequest
+    ApiResponse_CustomAmenityResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_CustomAmenityResponse
+    UpdateCustomAmenityRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UpdateCustomAmenityRequest
+    GetPublicHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/GetPublicHotelResponse
+    ApiResponse_GetPublicHotelResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_GetPublicHotelResponse
+    ListPublicRoomTypesResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ListPublicRoomTypesResponse
+    ListPublicHotelsResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ListPublicHotelsResponse
+    PageResponse_ListPublicHotelsResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_ListPublicHotelsResponse
+    ApiResponse_PageResponse_ListPublicHotelsResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_ListPublicHotelsResponse
+    RoleResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RoleResponse
+    ListAdminUsersRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ListAdminUsersRequest
+    AdminUserResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/AdminUserResponse
+    PageResponse_AdminUserResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_AdminUserResponse
+    ApiResponse_PageResponse_AdminUserResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_AdminUserResponse
+    CreateAdminUserRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateAdminUserRequest
+    ApiResponse_AdminUserResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_AdminUserResponse
+    UpdateUserStatusRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UpdateUserStatusRequest
+    ResendUserVerificationEmailResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ResendUserVerificationEmailResponse
+    ApiResponse_ResendUserVerificationEmailResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_ResendUserVerificationEmailResponse
+    UserRolesResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/UserRolesResponse
+    ApiResponse_UserRolesResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_UserRolesResponse
+    RegisterRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/RegisterRequest
+    RegisterResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RegisterResponse
+    ApiResponse_RegisterResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_RegisterResponse
+    VerifyEmailRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/VerifyEmailRequest
+    VerifyEmailResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/VerifyEmailResponse
+    UserResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/UserResponse
+    ApiResponse_VerifyEmailResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_VerifyEmailResponse
+    LoginRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/LoginRequest
+    LoginResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/LoginResponse
+    ApiResponse_LoginResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_LoginResponse
+    RefreshTokenRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/RefreshTokenRequest
+    LogoutRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/LogoutRequest
+    ApiResponse_object:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_object
+    ForgotPasswordRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ForgotPasswordRequest
+    ForgotPasswordResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ForgotPasswordResponse
+    ApiResponse_ForgotPasswordResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_ForgotPasswordResponse
+    ResetPasswordRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ResetPasswordRequest
+    ResetPasswordResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ResetPasswordResponse
+    ApiResponse_ResetPasswordResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_ResetPasswordResponse
+    GoogleChallenge:
+      $ref: ./schemas/components.yaml#/components/schemas/GoogleChallenge
+    ApiResponse_GoogleChallenge:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_GoogleChallenge
+    GoogleSignInRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/GoogleSignInRequest
+    UpdateProfileRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UpdateProfileRequest
+    CurrentUserResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/CurrentUserResponse
+    ApiResponse_CurrentUserResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_CurrentUserResponse
+    ChangePasswordRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ChangePasswordRequest
+    ChangePasswordResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ChangePasswordResponse
+    ApiResponse_ChangePasswordResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_ChangePasswordResponse
+    CheckAvailabilityRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CheckAvailabilityRequest
+    HotelAvailabilityResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelAvailabilityResponse
+    RoomTypeAvailabilityDto:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomTypeAvailabilityDto
+    ApiResponse_HotelAvailabilityResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_HotelAvailabilityResponse
+    SearchHotelsRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/SearchHotelsRequest
+    HotelSearchItemResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelSearchItemResponse
+    CityResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/CityResponse
+    CoverImageResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/CoverImageResponse
+    AmenityResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/AmenityResponse
+    PageResponse_HotelSearchItemResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_HotelSearchItemResponse
+    ApiResponse_PageResponse_HotelSearchItemResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_HotelSearchItemResponse
+    CreateRoomBlockRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateRoomBlockRequest
+    RoomBlockResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomBlockResponse
+    ApiResponse_RoomBlockResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_RoomBlockResponse
+    UpdateRoomBlockRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UpdateRoomBlockRequest
+    ReleaseRoomBlockRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ReleaseRoomBlockRequest
+    RoomCalendarResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomCalendarResponse
+    RoomTypeCalendarResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomTypeCalendarResponse
+    PhysicalRoomCalendarResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PhysicalRoomCalendarResponse
+    RoomAssignmentResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomAssignmentResponse
+    DailyInventorySummaryResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/DailyInventorySummaryResponse
+    ApiResponse_RoomCalendarResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_RoomCalendarResponse
+    AssignRoomsRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/AssignRoomsRequest
+    RoomAssignmentItemRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomAssignmentItemRequest
+    BookingRoomAssignmentsResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/BookingRoomAssignmentsResponse
+    ApiResponse_BookingRoomAssignmentsResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_BookingRoomAssignmentsResponse
+    BookingStayOperationResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/BookingStayOperationResponse
+    ApiResponse_BookingStayOperationResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_BookingStayOperationResponse
+    RecordLateArrivalRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/RecordLateArrivalRequest
+    MarkNoShowRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/MarkNoShowRequest
+    UpdateRoomReadinessRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UpdateRoomReadinessRequest
+    RoomReadinessResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomReadinessResponse
+    ApiResponse_RoomReadinessResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_RoomReadinessResponse
+    HotelImageAlbumResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelImageAlbumResponse
+    CreateHotelImageAlbumRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateHotelImageAlbumRequest
+    ApiResponse_HotelImageAlbumResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_HotelImageAlbumResponse
+    UpdateHotelImageAlbumRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UpdateHotelImageAlbumRequest
+    ReorderHotelImageAlbumsRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ReorderHotelImageAlbumsRequest
+    DeleteHotelImageAlbumResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/DeleteHotelImageAlbumResponse
+    ApiResponse_DeleteHotelImageAlbumResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_DeleteHotelImageAlbumResponse
+    HotelImageResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelImageResponse
+    ReplaceHotelImagesRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ReplaceHotelImagesRequest
+    media_api_dto_request_ReplaceHotelImagesRequest_Image:
+      $ref: ./schemas/components.yaml#/components/schemas/media_api_dto_request_ReplaceHotelImagesRequest_Image
+    UploadHotelImageRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/UploadHotelImageRequest
+    MediaResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/MediaResponse
+    ApiResponse_MediaResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_MediaResponse
+    UserAvatarResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/UserAvatarResponse
+    ApiResponse_UserAvatarResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_UserAvatarResponse
+    MediaAccessResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/MediaAccessResponse
+    ApiResponse_MediaAccessResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_MediaAccessResponse
+    PublicHotelGalleryResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PublicHotelGalleryResponse
+    media_api_dto_response_PublicHotelGalleryResponse_Image:
+      $ref: ./schemas/components.yaml#/components/schemas/media_api_dto_response_PublicHotelGalleryResponse_Image
+    media_api_dto_response_PublicHotelGalleryResponse_Album:
+      $ref: ./schemas/components.yaml#/components/schemas/media_api_dto_response_PublicHotelGalleryResponse_Album
+    ApiResponse_PublicHotelGalleryResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PublicHotelGalleryResponse
+    AttachRoomTypeImageRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/AttachRoomTypeImageRequest
+    RoomTypeImageResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomTypeImageResponse
+    ApiResponse_RoomTypeImageResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_RoomTypeImageResponse
+    CreateContractRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateContractRequest
+    payment_domain_model_HotelContract_CommissionBasis:
+      $ref: ./schemas/components.yaml#/components/schemas/payment_domain_model_HotelContract_CommissionBasis
+    ContractStatus:
+      $ref: ./schemas/components.yaml#/components/schemas/ContractStatus
+    HotelContractDto:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelContractDto
+    ApiResponse_HotelContractDto:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_HotelContractDto
+    PageResponse_HotelContractDto:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_HotelContractDto
+    ApiResponse_PageResponse_HotelContractDto:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_HotelContractDto
+    FinanceDashboardResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/FinanceDashboardResponse
+    HotelContractStatusResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/HotelContractStatusResponse
+    ContractRevenueResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ContractRevenueResponse
+    ApiResponse_FinanceDashboardResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_FinanceDashboardResponse
+    PartnerCustomerResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PartnerCustomerResponse
+    PageResponse_PartnerCustomerResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_PartnerCustomerResponse
+    ApiResponse_PageResponse_PartnerCustomerResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_PartnerCustomerResponse
+    payment_domain_model_Refund_Status:
+      $ref: ./schemas/components.yaml#/components/schemas/payment_domain_model_Refund_Status
+    RefundResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RefundResponse
+    payment_api_dto_response_RefundResponse_Action:
+      $ref: ./schemas/components.yaml#/components/schemas/payment_api_dto_response_RefundResponse_Action
+    PageResponse_RefundResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_RefundResponse
+    ApiResponse_PageResponse_RefundResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_RefundResponse
+    ApiResponse_RefundResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_RefundResponse
+    ActionRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/ActionRequest
+    payment_api_controller_RefundController_VnpayRefundRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/payment_api_controller_RefundController_VnpayRefundRequest
+    PaymentResult:
+      $ref: ./schemas/components.yaml#/components/schemas/PaymentResult
+    ApiResponse_PaymentResult:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PaymentResult
+    VnpayIpnResult:
+      $ref: ./schemas/components.yaml#/components/schemas/VnpayIpnResult
+    GetRoomRatesRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/GetRoomRatesRequest
+    RoomTypeRatesResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/RoomTypeRatesResponse
+    DailyRateDto:
+      $ref: ./schemas/components.yaml#/components/schemas/DailyRateDto
+    ApiResponse_RoomTypeRatesResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_RoomTypeRatesResponse
+    SetRoomRatesRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/SetRoomRatesRequest
+    CalculateStayQuoteRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CalculateStayQuoteRequest
+    QuoteItemRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/QuoteItemRequest
+    StayQuoteResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/StayQuoteResponse
+    ItemQuoteResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ItemQuoteResponse
+    pricing_api_dto_response_StayQuoteResponse_NightlyPriceResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/pricing_api_dto_response_StayQuoteResponse_NightlyPriceResponse
+    ApiResponse_StayQuoteResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_StayQuoteResponse
+    VoucherResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/VoucherResponse
+    PageResponse_VoucherResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/PageResponse_VoucherResponse
+    ApiResponse_PageResponse_VoucherResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_VoucherResponse
+    CreateVoucherRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/CreateVoucherRequest
+    ApiResponse_VoucherResponse:
+      $ref: ./schemas/components.yaml#/components/schemas/ApiResponse_VoucherResponse
+    SetVoucherEnabledRequest:
+      $ref: ./schemas/components.yaml#/components/schemas/SetVoucherEnabledRequest
+    Error:
+      $ref: ./schemas/components.yaml#/components/schemas/Error

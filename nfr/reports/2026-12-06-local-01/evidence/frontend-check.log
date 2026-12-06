@@ -1,0 +1,68 @@
+
+> hotel-booking-frontend@0.0.0 check
+> npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> hotel-booking-frontend@0.0.0 lint
+> eslint .
+
+
+C:\Users\Admin\Documents\02_learning\Course\phat trien ung dung phia may chu\DO_AN\hotel-booking-frontend\src\features\hotels\components\HotelGeneralEditForm.tsx
+  99:24  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+C:\Users\Admin\Documents\02_learning\Course\phat trien ung dung phia may chu\DO_AN\hotel-booking-frontend\src\features\hotels\components\HotelGeneralEditForm.tsx:99:24
+   97 |   }
+   98 |
+>  99 |   const checkInValue = form.watch('checkInTime')
+      |                        ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  100 |   const checkOutValue = form.watch('checkOutTime')
+  101 |
+  102 |   const errorEntries = Object.entries(form.formState.errors).filter(  react-hooks/incompatible-library
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+> hotel-booking-frontend@0.0.0 typecheck
+> tsc -b
+
+
+> hotel-booking-frontend@0.0.0 test
+> vitest run --maxWorkers=3
+
+
+ RUN  v5.0.5 C:/Users/Admin/Documents/02_learning/Course/phat trien ung dung phia may chu/DO_AN/hotel-booking-frontend
+
+ ❯ src/app/layouts/AppLayout.test.tsx (4 tests | 1 failed) 113ms
+   ❯ AppLayout navigation (4)
+     × shows "StayHub Admin" link on desktop and mobile drawer for ADMIN users 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/layouts/AppLayout.test.tsx > AppLayout navigation > shows "StayHub Admin" link on desktop and mobile drawer for ADMIN users
+AssertionError: expected '<div class="client-theme ref-theme st…' to contain 'href="/admin/users"'
+
+Expected: "href="/admin/users""
+Received: "<div class="client-theme ref-theme stayhub-client min-h-screen flex flex-col"><svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"></path></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"></path></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"></path></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol><symbol id="i-tent" viewBox="0 0 24 24"><path d="m12 3 9 18H3L12 3Z"></path><path d="m12 11 5 10H7l5-10Z"></path></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 8c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 14c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"></path></symbol><symbol id="i-mountain" viewBox="0 0 24 24"><path d="m3 20 7-15 4 8 2-4 5 11H3Z"></path></symbol><symbol id="i-heritage" viewBox="0 0 24 24"><path d="M4 21h16M6 21V9h12v12M9 9V5h6v4M9 13h1M14 13h1M9 17h1M14 17h1"></path></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C11 4 4 8 4 15c0 3 2 5 5 5 7 0 11-7 11-16Z"></path><path d="M4 20c3-5 6-8 11-11"></path></symbol><symbol id="i-paw" viewBox="0 0 24 24"><path d="M12 13c-2.5 0-5 2.4-5 5 0 1.7 1.2 3 2.9 3 1 0 1.4-.5 2.1-.5s1.1.5 2.1.5c1.7 0 2.9-1.3 2.9-3 0-2.6-2.5-5-5-5Z"></path><circle cx="6" cy="9" r="2"></circle><circle cx="10" cy="5.5" r="2"></circle><circle cx="14" cy="5.5" r="2"></circle><circle cx="18" cy="9" r="2"></circle></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9S14.5 18.2 12 21c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3Z"></path></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"></rect><path d="m3 7 9 6 9-6"></path></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"></rect><rect x="14" y="4" width="6" height="6"></rect><rect x="4" y="14" width="6" height="6"></rect><rect x="14" y="14" width="6" height="6"></rect></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z"></path></symbol></svg><a class="skip-link" href="#main">Đến nội dung chính</a><header class="ref-ui ref-site-header" id="site-header"><div class="ref-header-inner"><a aria-label="StayHub — về trang chủ" aria-current="page" class="ref-brand active" href="/" data-discover="true"><svg class="ref-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"></path><path d="M5.5 10v9.5h13V10M10 19.5v-5h4v5"></path></svg><span>StayHub<span class="ref-brand-sub">Chỗ nghỉ &amp; trải nghiệm</span></span></a><nav class="ref-main-nav" aria-label="Điều hướng chính"><a class="ref-nav-tab" aria-current="page" href="/" data-discover="true">Chỗ ở</a><a class="ref-nav-tab" href="/experiences" data-discover="true">Trải nghiệm</a><a class="ref-nav-tab" href="/services" data-discover="true">Dịch vụ</a></nav><div class="ref-header-actions"><a aria-label="Chỗ nghỉ đã lưu (0)" title="Chỗ nghỉ đã lưu" class="stayhub-icon-link" href="/account/saved-stays" data-discover="true"><svg class="ref-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"></path></svg></a><button type="button" class="ant-dropdown-trigger ref-user-pill" aria-label="Menu tài khoản Admin User" title="Menu tài khoản" aria-haspopup="menu" aria-expanded="false"><span class="ref-user-initial" aria-hidden="true">A</span></button><button type="button" class="stayhub-icon-link stayhub-mobile-trigger" id="client-mobile-menu-trigger" aria-label="Mở menu điều hướng" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu"><svg class="ref-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div></div></header><dialog class="mobile-menu cf-mobile-dialog ref-theme stayhub-client ref-ui " id="mobile-menu" aria-label="Menu điều hướng di động" aria-modal="true"><div class="mobile-menu-head"><a aria-label="StayHub — về trang chủ" aria-current="page" class="ref-brand active" href="/" data-discover="true"><svg class="ref-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"></path><path d="M5.5 10v9.5h13V10M10 19.5v-5h4v5"></path></svg><span>StayHub<span class="ref-brand-sub">Chỗ nghỉ &amp; trải nghiệm</span></span></a><button class="cf-mobile-close" type="button" aria-label="Đóng menu"><span role="img" aria-label="close" aria-hidden="true" class="anticon anticon-close"><svg fill-rule="evenodd" viewBox="64 64 896 896" focusable="false" data-icon="close" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"></path></svg></span></button></div><nav aria-label="Điều hướng di động"><a aria-current="page" class="active" href="/" data-discover="true">Chỗ ở</a><a class="" href="/experiences" data-discover="true">Trải nghiệm</a><a class="" href="/services" data-discover="true">Dịch vụ</a><a class="" href="/account/saved-stays" data-discover="true">Chỗ nghỉ đã lưu</a><a class="" href="/account" data-discover="true">Tài khoản của tôi</a><a class="" href="/my-bookings" data-discover="true">Đặt phòng của tôi</a><a class="" href="/my-complaints" data-discover="true">Khiếu nại của tôi</a><a class="" href="/admin/overview" data-discover="true">StayHub Admin</a></nav><div class="mobile-menu-foot"><p class="cf-mobile-user">Admin User</p><button type="button" class="login-btn"><span role="img" aria-label="logout" class="anticon anticon-logout"><svg viewBox="64 64 896 896" focusable="false" data-icon="logout" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M868 732h-70.3c-4.8 0-9.3 2.1-12.3 5.8-7 8.5-14.5 16.7-22.4 24.5a353.84 353.84 0 01-112.7 75.9A352.8 352.8 0 01512.4 866c-47.9 0-94.3-9.4-137.9-27.8a353.84 353.84 0 01-112.7-75.9 353.28 353.28 0 01-76-112.5C167.3 606.2 158 559.9 158 512s9.4-94.2 27.8-137.8c17.8-42.1 43.4-80 76-112.5s70.5-58.1 112.7-75.9c43.6-18.4 90-27.8 137.9-27.8 47.9 0 94.3 9.3 137.9 27.8 42.2 17.8 80.1 43.4 112.7 75.9 7.9 7.9 15.3 16.1 22.4 24.5 3 3.7 7.6 5.8 12.3 5.8H868c6.3 0 10.2-7 6.7-12.3C798 160.5 663.8 81.6 511.3 82 271.7 82.6 79.6 277.1 82 516.4 84.4 751.9 276.2 942 512.4 942c152.1 0 285.7-78.8 362.3-197.7 3.4-5.3-.4-12.3-6.7-12.3zm88.9-226.3L815 393.7c-5.3-4.2-13-.4-13 6.3v76H488c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h314v76c0 6.7 7.8 10.5 13 6.3l141.9-112a8 8 0 000-12.6z"></path></svg></span> Đăng xuất</button><p class="cf-mobile-locale">Tiếng Việt · VND</p></div></dialog><main id="main" tabindex="-1" class="flex-1 w-full"></main><footer class="ref-ui ref-site-footer"><div class="ref-wrap"><div class="ref-footer-cols"><section><h2 class="ref-footer-heading">Khám phá</h2><ul class="ref-footer-list"><li><a href="/explore" data-discover="true">Tìm chỗ nghỉ</a></li><li><a href="/experiences" data-discover="true">Trải nghiệm</a></li><li><a href="/services" data-discover="true">Dịch vụ</a></li></ul></section><section><h2 class="ref-footer-heading">Chuyến đi của bạn</h2><ul class="ref-footer-list"><li><a href="/account/saved-stays" data-discover="true">Chỗ nghỉ đã lưu</a></li><li><a href="/my-bookings" data-discover="true">Đặt phòng của tôi</a></li><li><a href="/my-complaints" data-discover="true">Khiếu nại của tôi</a></li></ul></section><section><h2 class="ref-footer-heading">Tài khoản</h2><ul class="ref-footer-list"><li><a href="/account" data-discover="true">Tài khoản của tôi</a></li><li><a href="/admin/overview" data-discover="true">StayHub Admin</a></li></ul></section></div><div class="ref-footer-bottom"><div class="ref-footer-legal"><span>© 2026 StayHub</span></div><div class="cf-footer-locale ref-footer-prefs"><span class="ref-pref-label"><span class="cf-icon" aria-hidden="true"><svg class="ref-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.4 3.9 5.5 3.9 9s-1.4 6.6-3.9 9c-2.5-2.4-3.9-5.5-3.9-9S9.5 5.4 12 3Z"></path></svg></span>Tiếng Việt (VN)</span><span class="ref-pref-label">₫ VND</span></div></div></div></footer><div class="client-toast " id="toast" role="status" aria-live="polite"></div></div>"
+
+ ❯ src/app/layouts/AppLayout.test.tsx:99:20
+     97|     )
+     98|     expect(markup).toContain('StayHub Admin')
+     99|     expect(markup).toContain('href="/admin/users"')
+       |                    ^
+    100|   })
+    101| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 133 passed (134)
+      Tests  1 failed | 683 passed (684)
+   Start at  12:21:29
+   Duration  120.80s (import 90%, tests 8%, transform 1%)
+
+     Import  525 modules were evaluated 2907 times · 306.28s total, 90% of tracked time
+             ~61.85s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+

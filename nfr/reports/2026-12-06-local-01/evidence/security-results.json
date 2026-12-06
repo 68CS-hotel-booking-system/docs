@@ -1,0 +1,137 @@
+{
+  "at": "2026-12-06T05:54:46.479Z",
+  "base": "http://127.0.0.1:18083",
+  "tests": [
+    {
+      "name": "NFR-003-timed-invalid-logins",
+      "startedAt": "2026-12-06T05:54:46.480Z",
+      "elapsedSeconds": 2.315,
+      "attempts": [
+        {
+          "at": "2026-12-06T05:54:46.989Z",
+          "attempt": 1,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 509.9027
+        },
+        {
+          "at": "2026-12-06T05:54:47.163Z",
+          "attempt": 2,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 172.24310000000003
+        },
+        {
+          "at": "2026-12-06T05:54:47.370Z",
+          "attempt": 3,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 207.47969999999998
+        },
+        {
+          "at": "2026-12-06T05:54:47.538Z",
+          "attempt": 4,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 167.51690000000008
+        },
+        {
+          "at": "2026-12-06T05:54:47.719Z",
+          "attempt": 5,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 181.1246000000001
+        },
+        {
+          "at": "2026-12-06T05:54:47.886Z",
+          "attempt": 6,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 166.5793000000001
+        },
+        {
+          "at": "2026-12-06T05:54:48.056Z",
+          "attempt": 7,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 170.8040000000001
+        },
+        {
+          "at": "2026-12-06T05:54:48.227Z",
+          "attempt": 8,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 170.6409000000001
+        },
+        {
+          "at": "2026-12-06T05:54:48.449Z",
+          "attempt": 9,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 222.45919999999978
+        },
+        {
+          "at": "2026-12-06T05:54:48.614Z",
+          "attempt": 10,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 165.1518000000001
+        },
+        {
+          "at": "2026-12-06T05:54:48.794Z",
+          "attempt": 11,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 179.77250000000004
+        }
+      ],
+      "pass": false
+    },
+    {
+      "name": "NFR-008-password-hash-197",
+      "changeStatus": 200,
+      "encoding": "pbkdf2-v1",
+      "saltBytes": 16,
+      "verifiedIterations": 600000,
+      "derivedHashMatches": true,
+      "oldAccessTokenStatus": 401,
+      "newLoginStatus": 200,
+      "pass": true
+    },
+    {
+      "name": "NFR-008-password-hash-198",
+      "changeStatus": 200,
+      "encoding": "pbkdf2-v1",
+      "saltBytes": 16,
+      "verifiedIterations": 600000,
+      "derivedHashMatches": true,
+      "oldAccessTokenStatus": 401,
+      "newLoginStatus": 200,
+      "pass": true
+    },
+    {
+      "name": "NFR-008-new-password-salts",
+      "samples": 2,
+      "distinctSalts": 2,
+      "pass": true
+    },
+    {
+      "name": "NFR-008-refresh-ttl-and-csrf",
+      "refreshTtlSeconds": 604799.779,
+      "originalExpiresAt": "2026-12-13 05:54:51.155246+00",
+      "rotatedExpiresAt": "2026-12-13 05:54:51.155246+00",
+      "csrfMissingHeaderStatus": 400,
+      "rotationStatus": 200,
+      "invalidHashRows": 0,
+      "pass": false
+    },
+    {
+      "name": "NFR-005-same-key-different-content",
+      "firstStatus": 201,
+      "changedContentStatus": 409,
+      "code": "IDEMPOTENCY_CONFLICT",
+      "dbRows": 1,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-06T05:56:34.999Z",
+  "correction": "Source uses IdentityException.invalid for failed CSRF and returns 400, not 403; confirmed with full response and positive control.",
+  "missingHeaderStatus": 400,
+  "code": "VALIDATION_FAILED",
+  "detail": "Yêu cầu không vượt qua kiểm tra bảo vệ CSRF.",
+  "matchingCookieHeaderStatus": 200,
+  "pass": true
+}

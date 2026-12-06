@@ -1,0 +1,17 @@
+{
+  "run": "warmup",
+  "checks": {
+    "rate": 1,
+    "passes": 2407,
+    "fails": 0
+  },
+  "unexpected_error": {
+    "fails": 2407,
+    "rate": 0,
+    "passes": 0
+  },
+  "dropped_iterations": {
+    "count": 0,
+    "rate": 0
+  }
+}

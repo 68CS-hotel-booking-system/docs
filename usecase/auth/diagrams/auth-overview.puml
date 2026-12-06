@@ -1,0 +1,62 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.5
+skinparam actorBorderColor #222222
+skinparam actorBorderThickness 1.5
+skinparam actorFontColor #111111
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #222222
+skinparam usecaseBorderThickness 1.5
+skinparam usecaseFontColor #111111
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #222222
+skinparam rectangleBorderThickness 1.5
+skinparam nodesep 35
+skinparam ranksep 60
+skinparam defaultFontSize 14
+title Auth — Tài khoản và phân quyền
+actor "Người dùng\nchưa đăng nhập" as Guest
+actor "Người dùng\nđã đăng nhập" as Signed
+actor "Quản trị viên" as Admin
+actor "Dịch vụ email" as Email
+actor "Google Identity" as Google
+rectangle "Hệ thống StayHub — Auth" {
+  usecase "UC-001\nĐăng nhập" as UC001
+  usecase "UC-002\nKhôi phục mật khẩu" as UC002
+  usecase "UC-003\nĐăng ký tài khoản" as UC003
+  usecase "UC-004\nXác minh email" as UC004
+  usecase "UC-005\nĐăng nhập bằng Google" as UC005
+  usecase "UC-006\nĐăng xuất" as UC006
+  usecase "UC-007\nQuản lý hồ sơ cá nhân" as UC007
+  usecase "UC-008\nĐổi mật khẩu" as UC008
+  usecase "UC-009\nTra cứu tài khoản" as UC009
+  usecase "UC-010\nTạo tài khoản từ quản trị\n[Chưa triển khai]" as UC010
+  usecase "UC-011\nĐổi trạng thái tài khoản" as UC011
+  usecase "UC-012\nQuản lý vai trò tài khoản" as UC012
+  usecase "UC-013\nGửi lại email xác minh" as UC013
+}
+Guest -- UC001
+Guest -- UC002
+UC002 -- Email
+Guest -- UC003
+UC003 -- Email
+Guest -- UC004
+Guest -- UC005
+UC005 -- Google
+Signed -- UC006
+Signed -- UC007
+Signed -- UC008
+Admin -- UC009
+Admin -- UC010
+Admin -- UC011
+Admin -- UC012
+Admin -- UC013
+UC013 -- Email
+Signed <|-- Admin
+@enduml

@@ -1,0 +1,54 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.5
+skinparam actorBorderColor #222222
+skinparam actorBorderThickness 1.5
+skinparam actorFontColor #111111
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #222222
+skinparam usecaseBorderThickness 1.5
+skinparam usecaseFontColor #111111
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #222222
+skinparam rectangleBorderThickness 1.5
+skinparam nodesep 35
+skinparam ranksep 60
+skinparam defaultFontSize 14
+title Booking — Đơn đặt phòng và tra cứu vận hành
+actor "Khách hàng" as customer
+actor "Chủ khách sạn" as owner
+actor "Quản lý khách sạn" as manager
+actor "Lễ tân" as receptionist
+actor "Quản trị viên" as admin
+rectangle "Hệ thống StayHub — Booking" {
+  usecase "UC-014\nTạo đơn đặt phòng" as UC014
+  usecase "UC-015\nXem danh sách đơn của tôi" as UC015
+  usecase "UC-016\nXem chi tiết đơn của tôi" as UC016
+  usecase "UC-017\nHủy đơn đặt phòng" as UC017
+  usecase "UC-018\nXem danh sách đơn khách\nsạn" as UC018
+  usecase "UC-019\nXem chi tiết đơn khách\nsạn" as UC019
+  usecase "UC-020\nTra cứu khách đặt phòng" as UC020
+  usecase "UC-021\nXem báo cáo vận hành" as UC021
+}
+customer -- UC014
+customer -- UC015
+customer -- UC016
+customer -- UC017
+owner -- UC018
+UC018 -- manager
+UC018 -- receptionist
+admin -- UC018
+owner -- UC019
+UC019 -- manager
+UC019 -- receptionist
+admin -- UC019
+owner -- UC020
+owner -- UC021
+admin -- UC021
+@enduml

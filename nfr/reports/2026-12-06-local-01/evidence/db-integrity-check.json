@@ -1,0 +1,22 @@
+[
+  {
+    "container": "nfr-pg-20261206",
+    "result": {
+      "orphanItems": 0,
+      "orphanNightPrices": 0,
+      "orphanHolds": 0,
+      "faultTriggers": 0
+    },
+    "database": "nfr"
+  },
+  {
+    "container": "nfr-restore-pg-20261206",
+    "result": {
+      "orphanItems": 0,
+      "orphanNightPrices": 0,
+      "orphanHolds": 0,
+      "faultTriggers": 0
+    },
+    "database": "restored"
+  }
+]

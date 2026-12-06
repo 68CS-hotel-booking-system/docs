@@ -1,0 +1,1104 @@
+paths:
+  /api/v1/management/hotels/{hotelId}/image-albums:
+    get:
+      operationId: media_get_management_hotels_by_hotel_id_image_albums
+      tags:
+      - media
+      summary: Danh sách — management/hotels/{hotelId}/image-albums
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'', ''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        R2 được bật. Có HOTEL_OWNER, tài khoản hoạt động/đã xác minh và là Owner hoặc Manager ACTIVE của hotel,
+        không có ADMIN; không có hồ sơ PENDING; có expectedVersion của hotel cho mỗi thao tác ghi.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_array
+              example:
+                message: Lấy danh sách album ảnh thành công.
+                data:
+                - mediaId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/ManagementHotelImageAlbumController.java:54
+      x-documentation: get-management-hotels-by-hotel-id-image-albums.md
+      x-conditional-property: storage.r2.enabled=true
+    post:
+      operationId: media_post_management_hotels_by_hotel_id_image_albums
+      tags:
+      - media
+      summary: Tạo — management/hotels/{hotelId}/image-albums
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'', ''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        R2 được bật. Có HOTEL_OWNER, tài khoản hoạt động/đã xác minh và là Owner hoặc Manager ACTIVE của hotel,
+        không có ADMIN; không có hồ sơ PENDING; có expectedVersion của hotel cho mỗi thao tác ghi.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_HotelImageAlbumResponse
+              example:
+                message: Tạo album ảnh thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  name: Khách sạn Minh Họa
+                  description: Thông tin minh họa.
+                  sortOrder: 0
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/CreateHotelImageAlbumRequest
+            example:
+              name: Khách sạn Minh Họa
+              description: Thông tin minh họa.
+              expectedVersion: 0
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/ManagementHotelImageAlbumController.java:67
+      x-documentation: post-management-hotels-by-hotel-id-image-albums.md
+      x-conditional-property: storage.r2.enabled=true
+  /api/v1/management/hotels/{hotelId}/image-albums/{albumId}:
+    patch:
+      operationId: media_patch_management_hotels_by_hotel_id_image_albums_by_album_id
+      tags:
+      - media
+      summary: Cập nhật — management/hotels/{hotelId}/image-albums/{albumId}
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'', ''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        R2 được bật. Có HOTEL_OWNER, tài khoản hoạt động/đã xác minh và là Owner hoặc Manager ACTIVE của hotel,
+        không có ADMIN; không có hồ sơ PENDING; có expectedVersion của hotel cho mỗi thao tác ghi.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_HotelImageAlbumResponse
+              example:
+                message: Cập nhật album ảnh thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  name: Khách sạn Minh Họa
+                  description: Thông tin minh họa.
+                  sortOrder: 0
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: albumId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/UpdateHotelImageAlbumRequest
+            example:
+              name: Khách sạn Minh Họa
+              description: Thông tin minh họa.
+              expectedVersion: 0
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/ManagementHotelImageAlbumController.java:88
+      x-documentation: patch-management-hotels-by-hotel-id-image-albums-by-album-id.md
+      x-conditional-property: storage.r2.enabled=true
+    delete:
+      operationId: media_delete_management_hotels_by_hotel_id_image_albums_by_album_id
+      tags:
+      - media
+      summary: Xóa — management/hotels/{hotelId}/image-albums/{albumId}
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'', ''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        R2 được bật. Có HOTEL_OWNER, tài khoản hoạt động/đã xác minh và là Owner hoặc Manager ACTIVE của hotel,
+        không có ADMIN; không có hồ sơ PENDING; có expectedVersion của hotel cho mỗi thao tác ghi.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_DeleteHotelImageAlbumResponse
+              example:
+                message: Xóa album ảnh thành công.
+                data:
+                  accepted: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: albumId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: expectedVersion
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 0
+        example: 0
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/ManagementHotelImageAlbumController.java:130
+      x-documentation: delete-management-hotels-by-hotel-id-image-albums-by-album-id.md
+      x-conditional-property: storage.r2.enabled=true
+  /api/v1/management/hotels/{hotelId}/image-albums/order:
+    put:
+      operationId: media_reorder
+      tags:
+      - media
+      summary: Sắp xếp album
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'', ''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        R2 được bật. Có HOTEL_OWNER, tài khoản hoạt động/đã xác minh và là Owner hoặc Manager ACTIVE của hotel,
+        không có ADMIN; không có hồ sơ PENDING; có expectedVersion của hotel cho mỗi thao tác ghi.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_array
+              example:
+                message: Sắp xếp album ảnh thành công.
+                data:
+                - mediaId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/ReorderHotelImageAlbumsRequest
+            example:
+              albumIds:
+              - 11111111-1111-4111-8111-111111111111
+              expectedVersion: 0
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/ManagementHotelImageAlbumController.java:112
+      x-documentation: reorder.md
+      x-conditional-property: storage.r2.enabled=true
+  /api/v1/management/hotels/{hotelId}/images:
+    get:
+      operationId: media_get_management_hotels_by_hotel_id_images
+      tags:
+      - media
+      summary: Danh sách — management/hotels/{hotelId}/images
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'', ''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        R2 được bật và cấu hình hợp lệ. Tài khoản hoạt động, đã xác minh email, có HOTEL_OWNER và là Owner hiện
+        tại hoặc Manager ACTIVE đúng hotel, không có ADMIN; không có hồ sơ duyệt PENDING; có expectedVersion hiện
+        tại của hotel để lưu bộ ảnh.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_array
+              example:
+                message: Danh sách liên kết ảnh quản lý thành công.
+                data:
+                - mediaId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/ManagementHotelImageController.java:36
+      x-documentation: get-management-hotels-by-hotel-id-images.md
+      x-conditional-property: storage.r2.enabled=true
+    put:
+      operationId: media_put_management_hotels_by_hotel_id_images
+      tags:
+      - media
+      summary: Thay danh sách — management/hotels/{hotelId}/images
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'', ''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        R2 được bật và cấu hình hợp lệ. Tài khoản hoạt động, đã xác minh email, có HOTEL_OWNER và là Owner hiện
+        tại hoặc Manager ACTIVE đúng hotel, không có ADMIN; không có hồ sơ duyệt PENDING; có expectedVersion hiện
+        tại của hotel để lưu bộ ảnh.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_array
+              example:
+                message: Thay bộ ảnh, thứ tự và tối đa một cover thành công.
+                data:
+                - mediaId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/ReplaceHotelImagesRequest
+            example:
+              images:
+              - mediaId: 11111111-1111-4111-8111-111111111111
+                albumId: 11111111-1111-4111-8111-111111111111
+                sortOrder: 0
+                cover: true
+              expectedVersion: 0
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/ManagementHotelImageController.java:52
+      x-documentation: put-management-hotels-by-hotel-id-images.md
+      x-conditional-property: storage.r2.enabled=true
+  /api/v1/media:
+    post:
+      operationId: media_upload
+      tags:
+      - media
+      summary: Tải ảnh hotel
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'', ''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        R2 được bật và cấu hình hợp lệ. Tài khoản hoạt động, đã xác minh email, có HOTEL_OWNER và là Owner hiện
+        tại hoặc Manager ACTIVE đúng hotel, không có ADMIN; không có hồ sơ duyệt PENDING; có expectedVersion hiện
+        tại của hotel để lưu bộ ảnh.
+
+
+        R2 được bật; tài khoản hoạt động/đã xác minh có HOTEL_OWNER, không có ADMIN, có quyền đọc quản lý hotel;
+        không có hồ sơ PENDING. Loại phòng thuộc hotel, media là ảnh HOTEL_IMAGE READY của cùng hotel.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_MediaResponse
+              example:
+                message: Tải và kiểm tra ảnh thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  purpose: HOTEL_IMAGE
+                  status: READY
+                  contentType: image/jpeg
+                  sizeBytes: 1
+                  createdAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/UploadHotelImageRequest
+            example:
+              file: '@sample-image.jpg'
+              purpose: HOTEL_IMAGE
+              hotelId: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/MediaController.java:69
+      x-documentation: upload.md
+      x-conditional-property: storage.r2.enabled=true
+  /api/v1/users/me/avatar:
+    put:
+      operationId: media_upload_avatar
+      tags:
+      - media
+      summary: Cập nhật avatar
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đã đăng nhập bằng tài khoản hợp lệ; R2 được bật; có tệp ảnh đáp ứng kiểm tra nội dung và giới hạn upload.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_UserAvatarResponse
+              example:
+                message: Đã cập nhật ảnh đại diện.
+                data:
+                  mediaId: 11111111-1111-4111-8111-111111111111
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+              - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+            example:
+              file: '@sample-image.jpg'
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/MediaController.java:86
+      x-documentation: upload-avatar.md
+      x-conditional-property: storage.r2.enabled=true
+    get:
+      operationId: media_get_avatar
+      tags:
+      - media
+      summary: Avatar hiện tại
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đã đăng nhập bằng tài khoản hợp lệ; R2 được bật; có tệp ảnh đáp ứng kiểm tra nội dung và giới hạn upload.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_UserAvatarResponse
+              example:
+                message: Thành công.
+                data:
+                  mediaId: 11111111-1111-4111-8111-111111111111
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/MediaController.java:99
+      x-documentation: get-avatar.md
+      x-conditional-property: storage.r2.enabled=true
+  /api/v1/media/{mediaId}/access:
+    get:
+      operationId: media_get_media_by_media_id_access
+      tags:
+      - media
+      summary: Lấy URL ảnh — media/{mediaId}/access
+      description: 'Đã đăng nhập bằng tài khoản hợp lệ; R2 được bật; có tệp ảnh đáp ứng kiểm tra nội dung và giới
+        hạn upload.
+
+
+        Ảnh phải READY. Xem công khai: hotel ACTIVE; ảnh loại phòng còn yêu cầu loại phòng ACTIVE. Xem ảnh hotel
+        chưa công khai cần đăng nhập và qua quyền đọc quản lý hotel; avatar chỉ dành cho chính chủ hiện hành. API
+        access/ảnh loại phòng yêu cầu bật R2.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_MediaAccessResponse
+              example:
+                message: URL truy cập ảnh theo quyền thành công.
+                data:
+                  mediaId: 11111111-1111-4111-8111-111111111111
+                  url: https://example.com/payment
+                  expiresAt: '2026-12-05T10:05:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: mediaId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/MediaController.java:129
+      x-documentation: get-media-by-media-id-access.md
+      x-conditional-property: storage.r2.enabled=true
+  /api/v1/hotels/{hotelId}/gallery:
+    get:
+      operationId: media_get_hotels_by_hotel_id_gallery
+      tags:
+      - media
+      summary: Tra cứu — hotels/{hotelId}/gallery
+      description: 'Ảnh phải READY. Xem công khai: hotel ACTIVE; ảnh loại phòng còn yêu cầu loại phòng ACTIVE. Xem
+        ảnh hotel chưa công khai cần đăng nhập và qua quyền đọc quản lý hotel; avatar chỉ dành cho chính chủ hiện
+        hành. API access/ảnh loại phòng yêu cầu bật R2.'
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PublicHotelGalleryResponse
+              example:
+                message: Lấy ảnh khách sạn thành công.
+                data:
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  images:
+                  - mediaId: 11111111-1111-4111-8111-111111111111
+                    albumId: 11111111-1111-4111-8111-111111111111
+                    sortOrder: 0
+                    cover: true
+                  albums:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    name: Khách sạn Minh Họa
+                    description: Thông tin minh họa.
+                    sortOrder: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/PublicHotelGalleryController.java:20
+      x-documentation: get-hotels-by-hotel-id-gallery.md
+  /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/images:
+    post:
+      operationId: media_post_management_hotels_by_hotel_id_room_types_by_room_type_id_images
+      tags:
+      - media
+      summary: Gắn ảnh — management/hotels/{hotelId}/room-types/{roomTypeId}/images
+      description: 'Điều kiện tại controller: `hasRole(''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm vi riêng
+        được ghi ở dưới và trong Use Case liên quan.
+
+
+        R2 được bật; tài khoản hoạt động/đã xác minh có HOTEL_OWNER, không có ADMIN, có quyền đọc quản lý hotel;
+        không có hồ sơ PENDING. Loại phòng thuộc hotel, media là ảnh HOTEL_IMAGE READY của cùng hotel.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_RoomTypeImageResponse
+              example:
+                message: Đã gắn ảnh vào hạng phòng.
+                data:
+                  mediaId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: roomTypeId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/AttachRoomTypeImageRequest
+            example:
+              mediaId: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/RoomTypeImageController.java:31
+      x-documentation: post-management-hotels-by-hotel-id-room-types-by-room-type-id-images.md
+      x-conditional-property: storage.r2.enabled=true
+    get:
+      operationId: media_list_management
+      tags:
+      - media
+      summary: Danh sách quản lý
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'', ''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        R2 được bật; tài khoản hoạt động/đã xác minh có HOTEL_OWNER, không có ADMIN, có quyền đọc quản lý hotel;
+        không có hồ sơ PENDING. Loại phòng thuộc hotel, media là ảnh HOTEL_IMAGE READY của cùng hotel.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_array
+              example:
+                message: Thành công.
+                data:
+                - mediaId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: roomTypeId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/RoomTypeImageController.java:45
+      x-documentation: list-management.md
+      x-conditional-property: storage.r2.enabled=true
+  /api/v1/hotels/{hotelId}/room-types/{roomTypeId}/images:
+    get:
+      operationId: media_list_public
+      tags:
+      - media
+      summary: Ảnh loại phòng công khai
+      description: 'Ảnh phải READY. Xem công khai: hotel ACTIVE; ảnh loại phòng còn yêu cầu loại phòng ACTIVE. Xem
+        ảnh hotel chưa công khai cần đăng nhập và qua quyền đọc quản lý hotel; avatar chỉ dành cho chính chủ hiện
+        hành. API access/ảnh loại phòng yêu cầu bật R2.
+
+
+        Controller chỉ được đăng ký khi `storage.r2.enabled=true`; public gallery có cấu hình riêng.'
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_array
+              example:
+                message: Thành công.
+                data:
+                - mediaId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: roomTypeId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/media/api/controller/RoomTypeImageController.java:52
+      x-documentation: list-public.md
+      x-conditional-property: storage.r2.enabled=true

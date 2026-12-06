@@ -1,0 +1,55 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.5
+skinparam actorBorderColor #222222
+skinparam actorBorderThickness 1.5
+skinparam actorFontColor #111111
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #222222
+skinparam usecaseBorderThickness 1.5
+skinparam usecaseFontColor #111111
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #222222
+skinparam rectangleBorderThickness 1.5
+skinparam nodesep 35
+skinparam ranksep 60
+skinparam defaultFontSize 14
+title Hotel — Các Use Case trọng tâm
+actor "Người xem" as viewer
+actor "Chủ khách sạn" as owner
+actor "Quản lý khách sạn" as manager
+actor "Quản trị viên" as admin
+rectangle "Hệ thống StayHub — Hotel" {
+  usecase "UC-029\nTra cứu và xem thông tin\nkhách sạn" as UC029
+  usecase "UC-030\nTạo hồ sơ khách sạn" as UC030
+  usecase "UC-031\nCập nhật thông tin và\nchính sách khách sạn" as UC031
+  usecase "UC-032\nGửi hồ sơ khách sạn để\nxét duyệt" as UC032
+  usecase "UC-033\nXét duyệt hồ sơ mở bán\nkhách sạn" as UC033
+  usecase "UC-034\nQuản lý trạng thái mở bán\nkhách sạn" as UC034
+  usecase "UC-035\nThiết lập danh mục loại\nphòng" as UC035
+  usecase "UC-036\nThiết lập danh mục phòng\nvật lý" as UC036
+  usecase "UC-037\nPhân công và thu hồi nhân\nsự khách sạn" as UC037
+}
+viewer -- UC029
+owner -- UC030
+admin -- UC030
+owner -- UC031
+UC031 -- manager
+owner -- UC032
+admin -- UC033
+owner -- UC034
+UC034 -- manager
+admin -- UC034
+owner -- UC035
+UC035 -- manager
+owner -- UC036
+UC036 -- manager
+owner -- UC037
+UC037 -- manager
+@enduml

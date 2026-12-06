@@ -1,0 +1,14 @@
+{
+  "data": "Dedicated test containers and local dump retained; product repositories preserved",
+  "frontendTestServers": "15173 and 15174 terminated by verified PID; no listeners",
+  "containerStates": [
+    "/nfr-be-20261206 exited",
+    "/nfr-pg-20261206 exited",
+    "/nfr-media-be-20261206 exited",
+    "/nfr-ipn-be-20261206 exited",
+    "/nfr-restore-be-20261206 exited",
+    "/nfr-restore-pg-20261206 exited",
+    "/nfr-s3-stub-20261206 exited"
+  ],
+  "at": "2026-12-06T06:10:51.5470111Z"
+}

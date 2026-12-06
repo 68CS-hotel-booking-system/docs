@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.5
+skinparam actorBorderColor #222222
+skinparam actorBorderThickness 1.5
+skinparam actorFontColor #111111
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #222222
+skinparam usecaseBorderThickness 1.5
+skinparam usecaseFontColor #111111
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #222222
+skinparam rectangleBorderThickness 1.5
+skinparam nodesep 35
+skinparam ranksep 60
+title UC-018 — Xem danh sách đơn của khách sạn
+actor "Chủ khách sạn" as owner
+actor "Quản lý khách sạn" as manager
+actor "Lễ tân" as receptionist
+actor "Quản trị viên" as admin
+rectangle "StayHub — Booking" {
+  usecase "UC-018\nXem danh sách đơn khách sạn" as Goal
+}
+owner -- Goal
+Goal -- manager
+Goal -- receptionist
+admin -- Goal
+@enduml

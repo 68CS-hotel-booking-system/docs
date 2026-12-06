@@ -1,0 +1,2007 @@
+paths:
+  /api/v1/bookings/{bookingId}/cancellation:
+    get:
+      operationId: booking_get_bookings_by_booking_id_cancellation
+      tags:
+      - booking
+      summary: quote
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đăng nhập bằng tài khoản hoạt động và sở hữu booking; trạng thái/thời điểm/khoản thu đáp ứng điều kiện hủy
+        hiện tại.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_CancellationQuoteResponse
+              example:
+                message: Chính sách hủy đơn.
+                data:
+                  canCancel: true
+                  message: Thành công.
+                  expectedVersion: 0
+                  refundAmount: 1000000
+                  currency: VND
+                  cutoff: '2026-12-31T10:00:00Z'
+                  cancellationPolicy: FLEXIBLE
+                  refundPercent: 1
+                  cancellationFeeAmount: 1000000
+                  freeCancellationUntil: '2026-12-31T10:00:00Z'
+                  partialRefundUntil: '2026-12-31T10:00:00Z'
+                  refundChannel: VNPAY_ORIGINAL
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: bookingId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/booking/api/controller/BookingCancellationController.java:56
+      x-documentation: get-bookings-by-booking-id-cancellation.md
+  /api/v1/bookings/{bookingId}/cancel:
+    post:
+      operationId: booking_cancel
+      tags:
+      - booking
+      summary: cancel
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đăng nhập bằng tài khoản hoạt động và sở hữu booking; trạng thái/thời điểm/khoản thu đáp ứng điều kiện hủy
+        hiện tại.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_CancelBookingResponse
+              example:
+                message: Đã xử lý hủy đơn đặt phòng.
+                data:
+                  status: CANCELLED
+                  currency: VND
+                  cancellation:
+                    cancellationFeeAmount: 0
+                    refundAmount: 0
+                    refundStatus: NOT_REQUIRED
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: bookingId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/CancelRequest
+            example:
+              expectedVersion: 0
+              expectedRefundAmount: 1000000
+              reason: Lý do thao tác minh họa.
+      x-source: src/main/java/com/team/hotelbooking/booking/api/controller/BookingCancellationController.java:66
+      x-documentation: cancel.md
+  /api/v1/bookings:
+    post:
+      operationId: booking_create_booking
+      tags:
+      - booking
+      summary: Tạo đơn đặt phòng, lưu giá/phụ thu và thông tin người đặt/người ở
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đăng nhập bằng tài khoản hoạt động, đã xác minh email; hotel/loại phòng nhận đặt, hợp đồng phù hợp còn hiệu
+        lực; kỳ ở, sức chứa, giá và khả năng phân bổ phòng hợp lệ.'
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_BookingDetailResponse
+              example:
+                message: Tạo đơn đặt phòng thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  bookingCode: BK-DEMO-001
+                  customerId: 11111111-1111-4111-8111-111111111111
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  booker:
+                    fullName: Nguyễn Văn An
+                    email: customer@example.com
+                    phone: '+84901234567'
+                  guest:
+                    fullName: Nguyễn Văn An
+                    email: customer@example.com
+                    phone: '+84901234567'
+                  checkIn: '2026-12-10'
+                  checkOut: '2026-12-12'
+                  days: 3
+                  nights: 2
+                  standardCheckInTime: '14:00:00'
+                  standardCheckOutTime: '12:00:00'
+                  expectedCheckInTime: '14:00:00'
+                  expectedCheckOutTime: '12:00:00'
+                  adults: 2
+                  children: 0
+                  status: PENDING_PAYMENT
+                  currency: VND
+                  roomSubtotalAmount: 2000000
+                  earlyCheckInSurchargeAmount: 0
+                  lateCheckOutSurchargeAmount: 0
+                  extraGuestSurchargeAmount: 0
+                  surchargeAmount: 0
+                  subtotalAmount: 2000000
+                  discountAmount: 0
+                  totalAmount: 2000000
+                  expiresAt: '2026-12-05T10:15:00Z'
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+                  items:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    roomTypeId: 11111111-1111-4111-8111-111111111111
+                    roomTypeName: Phòng Deluxe
+                    quantity: 1
+                    adults: 2
+                    children: 0
+                    extraGuests: 0
+                    roomSubtotalAmount: 2000000
+                    earlyCheckInSurchargeAmount: 0
+                    lateCheckOutSurchargeAmount: 0
+                    extraGuestSurchargeAmount: 0
+                    surchargeAmount: 0
+                    subtotalAmount: 2000000
+                    nightlyPrices:
+                    - stayDate: '2026-12-10'
+                      unitPrice: 1000000
+                    - stayDate: '2026-12-11'
+                      unitPrice: 1000000
+                  paymentHandoff:
+                    bookingId: 11111111-1111-4111-8111-111111111111
+                    bookingCode: BK-DEMO-001
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    customerId: 11111111-1111-4111-8111-111111111111
+                    roomSubtotalAmount: 1000000
+                    surchargeAmount: 0
+                    subtotalAmount: 1000000
+                    discountAmount: 0
+                    payableAmount: 1000000
+                    currency: VND
+                    bookingStatus: Minh họa
+                    holdExpiresAt: '2026-12-31T10:00:00Z'
+                  cancellationPolicy: FLEXIBLE
+                  freeCancellationUntil: '2026-12-09T07:00:00Z'
+                  partialRefundUntil: null
+                  partialRefundPercent: 0
+                  cancellationFeeAmount: 0
+                  refundAmount: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+        example: Minh họa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/CreateBookingRequest
+            example:
+              hotelId: 11111111-1111-4111-8111-111111111111
+              checkIn: '2026-12-10'
+              checkOut: '2026-12-12'
+              expectedCheckInTime: '14:00:00'
+              expectedCheckOutTime: '12:00:00'
+              booker:
+                fullName: Nguyễn Văn An
+                email: customer@example.com
+                phone: '+84901234567'
+              guest:
+                fullName: Nguyễn Văn An
+                email: customer@example.com
+                phone: '+84901234567'
+              items:
+              - roomTypeId: 11111111-1111-4111-8111-111111111111
+                quantity: 1
+                adults: 2
+                children: 0
+              quotedTotalAmount: 2000000
+              voucherCode: null
+      x-source: src/main/java/com/team/hotelbooking/booking/api/controller/BookingController.java:52
+      x-documentation: create-booking.md
+    get:
+      operationId: booking_list_bookings
+      tags:
+      - booking
+      summary: Xem danh sách đơn đặt phòng của khách hàng
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Có phiên xác thực hợp lệ và tài khoản đang hoạt động.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_BookingSummaryResponse
+              example:
+                message: Lấy danh sách đơn đặt phòng thành công.
+                data:
+                  content:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    bookingCode: BK-DEMO-001
+                    customerId: 11111111-1111-4111-8111-111111111111
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    bookerName: Nguyễn Văn An
+                    guestName: Nguyễn Văn An
+                    checkIn: '2026-12-10'
+                    checkOut: '2026-12-12'
+                    days: 3
+                    nights: 2
+                    expectedCheckInTime: '14:00:00'
+                    expectedCheckOutTime: '12:00:00'
+                    adults: 2
+                    children: 0
+                    status: PENDING_PAYMENT
+                    currency: VND
+                    roomSubtotalAmount: 2000000
+                    surchargeAmount: 0
+                    subtotalAmount: 2000000
+                    discountAmount: 0
+                    totalAmount: 2000000
+                    expiresAt: '2026-12-05T10:15:00Z'
+                    createdAt: '2026-12-05T10:00:00Z'
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+                  first: true
+                  last: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: query
+        name: status
+        required: false
+        schema:
+          type: string
+        example: ACTIVE
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/booking/api/controller/BookingController.java:73
+      x-documentation: list-bookings.md
+  /api/v1/bookings/{bookingId}:
+    get:
+      operationId: booking_get_booking_detail
+      tags:
+      - booking
+      summary: Xem chi tiết đơn đặt phòng của khách hàng
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đăng nhập bằng tài khoản đang hoạt động và sở hữu booking cần xem.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_BookingDetailResponse
+              example:
+                message: Lấy chi tiết đơn đặt phòng thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  bookingCode: BK-DEMO-001
+                  customerId: 11111111-1111-4111-8111-111111111111
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  booker:
+                    fullName: Nguyễn Văn An
+                    email: customer@example.com
+                    phone: '+84901234567'
+                  guest:
+                    fullName: Nguyễn Văn An
+                    email: customer@example.com
+                    phone: '+84901234567'
+                  checkIn: '2026-12-10'
+                  checkOut: '2026-12-12'
+                  days: 3
+                  nights: 2
+                  standardCheckInTime: '14:00:00'
+                  standardCheckOutTime: '12:00:00'
+                  expectedCheckInTime: '14:00:00'
+                  expectedCheckOutTime: '12:00:00'
+                  adults: 2
+                  children: 0
+                  status: PENDING_PAYMENT
+                  currency: VND
+                  roomSubtotalAmount: 2000000
+                  earlyCheckInSurchargeAmount: 0
+                  lateCheckOutSurchargeAmount: 0
+                  extraGuestSurchargeAmount: 0
+                  surchargeAmount: 0
+                  subtotalAmount: 2000000
+                  discountAmount: 0
+                  totalAmount: 2000000
+                  expiresAt: '2026-12-05T10:15:00Z'
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+                  items:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    roomTypeId: 11111111-1111-4111-8111-111111111111
+                    roomTypeName: Phòng Deluxe
+                    quantity: 1
+                    adults: 2
+                    children: 0
+                    extraGuests: 0
+                    roomSubtotalAmount: 2000000
+                    earlyCheckInSurchargeAmount: 0
+                    lateCheckOutSurchargeAmount: 0
+                    extraGuestSurchargeAmount: 0
+                    surchargeAmount: 0
+                    subtotalAmount: 2000000
+                    nightlyPrices:
+                    - stayDate: '2026-12-10'
+                      unitPrice: 1000000
+                    - stayDate: '2026-12-11'
+                      unitPrice: 1000000
+                  paymentHandoff:
+                    bookingId: 11111111-1111-4111-8111-111111111111
+                    bookingCode: BK-DEMO-001
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    customerId: 11111111-1111-4111-8111-111111111111
+                    roomSubtotalAmount: 1000000
+                    surchargeAmount: 0
+                    subtotalAmount: 1000000
+                    discountAmount: 0
+                    payableAmount: 1000000
+                    currency: VND
+                    bookingStatus: Minh họa
+                    holdExpiresAt: '2026-12-31T10:00:00Z'
+                  cancellationPolicy: FLEXIBLE
+                  freeCancellationUntil: '2026-12-09T07:00:00Z'
+                  partialRefundUntil: null
+                  partialRefundPercent: 0
+                  cancellationFeeAmount: 0
+                  refundAmount: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: bookingId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/booking/api/controller/BookingController.java:96
+      x-documentation: get-booking-detail.md
+  /api/v1/management/customers:
+    get:
+      operationId: booking_get_management_customers
+      tags:
+      - booking
+      summary: Danh sách — management/customers
+      description: 'Điều kiện tại controller: `hasRole(''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm vi riêng
+        được ghi ở dưới và trong Use Case liên quan.
+
+
+        Đăng nhập bằng tài khoản hoạt động, đã xác minh và có HOTEL_OWNER.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_HotelCustomerResponse
+              example:
+                message: Lấy danh sách khách đặt phòng thành công.
+                data:
+                  content:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    fullName: Nguyễn Văn An
+                    email: customer@example.com
+                    phone: '+84901234567'
+                    bookingCount: 1
+                    hotelCount: 1
+                    completedBookingCount: 1
+                    lastBookedAt: '2026-12-05T10:00:00Z'
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+                  first: true
+                  last: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: query
+        name: keyword
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+        example: Minh họa
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/booking/api/controller/HotelCustomerController.java:25
+      x-documentation: get-management-customers.md
+  /api/v1/management/hotels/{hotelId}/bookings:
+    get:
+      operationId: booking_list_hotel_bookings
+      tags:
+      - booking
+      summary: Xem danh sách đơn đặt phòng của khách sạn
+      description: 'Điều kiện tại controller: `isAuthenticated()`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Tài khoản hoạt động, đã xác minh; Admin hoặc Owner của hotel, hoặc có phân công vận hành ACTIVE tại hotel
+        đó.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_BookingSummaryResponse
+              example:
+                message: Lấy danh sách đơn đặt phòng khách sạn thành công.
+                data:
+                  content:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    bookingCode: BK-DEMO-001
+                    customerId: 11111111-1111-4111-8111-111111111111
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    bookerName: Nguyễn Văn An
+                    guestName: Nguyễn Văn An
+                    checkIn: '2026-12-10'
+                    checkOut: '2026-12-12'
+                    days: 3
+                    nights: 2
+                    expectedCheckInTime: '14:00:00'
+                    expectedCheckOutTime: '12:00:00'
+                    adults: 2
+                    children: 0
+                    status: PENDING_PAYMENT
+                    currency: VND
+                    roomSubtotalAmount: 2000000
+                    surchargeAmount: 0
+                    subtotalAmount: 2000000
+                    discountAmount: 0
+                    totalAmount: 2000000
+                    expiresAt: '2026-12-05T10:15:00Z'
+                    createdAt: '2026-12-05T10:00:00Z'
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+                  first: true
+                  last: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: status
+        required: false
+        schema:
+          type: string
+        example: ACTIVE
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/booking/api/controller/ManagementBookingController.java:46
+      x-documentation: list-hotel-bookings.md
+  /api/v1/management/hotels/{hotelId}/bookings/{bookingId}:
+    get:
+      operationId: booking_get_hotel_booking_detail
+      tags:
+      - booking
+      summary: Xem chi tiết đơn đặt phòng của khách sạn
+      description: 'Điều kiện tại controller: `isAuthenticated()`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Đủ quyền vận hành như UC-018; booking thuộc đúng hotel trong đường dẫn.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_BookingDetailResponse
+              example:
+                message: Lấy chi tiết đơn đặt phòng khách sạn thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  bookingCode: BK-DEMO-001
+                  customerId: 11111111-1111-4111-8111-111111111111
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  booker:
+                    fullName: Nguyễn Văn An
+                    email: customer@example.com
+                    phone: '+84901234567'
+                  guest:
+                    fullName: Nguyễn Văn An
+                    email: customer@example.com
+                    phone: '+84901234567'
+                  checkIn: '2026-12-10'
+                  checkOut: '2026-12-12'
+                  days: 3
+                  nights: 2
+                  standardCheckInTime: '14:00:00'
+                  standardCheckOutTime: '12:00:00'
+                  expectedCheckInTime: '14:00:00'
+                  expectedCheckOutTime: '12:00:00'
+                  adults: 2
+                  children: 0
+                  status: PENDING_PAYMENT
+                  currency: VND
+                  roomSubtotalAmount: 2000000
+                  earlyCheckInSurchargeAmount: 0
+                  lateCheckOutSurchargeAmount: 0
+                  extraGuestSurchargeAmount: 0
+                  surchargeAmount: 0
+                  subtotalAmount: 2000000
+                  discountAmount: 0
+                  totalAmount: 2000000
+                  expiresAt: '2026-12-05T10:15:00Z'
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+                  items:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    roomTypeId: 11111111-1111-4111-8111-111111111111
+                    roomTypeName: Phòng Deluxe
+                    quantity: 1
+                    adults: 2
+                    children: 0
+                    extraGuests: 0
+                    roomSubtotalAmount: 2000000
+                    earlyCheckInSurchargeAmount: 0
+                    lateCheckOutSurchargeAmount: 0
+                    extraGuestSurchargeAmount: 0
+                    surchargeAmount: 0
+                    subtotalAmount: 2000000
+                    nightlyPrices:
+                    - stayDate: '2026-12-10'
+                      unitPrice: 1000000
+                    - stayDate: '2026-12-11'
+                      unitPrice: 1000000
+                  paymentHandoff:
+                    bookingId: 11111111-1111-4111-8111-111111111111
+                    bookingCode: BK-DEMO-001
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    customerId: 11111111-1111-4111-8111-111111111111
+                    roomSubtotalAmount: 1000000
+                    surchargeAmount: 0
+                    subtotalAmount: 1000000
+                    discountAmount: 0
+                    payableAmount: 1000000
+                    currency: VND
+                    bookingStatus: Minh họa
+                    holdExpiresAt: '2026-12-31T10:00:00Z'
+                  cancellationPolicy: FLEXIBLE
+                  freeCancellationUntil: '2026-12-09T07:00:00Z'
+                  partialRefundUntil: null
+                  partialRefundPercent: 0
+                  cancellationFeeAmount: 0
+                  refundAmount: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: bookingId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/booking/api/controller/ManagementBookingController.java:70
+      x-documentation: get-hotel-booking-detail.md
+  /api/v1/management/reports/operations:
+    get:
+      operationId: booking_get_operations_report
+      tags:
+      - booking
+      summary: get Operations Report
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'', ''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        Tài khoản hoạt động, đã xác minh và có ADMIN hoặc HOTEL_OWNER; cung cấp from/to hợp lệ.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_OperationsReportResponse
+              example:
+                message: Lấy báo cáo vận hành thành công.
+                data:
+                  from: '2026-12-10'
+                  to: '2026-12-12'
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  currency: VND
+                  totals:
+                    availableRoomNights: 1
+                    soldRoomNights: 1
+                    roomRevenue: 1
+                    occupancyRate: 10
+                    adr: 1
+                    revpar: 1
+                    completedRevenue: 1
+                    newBookings: 1
+                    cancelledBookings: 1
+                    noShowBookings: 1
+                  months:
+                  - month: Minh họa
+                    availableRoomNights: 1
+                    soldRoomNights: 1
+                    roomRevenue: 1
+                    occupancyRate: 10
+                    adr: 1
+                    revpar: 1
+                    completedRevenue: 1
+                    newBookings: 1
+                    cancelledBookings: 1
+                    noShowBookings: 1
+                  hotels:
+                  - hotelId: 11111111-1111-4111-8111-111111111111
+                    hotelName: Khách sạn Minh Họa
+                    availableRoomNights: 1
+                    soldRoomNights: 1
+                    roomRevenue: 1
+                    occupancyRate: 10
+                    adr: 1
+                    revpar: 1
+                    completedRevenue: 1
+                  scopeHotels:
+                  - hotelId: 11111111-1111-4111-8111-111111111111
+                    hotelName: Khách sạn Minh Họa
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: query
+        name: from
+        required: false
+        schema:
+          type: string
+          format: date
+        example: '2026-12-10'
+      - in: query
+        name: to
+        required: false
+        schema:
+          type: string
+          format: date
+        example: '2026-12-12'
+      - in: query
+        name: hotelId
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/booking/api/controller/OperationsReportController.java:26
+      x-documentation: get-operations-report.md
+  /api/v1/bookings/{bookingId}/complaints:
+    post:
+      operationId: booking_submit_complaint
+      tags:
+      - booking
+      summary: Gửi khiếu nại cho đơn đặt phòng của mình
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Có phiên xác thực hợp lệ và sở hữu booking; không có khiếu nại OPEN/IN_REVIEW khác của cùng booking; trạng
+        thái/hạn booking cho phép gửi.'
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_ComplaintResponse
+              example:
+                message: Gửi khiếu nại thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  bookingId: 11111111-1111-4111-8111-111111111111
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  category: Minh họa
+                  content: Nội dung phản hồi minh họa đủ thông tin.
+                  status: OPEN
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+                  version: 0
+                  history:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    actorRole: Minh họa
+                    fromStatus: Minh họa
+                    toStatus: Minh họa
+                    response: Đã tiếp nhận và xử lý yêu cầu.
+                    createdAt: '2026-12-05T10:00:00Z'
+                    version: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '404':
+          description: Not Found — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '409':
+          description: Conflict — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: bookingId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/SubmitComplaintRequest
+            example:
+              category: ROOM_CONDITION
+              content: Nội dung phản hồi minh họa đủ thông tin.
+      x-source: src/main/java/com/team/hotelbooking/booking/complaint/api/controller/BookingComplaintController.java:60
+      x-documentation: submit-complaint.md
+  /api/v1/management/complaints:
+    get:
+      operationId: booking_get_management_complaints
+      tags:
+      - booking
+      summary: Danh sách khiếu nại trong phạm vi quản lý, mới nhất trước
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'',''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        Tài khoản hoạt động, đã xác minh và có ADMIN hoặc HOTEL_OWNER; khiếu nại thuộc phạm vi; có expectedVersion
+        và phản hồi hợp lệ khi ghi.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_ManagedComplaintResponse
+              example:
+                message: Lấy danh sách khiếu nại thành công.
+                data:
+                  content:
+                  - complaint:
+                      id: 11111111-1111-4111-8111-111111111111
+                      bookingId: 11111111-1111-4111-8111-111111111111
+                      hotelId: 11111111-1111-4111-8111-111111111111
+                      category: Minh họa
+                      content: Nội dung phản hồi minh họa đủ thông tin.
+                      status: OPEN
+                      createdAt: '2026-12-05T10:00:00Z'
+                      updatedAt: '2026-12-05T10:00:00Z'
+                      version: 0
+                      history:
+                      - id: 11111111-1111-4111-8111-111111111111
+                        actorRole: Minh họa
+                        fromStatus: Minh họa
+                        toStatus: Minh họa
+                        response: Đã tiếp nhận và xử lý yêu cầu.
+                        createdAt: '2026-12-05T10:00:00Z'
+                        version: 0
+                    hotelName: Khách sạn Minh Họa
+                    bookingCode: BK-DEMO-001
+                    bookerName: Nguyễn Văn An
+                    bookerEmail: customer@example.com
+                    bookerPhone: '+84901234567'
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+                  first: true
+                  last: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: query
+        name: hotelId
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: status
+        required: false
+        schema:
+          allOf:
+          - $ref: ../../schemas/components.yaml#/components/schemas/booking_complaint_domain_model_Complaint_Status
+        example: OPEN
+      - in: query
+        name: keyword
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+        example: Minh họa
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/booking/complaint/api/controller/ManagementComplaintController.java:36
+      x-documentation: get-management-complaints.md
+  /api/v1/management/complaints/{complaintId}:
+    get:
+      operationId: booking_get_management_complaints_by_complaint_id
+      tags:
+      - booking
+      summary: Chi tiết khiếu nại, liên hệ người đặt và lịch sử phản hồi
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'',''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        Tài khoản hoạt động, đã xác minh và có ADMIN hoặc HOTEL_OWNER; khiếu nại thuộc phạm vi; có expectedVersion
+        và phản hồi hợp lệ khi ghi.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_ManagedComplaintResponse
+              example:
+                message: Lấy chi tiết khiếu nại thành công.
+                data:
+                  complaint:
+                    id: 11111111-1111-4111-8111-111111111111
+                    bookingId: 11111111-1111-4111-8111-111111111111
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    category: Minh họa
+                    content: Nội dung phản hồi minh họa đủ thông tin.
+                    status: OPEN
+                    createdAt: '2026-12-05T10:00:00Z'
+                    updatedAt: '2026-12-05T10:00:00Z'
+                    version: 0
+                    history:
+                    - id: 11111111-1111-4111-8111-111111111111
+                      actorRole: Minh họa
+                      fromStatus: Minh họa
+                      toStatus: Minh họa
+                      response: Đã tiếp nhận và xử lý yêu cầu.
+                      createdAt: '2026-12-05T10:00:00Z'
+                      version: 0
+                  hotelName: Khách sạn Minh Họa
+                  bookingCode: BK-DEMO-001
+                  bookerName: Nguyễn Văn An
+                  bookerEmail: customer@example.com
+                  bookerPhone: '+84901234567'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: complaintId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/booking/complaint/api/controller/ManagementComplaintController.java:62
+      x-documentation: get-management-complaints-by-complaint-id.md
+  /api/v1/management/complaints/{complaintId}/actions:
+    post:
+      operationId: booking_post_management_complaints_by_complaint_id_actions
+      tags:
+      - booking
+      summary: Tiếp nhận xử lý, phản hồi, giải quyết hoặc từ chối khiếu nại
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'',''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        Tài khoản hoạt động, đã xác minh và có ADMIN hoặc HOTEL_OWNER; khiếu nại thuộc phạm vi; có expectedVersion
+        và phản hồi hợp lệ khi ghi.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_ManagedComplaintResponse
+              example:
+                message: Đã cập nhật xử lý khiếu nại.
+                data:
+                  complaint:
+                    id: 11111111-1111-4111-8111-111111111111
+                    bookingId: 11111111-1111-4111-8111-111111111111
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    category: Minh họa
+                    content: Nội dung phản hồi minh họa đủ thông tin.
+                    status: OPEN
+                    createdAt: '2026-12-05T10:00:00Z'
+                    updatedAt: '2026-12-05T10:00:00Z'
+                    version: 0
+                    history:
+                    - id: 11111111-1111-4111-8111-111111111111
+                      actorRole: Minh họa
+                      fromStatus: Minh họa
+                      toStatus: Minh họa
+                      response: Đã tiếp nhận và xử lý yêu cầu.
+                      createdAt: '2026-12-05T10:00:00Z'
+                      version: 0
+                  hotelName: Khách sạn Minh Họa
+                  bookingCode: BK-DEMO-001
+                  bookerName: Nguyễn Văn An
+                  bookerEmail: customer@example.com
+                  bookerPhone: '+84901234567'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: complaintId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/HandleComplaintRequest
+            example:
+              status: OPEN
+              response: Đã tiếp nhận và xử lý yêu cầu.
+              expectedVersion: 0
+      x-source: src/main/java/com/team/hotelbooking/booking/complaint/api/controller/ManagementComplaintController.java:79
+      x-documentation: post-management-complaints-by-complaint-id-actions.md
+  /api/v1/me/complaints:
+    get:
+      operationId: booking_list_my_complaints
+      tags:
+      - booking
+      summary: Danh sách khiếu nại của tôi
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Có phiên xác thực hợp lệ; khi mở chi tiết phải là người gửi khiếu nại.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_ComplaintResponse
+              example:
+                message: Lấy danh sách khiếu nại thành công.
+                data:
+                  content:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    bookingId: 11111111-1111-4111-8111-111111111111
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    category: Minh họa
+                    content: Nội dung phản hồi minh họa đủ thông tin.
+                    status: OPEN
+                    createdAt: '2026-12-05T10:00:00Z'
+                    updatedAt: '2026-12-05T10:00:00Z'
+                    version: 0
+                    history:
+                    - id: 11111111-1111-4111-8111-111111111111
+                      actorRole: Minh họa
+                      fromStatus: Minh họa
+                      toStatus: Minh họa
+                      response: Đã tiếp nhận và xử lý yêu cầu.
+                      createdAt: '2026-12-05T10:00:00Z'
+                      version: 0
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+                  first: true
+                  last: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: query
+        name: status
+        required: false
+        schema:
+          type: string
+          pattern: OPEN|IN_REVIEW|RESOLVED|REJECTED
+        example: OPEN
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/booking/complaint/api/controller/MyComplaintController.java:43
+      x-documentation: list-my-complaints.md
+  /api/v1/me/complaints/{complaintId}:
+    get:
+      operationId: booking_get_my_complaint
+      tags:
+      - booking
+      summary: Chi tiết khiếu nại của tôi
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Có phiên xác thực hợp lệ; khi mở chi tiết phải là người gửi khiếu nại.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_ComplaintResponse
+              example:
+                message: Lấy chi tiết khiếu nại thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  bookingId: 11111111-1111-4111-8111-111111111111
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  category: Minh họa
+                  content: Nội dung phản hồi minh họa đủ thông tin.
+                  status: OPEN
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+                  version: 0
+                  history:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    actorRole: Minh họa
+                    fromStatus: Minh họa
+                    toStatus: Minh họa
+                    response: Đã tiếp nhận và xử lý yêu cầu.
+                    createdAt: '2026-12-05T10:00:00Z'
+                    version: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: complaintId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/booking/complaint/api/controller/MyComplaintController.java:73
+      x-documentation: get-my-complaint.md
+  /api/v1/bookings/{bookingId}/review:
+    get:
+      operationId: booking_get_bookings_by_booking_id_review
+      tags:
+      - booking
+      summary: Tra cứu — bookings/{bookingId}/review
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Tài khoản hoạt động, đã xác minh và sở hữu booking; khi gửi mới, booking CHECKED_OUT và chưa có đánh giá.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_BookingGuestReviewResponse
+              example:
+                message: Thông tin đánh giá của đơn.
+                data:
+                  canReview: true
+                  message: Thành công.
+                  review:
+                    id: 11111111-1111-4111-8111-111111111111
+                    bookingId: 11111111-1111-4111-8111-111111111111
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    bookingCode: BK-DEMO-001
+                    authorDisplayName: Nguyễn Văn An
+                    rating: 5
+                    content: Nội dung phản hồi minh họa đủ thông tin.
+                    createdAt: '2026-12-05T10:00:00Z'
+                    reply: Minh họa
+                    repliedAt: '2026-12-05T10:00:00Z'
+                    version: 0
+                    canReply: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: bookingId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/booking/review/api/controller/GuestReviewController.java:28
+      x-documentation: get-bookings-by-booking-id-review.md
+    post:
+      operationId: booking_post_bookings_by_booking_id_review
+      tags:
+      - booking
+      summary: Gửi — bookings/{bookingId}/review
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Tài khoản hoạt động, đã xác minh và sở hữu booking; khi gửi mới, booking CHECKED_OUT và chưa có đánh giá.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_GuestReviewResponse
+              example:
+                message: Đã gửi đánh giá sau lưu trú.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  bookingId: 11111111-1111-4111-8111-111111111111
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  bookingCode: BK-DEMO-001
+                  authorDisplayName: Nguyễn Văn An
+                  rating: 5
+                  content: Nội dung phản hồi minh họa đủ thông tin.
+                  createdAt: '2026-12-05T10:00:00Z'
+                  reply: Minh họa
+                  repliedAt: '2026-12-05T10:00:00Z'
+                  version: 0
+                  canReply: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: bookingId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/SubmitGuestReviewRequest
+            example:
+              rating: 5
+              content: Nội dung phản hồi minh họa đủ thông tin.
+      x-source: src/main/java/com/team/hotelbooking/booking/review/api/controller/GuestReviewController.java:41
+      x-documentation: post-bookings-by-booking-id-review.md
+  /api/v1/hotels/{hotelId}/guest-reviews:
+    get:
+      operationId: booking_public_list
+      tags:
+      - booking
+      summary: Danh sách đánh giá công khai
+      description: Khách sạn tồn tại và ở trạng thái ACTIVE; không yêu cầu đăng nhập.
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PublicGuestReviewPageResponse
+              example:
+                message: Đánh giá từ khách lưu trú.
+                data:
+                  reviews:
+                    content:
+                    - id: 11111111-1111-4111-8111-111111111111
+                      authorDisplayName: Nguyễn Văn An
+                      rating: 5
+                      content: Nội dung phản hồi minh họa đủ thông tin.
+                      createdAt: '2026-12-05T10:00:00Z'
+                      reply: Minh họa
+                      repliedAt: '2026-12-05T10:00:00Z'
+                    page: 0
+                    size: 20
+                    totalElements: 1
+                    totalPages: 1
+                    first: true
+                    last: true
+                  summary:
+                    totalReviews: 1
+                    averageRating: 10
+                    ratingCounts:
+                    - rating: 5
+                      count: 1
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: rating
+        required: false
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 5
+        example: 5
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/booking/review/api/controller/GuestReviewController.java:59
+      x-documentation: public-list.md
+  /api/v1/management/hotels/{hotelId}/guest-reviews:
+    get:
+      operationId: booking_management_list
+      tags:
+      - booking
+      summary: Đánh giá trong phạm vi quản lý
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'',''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        Tài khoản hoạt động, đã xác minh; Admin hoặc Owner hiện tại có HOTEL_OWNER tại hotel đích.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_ManagedGuestReviewPageResponse
+              example:
+                message: Danh sách đánh giá của khách sạn.
+                data:
+                  reviews:
+                    content:
+                    - id: 11111111-1111-4111-8111-111111111111
+                      bookingId: 11111111-1111-4111-8111-111111111111
+                      hotelId: 11111111-1111-4111-8111-111111111111
+                      bookingCode: BK-DEMO-001
+                      authorDisplayName: Nguyễn Văn An
+                      rating: 5
+                      content: Nội dung phản hồi minh họa đủ thông tin.
+                      createdAt: '2026-12-05T10:00:00Z'
+                      reply: Minh họa
+                      repliedAt: '2026-12-05T10:00:00Z'
+                      version: 0
+                      canReply: true
+                    page: 0
+                    size: 20
+                    totalElements: 1
+                    totalPages: 1
+                    first: true
+                    last: true
+                  summary:
+                    totalReviews: 1
+                    averageRating: 10
+                    ratingCounts:
+                    - rating: 5
+                      count: 1
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: rating
+        required: false
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 5
+        example: 5
+      - in: query
+        name: replied
+        required: false
+        schema:
+          type: boolean
+        example: true
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/booking/review/api/controller/GuestReviewController.java:77
+      x-documentation: management-list.md
+  /api/v1/management/hotels/{hotelId}/guest-reviews/{reviewId}/reply:
+    put:
+      operationId: booking_reply
+      tags:
+      - booking
+      summary: Phản hồi đánh giá
+      description: 'Điều kiện tại controller: `hasRole(''HOTEL_OWNER'') and !hasRole(''ADMIN'')`. Các điều kiện
+        nghiệp vụ/phạm vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        Owner hiện tại hoạt động, đã xác minh, có HOTEL_OWNER và không có ADMIN; đánh giá thuộc hotel; có expectedVersion
+        hiện tại.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_GuestReviewResponse
+              example:
+                message: Đã lưu phản hồi của khách sạn.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  bookingId: 11111111-1111-4111-8111-111111111111
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  bookingCode: BK-DEMO-001
+                  authorDisplayName: Nguyễn Văn An
+                  rating: 5
+                  content: Nội dung phản hồi minh họa đủ thông tin.
+                  createdAt: '2026-12-05T10:00:00Z'
+                  reply: Minh họa
+                  repliedAt: '2026-12-05T10:00:00Z'
+                  version: 0
+                  canReply: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: reviewId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/ReplyGuestReviewRequest
+            example:
+              content: Nội dung phản hồi minh họa đủ thông tin.
+              expectedVersion: 0
+      x-source: src/main/java/com/team/hotelbooking/booking/review/api/controller/GuestReviewController.java:102
+      x-documentation: reply.md

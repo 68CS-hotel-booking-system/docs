@@ -1,0 +1,47 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.5
+skinparam actorBorderColor #222222
+skinparam actorBorderThickness 1.5
+skinparam actorFontColor #111111
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #222222
+skinparam usecaseBorderThickness 1.5
+skinparam usecaseFontColor #111111
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #222222
+skinparam rectangleBorderThickness 1.5
+skinparam nodesep 35
+skinparam ranksep 60
+skinparam defaultFontSize 14
+title Inventory — Các Use Case trọng tâm
+actor "Người tìm phòng" as viewer
+actor "Nhân sự vận hành" as operator
+actor "Người quản lý lịch chặn" as blockmanager
+rectangle "Hệ thống StayHub — Inventory" {
+  usecase "UC-038\nTìm phòng và kiểm tra khả\ndụng" as UC038
+  usecase "UC-039\nXem lịch phòng và lịch chặn" as UC039
+  usecase "UC-040\nQuản lý lịch chặn phòng" as UC040
+  usecase "UC-041\nGán phòng vật lý cho\nbooking" as UC041
+  usecase "UC-042\nLàm thủ tục nhận phòng" as UC042
+  usecase "UC-043\nLàm thủ tục trả phòng" as UC043
+  usecase "UC-044\nGhi nhận khách đến muộn" as UC044
+  usecase "UC-045\nGhi nhận khách không đến" as UC045
+  usecase "UC-046\nCập nhật trạng thái buồng\nphòng" as UC046
+}
+viewer -- UC038
+operator -- UC039
+blockmanager -- UC040
+operator -- UC041
+operator -- UC042
+operator -- UC043
+operator -- UC044
+operator -- UC045
+operator -- UC046
+@enduml

@@ -1,0 +1,60 @@
+{
+  "at": "2026-12-06T05:57:25.353Z",
+  "node": "v24.17.0",
+  "repositories": [
+    {
+      "name": "backend",
+      "path": "C:\\Users\\Admin\\Documents\\02_learning\\Course\\phat trien ung dung phia may chu\\DO_AN\\hotel-booking-backend\\hotel-booking-backend",
+      "head": "8489b76a54f1f02c7b9c6d52d54f7a174617ef2a",
+      "status": "M README.md\n?? .github/copilot-instructions.md\n?? ADMIN_USER_API_TEMPLATES.md\n?? AgentRules/\n?? PRICING_BUSINESS_RULES.md\n?? PRICING_EFFECTIVE_PRICE_API.md\n?? PUBLIC_HOTEL_GALLERY_API.md\n?? SCOPED_AMENITIES_API.md\n?? TEAM_PLAN/\n?? base-price-format.log\n?? base-price-red.log\n?? base-price-verify.log\n?? scripts/",
+      "sourceFiles": 1187,
+      "sourceManifestSha256": "e2d71ca7add3be3c94b9feb29e3a31c50d9ce132b0bcdd88941628a07a99da88"
+    },
+    {
+      "name": "frontend",
+      "path": "C:\\Users\\Admin\\Documents\\02_learning\\Course\\phat trien ung dung phia may chu\\DO_AN\\hotel-booking-frontend",
+      "head": "29f443426a45897bb332b60194ff30c600647243",
+      "status": "M README.md\n M src/app/layouts/AppLayout.tsx\n M src/features/discovery/components/ClientDestinationPicker.tsx\n M src/features/discovery/components/ClientHotelGallery.tsx\n M src/features/discovery/components/ClientListingCard.tsx\n M src/features/discovery/components/ClientListings.test.tsx\n M src/features/discovery/components/ClientListings.tsx\n M src/features/discovery/components/ClientMobileMenu.tsx\n M src/features/discovery/components/ClientSiteHeader.test.tsx\n M src/pages/public/HotelDetailPage.test.tsx\n M src/pages/public/HotelDetailPage.tsx\n M src/shared/lib/cancellation-policy.ts\n M src/shared/styles/client-photo-tour.css\n M src/shared/styles/client-reference.css\n M src/shared/styles/client-stay-calendar.css\n M src/shared/styles/stay-detail-design.css\n M src/shared/styles/stayhub-client.css\n?? .impeccable/review/\n?? scratch/",
+      "sourceFiles": 651,
+      "sourceManifestSha256": "70942f28e2d1f5e5a9a2fb627774bf04e2ee9fcaeaa76e3b50f1bb479d5778f5"
+    },
+    {
+      "name": "infrastructure",
+      "path": "C:\\Users\\Admin\\Documents\\02_learning\\Course\\phat trien ung dung phia may chu\\DO_AN\\infrastructure\\infrastructure",
+      "head": "71831000d414ab07c8a2de2dd4ce485d0f946cbd",
+      "status": "?? scripts/check-production-runtime.py",
+      "sourceFiles": 0,
+      "sourceManifestSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "artifacts": {
+    "backendJarSha256": "61322ee911e26fe15bcfc6be84fbd64d14cf3a426ed531f6dcfdbb6ec05ae242"
+  },
+  "images": {
+    "grafana/k6:latest": "[\"grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e\"]",
+    "eclipse-temurin:21-jre-jammy": "[\"eclipse-temurin@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c\"]",
+    "postgres:17": "[\"postgres@sha256:a426e44bac0b759c95894d68e1a0ac03ecc20b619f498a91aae373bf06d8508d\"]"
+  },
+  "docker": "{\"serverVersion\":\"29.5.3\",\"os\":\"linux\",\"logicalCPUs\":20,\"memoryBytes\":16622718976}",
+  "postgres": "PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "containerLimits": {
+    "backend": {
+      "cpus": 2,
+      "memoryBytes": 2147483648,
+      "heapMaxBytes": 1073741824
+    },
+    "postgres": {
+      "cpus": 2,
+      "memoryBytes": 3221225472
+    },
+    "loadGenerator": {
+      "cpus": 2,
+      "memoryBytes": 2147483648
+    }
+  },
+  "observations": [
+    "Working tree contains pre-existing uncommitted frontend changes; measurements describe this working tree, not a clean HEAD-only build.",
+    "Only documentation and measurement artifacts were authored by this NFR task; no product-source fixes.",
+    "Source manifests captured during run; FE modified files inspected were from previous day."
+  ]
+}

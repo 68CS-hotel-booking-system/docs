@@ -1,0 +1,205 @@
+{
+  "startedAt": "2026-12-06T05:53:33.424Z",
+  "base": "http://127.0.0.1:18085",
+  "store": "In-memory S3 protocol test double, not Cloudflare R2",
+  "tests": [
+    {
+      "name": "valid-png",
+      "inputBytes": 93,
+      "inputSha256": "a373b3c98e0b11a6d16369374530f49d550e7f3e72615f49ff65f84844d29443",
+      "expected": 201,
+      "status": 201,
+      "contentType": "image/png",
+      "elapsedMs": 874.0843,
+      "dbRowsBefore": 0,
+      "dbRowsAfter": 1,
+      "objectsBefore": 0,
+      "objectsAfter": 1,
+      "pass": true
+    },
+    {
+      "name": "valid-jpeg",
+      "inputBytes": 761,
+      "inputSha256": "2377f7519d1719f1d93bb44c64af2142778680108096e52895c5983ffd217efd",
+      "expected": 201,
+      "status": 201,
+      "contentType": "image/jpeg",
+      "elapsedMs": 57.45060000000012,
+      "dbRowsBefore": 1,
+      "dbRowsAfter": 2,
+      "objectsBefore": 1,
+      "objectsAfter": 2,
+      "pass": true
+    },
+    {
+      "name": "valid-webp",
+      "inputBytes": 544,
+      "inputSha256": "bc89c56a6564e18062e910294a3a9dd20864395065c6f325e8cd097905a7d9da",
+      "expected": 201,
+      "status": 201,
+      "contentType": "image/webp",
+      "elapsedMs": 125.87699999999995,
+      "dbRowsBefore": 2,
+      "dbRowsAfter": 3,
+      "objectsBefore": 2,
+      "objectsAfter": 3,
+      "pass": true
+    },
+    {
+      "name": "exact-5MiB",
+      "inputBytes": 5242880,
+      "inputSha256": "09f792fe8abe3a5e431a6a1c41dee9005317d5100d2b22a2cba1536abd7446e6",
+      "expected": 201,
+      "status": 201,
+      "contentType": "image/png",
+      "elapsedMs": 189.74689999999964,
+      "dbRowsBefore": 3,
+      "dbRowsAfter": 4,
+      "objectsBefore": 3,
+      "objectsAfter": 4,
+      "pass": true
+    },
+    {
+      "name": "over-5MiB",
+      "inputBytes": 5242881,
+      "inputSha256": "899697ee6f8d616bb6c405f859683bc89e2ec66d8752eb1983a7aecd57b27e5f",
+      "expected": 413,
+      "status": 413,
+      "code": "PAYLOAD_TOO_LARGE",
+      "elapsedMs": 68.71889999999985,
+      "dbRowsBefore": 4,
+      "dbRowsAfter": 4,
+      "objectsBefore": 4,
+      "objectsAfter": 4,
+      "pass": true
+    },
+    {
+      "name": "exact-16M-pixels",
+      "inputBytes": 316991,
+      "inputSha256": "a968ad8e86b2f9342955173d85b7af1b7f941e532b326dbbd0fc6d21fdafb6a5",
+      "expected": 201,
+      "status": 201,
+      "contentType": "image/png",
+      "elapsedMs": 226.92390000000069,
+      "dbRowsBefore": 4,
+      "dbRowsAfter": 5,
+      "objectsBefore": 4,
+      "objectsAfter": 5,
+      "pass": true
+    },
+    {
+      "name": "over-16M-pixels",
+      "inputBytes": 317146,
+      "inputSha256": "535e823a45a5a95796f692309d94faee247e9e17e0fbc21e4713c2c9913af0d3",
+      "expected": 400,
+      "status": 400,
+      "code": "VALIDATION_FAILED",
+      "elapsedMs": 38.59559999999965,
+      "dbRowsBefore": 5,
+      "dbRowsAfter": 5,
+      "objectsBefore": 5,
+      "objectsAfter": 5,
+      "pass": true
+    },
+    {
+      "name": "empty",
+      "inputBytes": 0,
+      "inputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": 400,
+      "status": 400,
+      "code": "VALIDATION_FAILED",
+      "elapsedMs": 13.352000000000771,
+      "dbRowsBefore": 5,
+      "dbRowsAfter": 5,
+      "objectsBefore": 5,
+      "objectsAfter": 5,
+      "pass": true
+    },
+    {
+      "name": "text-disguised-jpg",
+      "inputBytes": 20,
+      "inputSha256": "fdc5aca2dc1c8602fcdb5c458ee9deaa6001eb672006026b6adb4274b0f73151",
+      "expected": 415,
+      "status": 415,
+      "code": "UNSUPPORTED_MEDIA_TYPE",
+      "elapsedMs": 24.3088000000007,
+      "dbRowsBefore": 5,
+      "dbRowsAfter": 5,
+      "objectsBefore": 5,
+      "objectsAfter": 5,
+      "pass": true
+    },
+    {
+      "name": "svg",
+      "inputBytes": 71,
+      "inputSha256": "3f67c8be987aa1db0ef99ce330286efe1929e729f5f9d1695b5fd0b987246244",
+      "expected": 415,
+      "status": 415,
+      "code": "UNSUPPORTED_MEDIA_TYPE",
+      "elapsedMs": 18.688499999999294,
+      "dbRowsBefore": 5,
+      "dbRowsAfter": 5,
+      "objectsBefore": 5,
+      "objectsAfter": 5,
+      "pass": true
+    }
+  ],
+  "providerFault": {
+    "requestStatus": 500,
+    "code": "INTERNAL_ERROR",
+    "elapsedMs": 30124.077199999996,
+    "deadline45sPass": true,
+    "objectsBefore": 5,
+    "objectsImmediately": 5,
+    "objectsAfterDelayedCommit": 6,
+    "metadata": [
+      {
+        "id": "2df3bc9f-dc4f-4f9b-b60e-7bbe2ee9e4b0",
+        "status": "DELETED",
+        "objectKey": "hotels/20000000-0000-4000-8000-000000000001/images/2df3bc9f-dc4f-4f9b-b60e-7bbe2ee9e4b0.png"
+      }
+    ],
+    "deletedMetadataWithRemainingObjects": 1,
+    "observedUnknownOutcomeReconciled": false,
+    "waitUntil": "2026-12-06T05:54:55.791Z",
+    "model": "S3 PUT accepted, finishes after client timeout; cleanup DELETE occurs before delayed PUT commit.",
+    "events": [
+      {
+        "type": "put-start",
+        "key": "/nfr-fixture/hotels/20000000-0000-4000-8000-000000000001/images/2df3bc9f-dc4f-4f9b-b60e-7bbe2ee9e4b0.png",
+        "at": 1796536420238
+      },
+      {
+        "type": "put-start",
+        "key": "/nfr-fixture/hotels/20000000-0000-4000-8000-000000000001/images/2df3bc9f-dc4f-4f9b-b60e-7bbe2ee9e4b0.png",
+        "at": 1796536430313
+      },
+      {
+        "type": "put-start",
+        "key": "/nfr-fixture/hotels/20000000-0000-4000-8000-000000000001/images/2df3bc9f-dc4f-4f9b-b60e-7bbe2ee9e4b0.png",
+        "at": 1796536440425
+      },
+      {
+        "type": "delete",
+        "key": "/nfr-fixture/hotels/20000000-0000-4000-8000-000000000001/images/2df3bc9f-dc4f-4f9b-b60e-7bbe2ee9e4b0.png",
+        "at": 1796536450269
+      },
+      {
+        "type": "put-commit",
+        "key": "/nfr-fixture/hotels/20000000-0000-4000-8000-000000000001/images/2df3bc9f-dc4f-4f9b-b60e-7bbe2ee9e4b0.png",
+        "at": 1796536465233
+      },
+      {
+        "type": "put-commit",
+        "key": "/nfr-fixture/hotels/20000000-0000-4000-8000-000000000001/images/2df3bc9f-dc4f-4f9b-b60e-7bbe2ee9e4b0.png",
+        "at": 1796536475311
+      },
+      {
+        "type": "put-commit",
+        "key": "/nfr-fixture/hotels/20000000-0000-4000-8000-000000000001/images/2df3bc9f-dc4f-4f9b-b60e-7bbe2ee9e4b0.png",
+        "at": 1796536485421
+      }
+    ]
+  },
+  "finishedAt": "2026-12-06T05:54:55.791Z"
+}

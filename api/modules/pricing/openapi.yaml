@@ -1,0 +1,620 @@
+paths:
+  /api/v1/management/hotels/{hotelId}/room-types/{roomTypeId}/rates:
+    get:
+      operationId: pricing_get_room_rates
+      tags:
+      - pricing
+      summary: Tra cứu giá phòng chi tiết theo dải ngày
+      description: 'Điều kiện tại controller: `isAuthenticated()`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Đã đăng nhập; là Admin, Owner hiện tại hoặc Manager ACTIVE đúng hotel. Hotel không LOCKED; loại phòng ACTIVE
+        và thuộc hotel. Có startDate/endDate hợp lệ; đọc giá không yêu cầu kỳ tra cứu phải ở tương lai.
+
+
+        Dải đọc tính cả startDate và endDate. hasRate/effectivePrice/source phân biệt giá riêng và giá cơ bản; GET
+        không ghi thêm giá.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_RoomTypeRatesResponse
+              example:
+                message: Thành công.
+                data:
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  roomTypeId: 11111111-1111-4111-8111-111111111111
+                  currency: VND
+                  startDate: '2026-12-10'
+                  endDate: '2026-12-12'
+                  rates:
+                  - date: '2026-12-10'
+                    price: 1000000
+                    hasRate: true
+                    updatedAt: '2026-12-05T10:00:00Z'
+                    effectivePrice: 1000000
+                    source: BASE
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '404':
+          description: Not Found — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: roomTypeId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: startDate
+        required: true
+        schema:
+          type: string
+          format: date
+        example: '2026-12-10'
+      - in: query
+        name: endDate
+        required: true
+        schema:
+          type: string
+          format: date
+        example: '2026-12-12'
+      x-source: src/main/java/com/team/hotelbooking/pricing/api/controller/ManagementRateController.java:74
+      x-documentation: get-room-rates.md
+    put:
+      operationId: pricing_set_room_rates
+      tags:
+      - pricing
+      summary: Đặt giá phòng một ngày hoặc khoảng ngày
+      description: 'Điều kiện tại controller: `isAuthenticated()`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Đã đăng nhập; là Admin, Owner hiện tại hoặc Manager ACTIVE đúng hotel. Hotel không LOCKED; loại phòng ACTIVE
+        và thuộc hotel. startDate không trước ngày nghiệp vụ hiện tại, amount là số nguyên dương; endDateExclusive
+        nếu gửi phải sau startDate.
+
+
+        Dải ghi [startDate,endDateExclusive); bỏ endDateExclusive thì chỉ ghi startDate. API hiện không có expectedVersion.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_RoomTypeRatesResponse
+              example:
+                message: Thiết lập giá thành công.
+                data:
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  roomTypeId: 11111111-1111-4111-8111-111111111111
+                  currency: VND
+                  startDate: '2026-12-10'
+                  endDate: '2026-12-12'
+                  rates:
+                  - date: '2026-12-10'
+                    price: 1000000
+                    hasRate: true
+                    updatedAt: '2026-12-05T10:00:00Z'
+                    effectivePrice: 1000000
+                    source: BASE
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '404':
+          description: Not Found — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: roomTypeId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/SetRoomRatesRequest
+            example:
+              startDate: '2026-12-10'
+              endDateExclusive: '2026-12-12'
+              amount: 1000000
+              currency: VND
+      x-source: src/main/java/com/team/hotelbooking/pricing/api/controller/ManagementRateController.java:122
+      x-documentation: set-room-rates.md
+  /api/v1/hotels/{hotelId}/quote:
+    post:
+      operationId: pricing_calculate_stay_quote
+      tags:
+      - pricing
+      summary: Báo giá lưu trú chi tiết trước khi đặt phòng
+      description: 'Không yêu cầu đăng nhập. Hotel ACTIVE; mỗi loại phòng ACTIVE và thuộc hotel; kỳ ở hợp lệ, danh
+        sách hạng mục không rỗng và mỗi đêm có giá bán dương.
+
+
+        Quote không giữ phòng/lượt voucher và không kiểm tồn hay hợp đồng; Booking tính lại trước khi tạo đơn. Giờ
+        dự kiến không tính phụ thu.'
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_StayQuoteResponse
+              example:
+                message: Báo giá lưu trú thành công.
+                data:
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  checkIn: '2026-12-10'
+                  checkOut: '2026-12-12'
+                  days: 3
+                  nights: 2
+                  standardCheckInTime: '14:00:00'
+                  standardCheckOutTime: '12:00:00'
+                  expectedCheckInTime: '14:00:00'
+                  expectedCheckOutTime: '12:00:00'
+                  currency: VND
+                  roomSubtotalAmount: 2000000
+                  earlyCheckInSurchargeAmount: 0
+                  lateCheckOutSurchargeAmount: 0
+                  extraGuestSurchargeAmount: 0
+                  surchargeAmount: 0
+                  subtotalAmount: 2000000
+                  discountAmount: 0
+                  totalAmount: 2000000
+                  items:
+                  - roomTypeId: 11111111-1111-4111-8111-111111111111
+                    roomTypeName: Phòng Deluxe
+                    quantity: 1
+                    adults: 2
+                    children: 0
+                    extraGuests: 0
+                    roomSubtotalAmount: 2000000
+                    earlyCheckInSurchargeAmount: 0
+                    lateCheckOutSurchargeAmount: 0
+                    extraGuestSurchargeAmount: 0
+                    surchargeAmount: 0
+                    subtotalAmount: 2000000
+                    nightlyPrices:
+                    - stayDate: '2026-12-10'
+                      unitPrice: 1000000
+                    - stayDate: '2026-12-11'
+                      unitPrice: 1000000
+                  cancellationPolicy: FLEXIBLE
+                  freeCancellationHours: 1
+                  partialRefundHours: 1
+                  partialRefundPercent: 1
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '404':
+          description: Not Found — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '409':
+          description: Conflict — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/CalculateStayQuoteRequest
+            example:
+              checkIn: '2026-12-10'
+              checkOut: '2026-12-12'
+              expectedCheckInTime: '14:00:00'
+              expectedCheckOutTime: '12:00:00'
+              items:
+              - roomTypeId: 11111111-1111-4111-8111-111111111111
+                quantity: 1
+                adults: 2
+                children: 0
+              voucherCode: null
+      x-source: src/main/java/com/team/hotelbooking/pricing/api/controller/PublicQuoteController.java:55
+      x-documentation: calculate-stay-quote.md
+  /api/v1/management/hotels/{hotelId}/vouchers:
+    get:
+      operationId: pricing_get_management_hotels_by_hotel_id_vouchers
+      tags:
+      - pricing
+      summary: Danh sách — management/hotels/{hotelId}/vouchers
+      description: 'Điều kiện tại controller: `hasRole(''HOTEL_OWNER'') and !hasRole(''ADMIN'')`. Các điều kiện
+        nghiệp vụ/phạm vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        Owner hiện tại hoạt động, đã xác minh email, có HOTEL_OWNER và không có ADMIN. Mã/voucher thuộc đúng hotel;
+        thay enabled cần expectedVersion của voucher.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_VoucherResponse
+              example:
+                message: Danh sách voucher.
+                data:
+                  content:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    code: SUMMER10
+                    name: Khách sạn Minh Họa
+                    discountType: PERCENT
+                    discountValue: 10
+                    maxDiscountAmount: 200000
+                    minOrderAmount: 0
+                    startsAt: '2026-12-05T10:00:00Z'
+                    endsAt: '2026-12-31T10:00:00Z'
+                    usageLimit: 100
+                    occupiedUses: 0
+                    enabled: true
+                    status: ACTIVE
+                    version: 0
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+                  first: true
+                  last: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/pricing/voucher/api/controller/VoucherController.java:27
+      x-documentation: get-management-hotels-by-hotel-id-vouchers.md
+    post:
+      operationId: pricing_post_management_hotels_by_hotel_id_vouchers
+      tags:
+      - pricing
+      summary: Tạo — management/hotels/{hotelId}/vouchers
+      description: 'Điều kiện tại controller: `hasRole(''HOTEL_OWNER'') and !hasRole(''ADMIN'')`. Các điều kiện
+        nghiệp vụ/phạm vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        Owner hiện tại hoạt động, đã xác minh email, có HOTEL_OWNER và không có ADMIN. Mã/voucher thuộc đúng hotel;
+        thay enabled cần expectedVersion của voucher.'
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_VoucherResponse
+              example:
+                message: Đã tạo voucher.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  code: SUMMER10
+                  name: Khách sạn Minh Họa
+                  discountType: PERCENT
+                  discountValue: 10
+                  maxDiscountAmount: 200000
+                  minOrderAmount: 0
+                  startsAt: '2026-12-05T10:00:00Z'
+                  endsAt: '2026-12-31T10:00:00Z'
+                  usageLimit: 100
+                  occupiedUses: 0
+                  enabled: true
+                  status: ACTIVE
+                  version: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/CreateVoucherRequest
+            example:
+              code: SUMMER10
+              name: Khách sạn Minh Họa
+              discountType: PERCENT
+              discountValue: 10
+              maxDiscountAmount: 200000
+              minOrderAmount: 0
+              startsAt: '2026-12-05T10:00:00Z'
+              endsAt: '2026-12-31T10:00:00Z'
+              usageLimit: 100
+      x-source: src/main/java/com/team/hotelbooking/pricing/voucher/api/controller/VoucherController.java:42
+      x-documentation: post-management-hotels-by-hotel-id-vouchers.md
+  /api/v1/management/hotels/{hotelId}/vouchers/{voucherId}:
+    patch:
+      operationId: pricing_patch_management_hotels_by_hotel_id_vouchers_by_voucher_id
+      tags:
+      - pricing
+      summary: Bật/tắt — management/hotels/{hotelId}/vouchers/{voucherId}
+      description: 'Điều kiện tại controller: `hasRole(''HOTEL_OWNER'') and !hasRole(''ADMIN'')`. Các điều kiện
+        nghiệp vụ/phạm vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        Owner hiện tại hoạt động, đã xác minh email, có HOTEL_OWNER và không có ADMIN. Mã/voucher thuộc đúng hotel;
+        thay enabled cần expectedVersion của voucher.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_VoucherResponse
+              example:
+                message: Đã cập nhật trạng thái voucher.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  code: SUMMER10
+                  name: Khách sạn Minh Họa
+                  discountType: PERCENT
+                  discountValue: 10
+                  maxDiscountAmount: 200000
+                  minOrderAmount: 0
+                  startsAt: '2026-12-05T10:00:00Z'
+                  endsAt: '2026-12-31T10:00:00Z'
+                  usageLimit: 100
+                  occupiedUses: 0
+                  enabled: true
+                  status: ACTIVE
+                  version: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: voucherId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/SetVoucherEnabledRequest
+            example:
+              enabled: true
+              expectedVersion: 0
+      x-source: src/main/java/com/team/hotelbooking/pricing/voucher/api/controller/VoucherController.java:66
+      x-documentation: patch-management-hotels-by-hotel-id-vouchers-by-voucher-id.md

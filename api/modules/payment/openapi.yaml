@@ -1,0 +1,1554 @@
+paths:
+  /api/v1/admin/hotels/{hotelId}/contracts/{contractId}/renewals:
+    post:
+      operationId: payment_renew_contract
+      tags:
+      - payment
+      summary: Gia hạn hợp đồng
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Đã đăng nhập. Các lệnh tạo/kích hoạt/chấm dứt/gia hạn yêu cầu ADMIN ở controller; đọc hợp đồng yêu cầu Admin
+        hoặc đúng Owner hiện tại của hotel.'
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_HotelContractDto
+              example:
+                message: Tạo hợp đồng gia hạn thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  contractCode: Minh họa
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  ownerUserId: 11111111-1111-4111-8111-111111111111
+                  commissionRate: 10
+                  commissionBasis: BEFORE_DISCOUNT
+                  startsAt: '2026-12-05T10:00:00Z'
+                  endsAt: '2026-12-31T10:00:00Z'
+                  status: DRAFT
+                  createdByUserId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: contractId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/CreateContractRequest
+            example:
+              ownerUserId: 11111111-1111-4111-8111-111111111111
+              commissionRate: 10
+              commissionBasis: BEFORE_DISCOUNT
+              startsAt: '2026-12-05T10:00:00Z'
+              endsAt: '2026-12-31T10:00:00Z'
+              status: DRAFT
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/AdminContractController.java:50
+      x-documentation: renew-contract.md
+  /api/v1/admin/hotels/{hotelId}/contracts:
+    post:
+      operationId: payment_create_contract
+      tags:
+      - payment
+      summary: Tạo hợp đồng hoa hồng khách sạn (Admin)
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Đã đăng nhập. Các lệnh tạo/kích hoạt/chấm dứt/gia hạn yêu cầu ADMIN ở controller; đọc hợp đồng yêu cầu Admin
+        hoặc đúng Owner hiện tại của hotel.'
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_HotelContractDto
+              example:
+                message: Tạo hợp đồng hoa hồng thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  contractCode: Minh họa
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  ownerUserId: 11111111-1111-4111-8111-111111111111
+                  commissionRate: 10
+                  commissionBasis: BEFORE_DISCOUNT
+                  startsAt: '2026-12-05T10:00:00Z'
+                  endsAt: '2026-12-31T10:00:00Z'
+                  status: DRAFT
+                  createdByUserId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '404':
+          description: Not Found — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '409':
+          description: Conflict — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/CreateContractRequest
+            example:
+              ownerUserId: 11111111-1111-4111-8111-111111111111
+              commissionRate: 10
+              commissionBasis: BEFORE_DISCOUNT
+              startsAt: '2026-12-05T10:00:00Z'
+              endsAt: '2026-12-31T10:00:00Z'
+              status: DRAFT
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/AdminContractController.java:102
+      x-documentation: create-contract.md
+  /api/v1/admin/hotels/{hotelId}/contracts/{contractId}/activate:
+    post:
+      operationId: payment_activate_contract
+      tags:
+      - payment
+      summary: Kích hoạt hợp đồng (DRAFT → ACTIVE)
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Đã đăng nhập. Các lệnh tạo/kích hoạt/chấm dứt/gia hạn yêu cầu ADMIN ở controller; đọc hợp đồng yêu cầu Admin
+        hoặc đúng Owner hiện tại của hotel.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_HotelContractDto
+              example:
+                message: Kích hoạt hợp đồng thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  contractCode: Minh họa
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  ownerUserId: 11111111-1111-4111-8111-111111111111
+                  commissionRate: 10
+                  commissionBasis: BEFORE_DISCOUNT
+                  startsAt: '2026-12-05T10:00:00Z'
+                  endsAt: '2026-12-31T10:00:00Z'
+                  status: ACTIVE
+                  createdByUserId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '404':
+          description: Not Found — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '409':
+          description: Conflict — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: contractId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/AdminContractController.java:149
+      x-documentation: activate-contract.md
+  /api/v1/admin/hotels/{hotelId}/contracts/{contractId}/terminate:
+    post:
+      operationId: payment_terminate_contract
+      tags:
+      - payment
+      summary: Chấm dứt hợp đồng (DRAFT/ACTIVE → TERMINATED)
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Đã đăng nhập. Các lệnh tạo/kích hoạt/chấm dứt/gia hạn yêu cầu ADMIN ở controller; đọc hợp đồng yêu cầu Admin
+        hoặc đúng Owner hiện tại của hotel.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_HotelContractDto
+              example:
+                message: Chấm dứt hợp đồng thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  contractCode: Minh họa
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  ownerUserId: 11111111-1111-4111-8111-111111111111
+                  commissionRate: 10
+                  commissionBasis: BEFORE_DISCOUNT
+                  startsAt: '2026-12-05T10:00:00Z'
+                  endsAt: '2026-12-31T10:00:00Z'
+                  status: TERMINATED
+                  createdByUserId: 11111111-1111-4111-8111-111111111111
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '404':
+          description: Not Found — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '409':
+          description: Conflict — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: path
+        name: contractId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/AdminContractController.java:182
+      x-documentation: terminate-contract.md
+  /api/v1/finance/hotels/{hotelId}/contracts:
+    get:
+      operationId: payment_get_contracts
+      tags:
+      - payment
+      summary: Tra cứu danh sách thỏa thuận hoa hồng của khách sạn
+      description: 'Điều kiện tại controller: `isAuthenticated()`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Đã đăng nhập. Các lệnh tạo/kích hoạt/chấm dứt/gia hạn yêu cầu ADMIN ở controller; đọc hợp đồng yêu cầu Admin
+        hoặc đúng Owner hiện tại của hotel.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_HotelContractDto
+              example:
+                message: Thành công.
+                data:
+                  content:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    contractCode: Minh họa
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    ownerUserId: 11111111-1111-4111-8111-111111111111
+                    commissionRate: 10
+                    commissionBasis: BEFORE_DISCOUNT
+                    startsAt: '2026-12-05T10:00:00Z'
+                    endsAt: '2026-12-31T10:00:00Z'
+                    status: ACTIVE
+                    createdByUserId: 11111111-1111-4111-8111-111111111111
+                    createdAt: '2026-12-05T10:00:00Z'
+                    updatedAt: '2026-12-05T10:00:00Z'
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+                  first: true
+                  last: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '404':
+          description: Not Found — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: hotelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: status
+        required: false
+        schema:
+          allOf:
+          - $ref: ../../schemas/components.yaml#/components/schemas/ContractStatus
+        example: DRAFT
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 10
+        example: 10
+      - in: query
+        name: sort
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+        style: form
+        explode: true
+        example:
+        - createdAt,desc
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/FinanceContractController.java:70
+      x-documentation: get-contracts.md
+  /api/v1/finance/dashboard:
+    get:
+      operationId: payment_get_dashboard
+      tags:
+      - payment
+      summary: Báo cáo tài chính
+      description: 'Điều kiện tại controller: `hasAnyRole(''ADMIN'', ''HOTEL_OWNER'')`. Các điều kiện nghiệp vụ/phạm
+        vi riêng được ghi ở dưới và trong Use Case liên quan.
+
+
+        Đã đăng nhập; tài khoản hoạt động, đã xác minh và có ADMIN hoặc HOTEL_OWNER. Phạm vi số liệu được xác định
+        theo vai trò và Owner hưởng lợi trong snapshot.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_FinanceDashboardResponse
+              example:
+                message: Lấy báo cáo doanh thu thành công.
+                data:
+                  bookingCount: 1
+                  bookedAmount: 1000000
+                  collectedAmount: 1000000
+                  completedAmount: 1000000
+                  platformAmount: 1000000
+                  ownerAmount: 1000000
+                  missingCommissionCount: 0
+                  pendingRefundAmount: 0
+                  refundedAmount: 0
+                  netCollectedAmount: 1000000
+                  hotels:
+                  - hotelId: 11111111-1111-4111-8111-111111111111
+                    hotelName: Khách sạn Minh Họa
+                    contractStatus: Minh họa
+                    endsAt: '2026-12-31T10:00:00Z'
+                    acceptingBookings: true
+                  contracts:
+                  - contractId: 11111111-1111-4111-8111-111111111111
+                    contractCode: Minh họa
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    hotelName: Khách sạn Minh Họa
+                    ownerId: 11111111-1111-4111-8111-111111111111
+                    commissionRate: 10
+                    startsAt: '2026-12-05T10:00:00Z'
+                    endsAt: '2026-12-31T10:00:00Z'
+                    completedBookingCount: 1
+                    completedAmount: 1000000
+                    basisAmount: 1000000
+                    platformAmount: 1000000
+                    ownerAmount: 1000000
+                    canManageHotel: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/FinanceDashboardController.java:22
+      x-documentation: get-dashboard.md
+  /api/v1/admin/customers:
+    get:
+      operationId: payment_get_admin_customers
+      tags:
+      - payment
+      summary: Danh sách — admin/customers
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_PartnerCustomerResponse
+              example:
+                message: Lấy danh sách owner đã ký hợp đồng thành công.
+                data:
+                  content:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    fullName: Nguyễn Văn An
+                    email: customer@example.com
+                    phone: '+84901234567'
+                    hotelCount: 1
+                    contractCount: 1
+                    activeContractCount: 1
+                    lastContractCreatedAt: '2026-12-05T10:00:00Z'
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+                  first: true
+                  last: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: query
+        name: keyword
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+        example: Minh họa
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/PartnerCustomerController.java:25
+      x-documentation: get-admin-customers.md
+  /api/v1/management/refunds:
+    get:
+      operationId: payment_get_management_refunds
+      tags:
+      - payment
+      summary: Danh sách — management/refunds
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đã đăng nhập, tài khoản hoạt động và đã xác minh email. Kênh cá nhân chỉ xem khoản của mình; kênh quản lý
+        yêu cầu ADMIN hoặc HOTEL_OWNER và đúng phạm vi khách sạn.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_RefundResponse
+              example:
+                message: Lấy danh sách hoàn tiền thành công.
+                data:
+                  content:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    paymentId: 11111111-1111-4111-8111-111111111111
+                    bookingId: 11111111-1111-4111-8111-111111111111
+                    bookingCode: BK-DEMO-001
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    hotelName: Khách sạn Minh Họa
+                    bookerName: Nguyễn Văn An
+                    bookerEmail: customer@example.com
+                    bookerPhone: '+84901234567'
+                    amount: 1000000
+                    currency: VND
+                    reason: Lý do thao tác minh họa.
+                    customerNote: Minh họa
+                    status: PENDING
+                    settlementReference: Minh họa
+                    note: Đã kiểm tra và ghi nhận kết quả.
+                    refundChannel: VNPAY_ORIGINAL
+                    originalTransactionNo: Minh họa
+                    originalPaidAt: '2026-12-05T10:00:00Z'
+                    createdAt: '2026-12-05T10:00:00Z'
+                    updatedAt: '2026-12-05T10:00:00Z'
+                    completedAt: '2026-12-05T10:00:00Z'
+                    version: 0
+                    canProcess: true
+                    canTriggerVnpayRefund: true
+                    history:
+                    - id: 11111111-1111-4111-8111-111111111111
+                      fromStatus: Minh họa
+                      toStatus: Minh họa
+                      note: Đã kiểm tra và ghi nhận kết quả.
+                      settlementReference: Minh họa
+                      createdAt: '2026-12-05T10:00:00Z'
+                      version: 0
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+                  first: true
+                  last: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: query
+        name: status
+        required: false
+        schema:
+          allOf:
+          - $ref: ../../schemas/components.yaml#/components/schemas/payment_domain_model_Refund_Status
+        example: PENDING
+      - in: query
+        name: bookingId
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: keyword
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+        example: Minh họa
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/RefundController.java:27
+      x-documentation: get-management-refunds.md
+  /api/v1/me/refunds:
+    get:
+      operationId: payment_get_me_refunds
+      tags:
+      - payment
+      summary: Danh sách — me/refunds
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đã đăng nhập, tài khoản hoạt động và đã xác minh email. Kênh cá nhân chỉ xem khoản của mình; kênh quản lý
+        yêu cầu ADMIN hoặc HOTEL_OWNER và đúng phạm vi khách sạn.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PageResponse_RefundResponse
+              example:
+                message: Lấy danh sách hoàn tiền thành công.
+                data:
+                  content:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    paymentId: 11111111-1111-4111-8111-111111111111
+                    bookingId: 11111111-1111-4111-8111-111111111111
+                    bookingCode: BK-DEMO-001
+                    hotelId: 11111111-1111-4111-8111-111111111111
+                    hotelName: Khách sạn Minh Họa
+                    bookerName: Nguyễn Văn An
+                    bookerEmail: customer@example.com
+                    bookerPhone: '+84901234567'
+                    amount: 1000000
+                    currency: VND
+                    reason: Lý do thao tác minh họa.
+                    customerNote: Minh họa
+                    status: PENDING
+                    settlementReference: Minh họa
+                    note: Đã kiểm tra và ghi nhận kết quả.
+                    refundChannel: VNPAY_ORIGINAL
+                    originalTransactionNo: Minh họa
+                    originalPaidAt: '2026-12-05T10:00:00Z'
+                    createdAt: '2026-12-05T10:00:00Z'
+                    updatedAt: '2026-12-05T10:00:00Z'
+                    completedAt: '2026-12-05T10:00:00Z'
+                    version: 0
+                    canProcess: true
+                    canTriggerVnpayRefund: true
+                    history:
+                    - id: 11111111-1111-4111-8111-111111111111
+                      fromStatus: Minh họa
+                      toStatus: Minh họa
+                      note: Đã kiểm tra và ghi nhận kết quả.
+                      settlementReference: Minh họa
+                      createdAt: '2026-12-05T10:00:00Z'
+                      version: 0
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+                  first: true
+                  last: true
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: query
+        name: status
+        required: false
+        schema:
+          allOf:
+          - $ref: ../../schemas/components.yaml#/components/schemas/payment_domain_model_Refund_Status
+        example: PENDING
+      - in: query
+        name: bookingId
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: keyword
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+        example: Minh họa
+      - in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 0
+      - in: query
+        name: size
+        required: false
+        schema:
+          type: integer
+          format: int32
+        example: 20
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/RefundController.java:27
+      x-documentation: get-me-refunds.md
+  /api/v1/management/refunds/{id}:
+    get:
+      operationId: payment_get_management_refunds_by_id
+      tags:
+      - payment
+      summary: Tra cứu — management/refunds/{id}
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đã đăng nhập, tài khoản hoạt động và đã xác minh email. Kênh cá nhân chỉ xem khoản của mình; kênh quản lý
+        yêu cầu ADMIN hoặc HOTEL_OWNER và đúng phạm vi khách sạn.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_RefundResponse
+              example:
+                message: Lấy chi tiết hoàn tiền thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  paymentId: 11111111-1111-4111-8111-111111111111
+                  bookingId: 11111111-1111-4111-8111-111111111111
+                  bookingCode: BK-DEMO-001
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  hotelName: Khách sạn Minh Họa
+                  bookerName: Nguyễn Văn An
+                  bookerEmail: customer@example.com
+                  bookerPhone: '+84901234567'
+                  amount: 1000000
+                  currency: VND
+                  reason: Lý do thao tác minh họa.
+                  customerNote: Minh họa
+                  status: PENDING
+                  settlementReference: Minh họa
+                  note: Đã kiểm tra và ghi nhận kết quả.
+                  refundChannel: VNPAY_ORIGINAL
+                  originalTransactionNo: Minh họa
+                  originalPaidAt: '2026-12-05T10:00:00Z'
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+                  completedAt: '2026-12-05T10:00:00Z'
+                  version: 0
+                  canProcess: true
+                  canTriggerVnpayRefund: true
+                  history:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    fromStatus: Minh họa
+                    toStatus: Minh họa
+                    note: Đã kiểm tra và ghi nhận kết quả.
+                    settlementReference: Minh họa
+                    createdAt: '2026-12-05T10:00:00Z'
+                    version: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/RefundController.java:53
+      x-documentation: get-management-refunds-by-id.md
+  /api/v1/me/refunds/{id}:
+    get:
+      operationId: payment_get_me_refunds_by_id
+      tags:
+      - payment
+      summary: Tra cứu — me/refunds/{id}
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đã đăng nhập, tài khoản hoạt động và đã xác minh email. Kênh cá nhân chỉ xem khoản của mình; kênh quản lý
+        yêu cầu ADMIN hoặc HOTEL_OWNER và đúng phạm vi khách sạn.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_RefundResponse
+              example:
+                message: Lấy chi tiết hoàn tiền thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  paymentId: 11111111-1111-4111-8111-111111111111
+                  bookingId: 11111111-1111-4111-8111-111111111111
+                  bookingCode: BK-DEMO-001
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  hotelName: Khách sạn Minh Họa
+                  bookerName: Nguyễn Văn An
+                  bookerEmail: customer@example.com
+                  bookerPhone: '+84901234567'
+                  amount: 1000000
+                  currency: VND
+                  reason: Lý do thao tác minh họa.
+                  customerNote: Minh họa
+                  status: PENDING
+                  settlementReference: Minh họa
+                  note: Đã kiểm tra và ghi nhận kết quả.
+                  refundChannel: VNPAY_ORIGINAL
+                  originalTransactionNo: Minh họa
+                  originalPaidAt: '2026-12-05T10:00:00Z'
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+                  completedAt: '2026-12-05T10:00:00Z'
+                  version: 0
+                  canProcess: true
+                  canTriggerVnpayRefund: true
+                  history:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    fromStatus: Minh họa
+                    toStatus: Minh họa
+                    note: Đã kiểm tra và ghi nhận kết quả.
+                    settlementReference: Minh họa
+                    createdAt: '2026-12-05T10:00:00Z'
+                    version: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/RefundController.java:53
+      x-documentation: get-me-refunds-by-id.md
+  /api/v1/admin/refunds/{id}/actions:
+    post:
+      operationId: payment_post_admin_refunds_by_id_actions
+      tags:
+      - payment
+      summary: Xử lý — admin/refunds/{id}/actions
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Admin hoạt động, đã xác minh; khoản hoàn tồn tại và có expectedVersion hiện tại. Gửi VNPay còn yêu cầu gateway
+        bật, khoản chưa COMPLETED và có originalTransactionNo/originalPaidAt.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_RefundResponse
+              example:
+                message: Đã cập nhật tiến trình hoàn tiền.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  paymentId: 11111111-1111-4111-8111-111111111111
+                  bookingId: 11111111-1111-4111-8111-111111111111
+                  bookingCode: BK-DEMO-001
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  hotelName: Khách sạn Minh Họa
+                  bookerName: Nguyễn Văn An
+                  bookerEmail: customer@example.com
+                  bookerPhone: '+84901234567'
+                  amount: 1000000
+                  currency: VND
+                  reason: Lý do thao tác minh họa.
+                  customerNote: Minh họa
+                  status: PROCESSING
+                  settlementReference: Minh họa
+                  note: Đã kiểm tra và ghi nhận kết quả.
+                  refundChannel: VNPAY_ORIGINAL
+                  originalTransactionNo: Minh họa
+                  originalPaidAt: '2026-12-05T10:00:00Z'
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+                  completedAt: '2026-12-05T10:00:00Z'
+                  version: 0
+                  canProcess: true
+                  canTriggerVnpayRefund: true
+                  history:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    fromStatus: Minh họa
+                    toStatus: Minh họa
+                    note: Đã kiểm tra và ghi nhận kết quả.
+                    settlementReference: Minh họa
+                    createdAt: '2026-12-05T10:00:00Z'
+                    version: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/ActionRequest
+            example:
+              status: PROCESSING
+              reference: REFUND-DEMO-001
+              note: Đã kiểm tra và ghi nhận kết quả.
+              expectedVersion: 0
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/RefundController.java:77
+      x-documentation: post-admin-refunds-by-id-actions.md
+  /api/v1/admin/refunds/{id}/vnpay-refund:
+    post:
+      operationId: payment_vnpay_refund
+      tags:
+      - payment
+      summary: Hoàn qua VNPay
+      description: 'Điều kiện tại controller: `hasRole(''ADMIN'')`. Các điều kiện nghiệp vụ/phạm vi riêng được ghi
+        ở dưới và trong Use Case liên quan.
+
+
+        Admin hoạt động, đã xác minh; khoản hoàn tồn tại và có expectedVersion hiện tại. Gửi VNPay còn yêu cầu gateway
+        bật, khoản chưa COMPLETED và có originalTransactionNo/originalPaidAt.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_RefundResponse
+              example:
+                message: Đã gửi lệnh hoàn tiền qua VNPAY thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  paymentId: 11111111-1111-4111-8111-111111111111
+                  bookingId: 11111111-1111-4111-8111-111111111111
+                  bookingCode: BK-DEMO-001
+                  hotelId: 11111111-1111-4111-8111-111111111111
+                  hotelName: Khách sạn Minh Họa
+                  bookerName: Nguyễn Văn An
+                  bookerEmail: customer@example.com
+                  bookerPhone: '+84901234567'
+                  amount: 1000000
+                  currency: VND
+                  reason: Lý do thao tác minh họa.
+                  customerNote: Minh họa
+                  status: COMPLETED
+                  settlementReference: Minh họa
+                  note: Đã kiểm tra và ghi nhận kết quả.
+                  refundChannel: VNPAY_ORIGINAL
+                  originalTransactionNo: Minh họa
+                  originalPaidAt: '2026-12-05T10:00:00Z'
+                  createdAt: '2026-12-05T10:00:00Z'
+                  updatedAt: '2026-12-05T10:00:00Z'
+                  completedAt: '2026-12-05T10:00:00Z'
+                  version: 0
+                  canProcess: true
+                  canTriggerVnpayRefund: true
+                  history:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    fromStatus: Minh họa
+                    toStatus: Minh họa
+                    note: Đã kiểm tra và ghi nhận kết quả.
+                    settlementReference: Minh họa
+                    createdAt: '2026-12-05T10:00:00Z'
+                    version: 0
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '403':
+          description: Forbidden — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/components.yaml#/components/schemas/payment_api_controller_RefundController_VnpayRefundRequest
+            example:
+              note: Đã kiểm tra và ghi nhận kết quả.
+              expectedVersion: 0
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/RefundController.java:99
+      x-documentation: vnpay-refund.md
+  /api/v1/payments/bookings/{bookingId}/vnpay:
+    post:
+      operationId: payment_post_payments_bookings_by_booking_id_vnpay
+      tags:
+      - payment
+      summary: Tạo hoặc lấy lại URL VNPAY đang chờ của đơn thuộc tài khoản hiện tại
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đã đăng nhập và là người sở hữu booking. Tạo phiên mới yêu cầu gateway được bật, booking PENDING_PAYMENT
+        còn hạn, tiền tệ VND và số tiền từ 5.000 đến 9.999.999.999 đồng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PaymentResult
+              example:
+                message: Thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  bookingId: 11111111-1111-4111-8111-111111111111
+                  amountVnd: 1000000
+                  currency: VND
+                  status: PENDING
+                  paymentUrl: https://example.com/payment
+                  qrContent: Minh họa
+                  expiresAt: '2026-12-05T10:15:00Z'
+                  bookingConfirmed: false
+                  expired: false
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: bookingId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: qr
+        required: false
+        schema:
+          type: boolean
+          default: false
+        example: false
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/VnpayPaymentController.java:32
+      x-documentation: post-payments-bookings-by-booking-id-vnpay.md
+  /api/v1/payments/{paymentId}:
+    get:
+      operationId: payment_get_payments_by_payment_id
+      tags:
+      - payment
+      summary: Đọc trạng thái thanh toán của chính tài khoản hiện tại
+      description: 'Cần access token hợp lệ. Quyền phạm vi dữ liệu tiếp tục được kiểm trong service của endpoint.
+
+
+        Đã đăng nhập và là người sở hữu booking. Tạo phiên mới yêu cầu gateway được bật, booking PENDING_PAYMENT
+        còn hạn, tiền tệ VND và số tiền từ 5.000 đến 9.999.999.999 đồng.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/ApiResponse_PaymentResult
+              example:
+                message: Thành công.
+                data:
+                  id: 11111111-1111-4111-8111-111111111111
+                  bookingId: 11111111-1111-4111-8111-111111111111
+                  amountVnd: 1000000
+                  currency: VND
+                  status: PENDING
+                  paymentUrl: https://example.com/payment
+                  qrContent: Minh họa
+                  expiresAt: '2026-12-05T10:15:00Z'
+                  bookingConfirmed: false
+                  expired: false
+        '400':
+          description: Bad Request — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '401':
+          description: Unauthorized — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        '500':
+          description: Internal Server Error — xem error-codes.md; áp dụng tùy nhánh xử lý.
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+        default:
+          description: 'Lỗi nghiệp vụ khác: đối chiếu code theo endpoint tại error-codes.md.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/Error
+      parameters:
+      - in: path
+        name: paymentId
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 11111111-1111-4111-8111-111111111111
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/VnpayPaymentController.java:48
+      x-documentation: get-payments-by-payment-id.md
+  /api/v1/payments/vnpay/ipn:
+    get:
+      operationId: payment_ipn
+      tags:
+      - payment
+      summary: IPN server-to-server của VNPAY, xác thực bằng chữ ký HMAC-SHA512
+      description: 'VNPay gửi IPN tới endpoint công khai; có payment tương ứng. Backend xác thực chữ ký, merchant,
+        tham chiếu và số tiền trước khi ghi nhận.
+
+
+        Đây là callback công khai xác thực bằng chữ ký, trả JSON RspCode/Message trực tiếp với HTTP 200; không dùng
+        ApiResponse hoặc ProblemDetail làm ACK nghiệp vụ.'
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/components.yaml#/components/schemas/VnpayIpnResult
+              example:
+                RspCode: '00'
+                Message: Confirm Success
+      parameters:
+      - in: query
+        name: vnp_TmnCode
+        required: true
+        schema:
+          type: string
+          example: DEMO0001
+        example: DEMO0001
+      - in: query
+        name: vnp_TxnRef
+        required: true
+        schema:
+          type: string
+          example: 11111111-1111-4111-8111-111111111111
+        example: 11111111-1111-4111-8111-111111111111
+      - in: query
+        name: vnp_Amount
+        required: true
+        schema:
+          type: string
+          example: '100000000'
+        example: '100000000'
+      - in: query
+        name: vnp_ResponseCode
+        required: true
+        schema:
+          type: string
+          example: '00'
+        example: '00'
+      - in: query
+        name: vnp_TransactionStatus
+        required: true
+        schema:
+          type: string
+          example: '00'
+        example: '00'
+      - in: query
+        name: vnp_TransactionNo
+        required: true
+        schema:
+          type: string
+          example: '123456789'
+        example: '123456789'
+      - in: query
+        name: vnp_PayDate
+        required: true
+        schema:
+          type: string
+          example: '20261205170000'
+        example: '20261205170000'
+      - in: query
+        name: vnp_SecureHash
+        required: true
+        schema:
+          type: string
+          example: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+        example: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      x-source: src/main/java/com/team/hotelbooking/payment/api/controller/VnpayPaymentController.java:57
+      x-documentation: ipn.md
