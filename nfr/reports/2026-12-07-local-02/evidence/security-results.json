@@ -1,0 +1,154 @@
+{
+  "at": "2026-12-06T15:38:08.472Z",
+  "base": "http://127.0.0.1:18085",
+  "tests": [
+    {
+      "name": "NFR-003-timed-invalid-logins-and-recovery",
+      "startedAt": "2026-12-06T15:38:08.473Z",
+      "elapsedSeconds": 1.588,
+      "attempts": [
+        {
+          "at": "2026-12-06T15:38:08.805Z",
+          "attempt": 1,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 333
+        },
+        {
+          "at": "2026-12-06T15:38:08.937Z",
+          "attempt": 2,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 131
+        },
+        {
+          "at": "2026-12-06T15:38:09.066Z",
+          "attempt": 3,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 130
+        },
+        {
+          "at": "2026-12-06T15:38:09.184Z",
+          "attempt": 4,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 117
+        },
+        {
+          "at": "2026-12-06T15:38:09.307Z",
+          "attempt": 5,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 123
+        },
+        {
+          "at": "2026-12-06T15:38:09.445Z",
+          "attempt": 6,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 138
+        },
+        {
+          "at": "2026-12-06T15:38:09.562Z",
+          "attempt": 7,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 117
+        },
+        {
+          "at": "2026-12-06T15:38:09.688Z",
+          "attempt": 8,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 126
+        },
+        {
+          "at": "2026-12-06T15:38:09.813Z",
+          "attempt": 9,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 126
+        },
+        {
+          "at": "2026-12-06T15:38:09.939Z",
+          "attempt": 10,
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "ms": 126
+        },
+        {
+          "at": "2026-12-06T15:38:09.944Z",
+          "attempt": 11,
+          "status": 429,
+          "code": "RATE_LIMIT_EXCEEDED",
+          "ms": 5
+        }
+      ],
+      "otherEmailStatus": 401,
+      "otherEmailCode": "INVALID_CREDENTIALS",
+      "recoveryStatus": 200,
+      "pass": true,
+      "summary": {
+        "firstTen401": true,
+        "eleventhStatus": 429,
+        "eleventhCode": "RATE_LIMIT_EXCEEDED",
+        "otherEmailStatus": 401,
+        "recoveryStatus": 200
+      }
+    },
+    {
+      "name": "NFR-008-password-hash-197",
+      "changeStatus": 200,
+      "encoding": "pbkdf2-v1",
+      "saltBytes": 16,
+      "verifiedIterations": 600000,
+      "derivedHashMatches": true,
+      "oldAccessTokenStatus": 401,
+      "newLoginStatus": 200,
+      "pass": true
+    },
+    {
+      "name": "NFR-008-password-hash-198",
+      "changeStatus": 200,
+      "encoding": "pbkdf2-v1",
+      "saltBytes": 16,
+      "verifiedIterations": 600000,
+      "derivedHashMatches": true,
+      "oldAccessTokenStatus": 401,
+      "newLoginStatus": 200,
+      "pass": true
+    },
+    {
+      "name": "NFR-008-new-password-salts",
+      "samples": 2,
+      "distinctSalts": 2,
+      "pass": true
+    },
+    {
+      "name": "NFR-008-refresh-ttl-and-csrf",
+      "refreshTtlSeconds": 604799.719,
+      "originalExpiresAt": "2026-12-13 15:39:12.55004+00",
+      "rotatedExpiresAt": "2026-12-13 15:39:12.55004+00",
+      "csrfMissingHeaderStatus": 400,
+      "rotationStatus": 200,
+      "invalidHashRows": 0,
+      "pass": true
+    },
+    {
+      "name": "NFR-002-005-booking-code-and-idempotency",
+      "firstStatus": 201,
+      "bookingCode": "BK-20261206-HNJA3LBS",
+      "bookingCodeLength": 20,
+      "changedContentStatus": 409,
+      "code": "IDEMPOTENCY_CONFLICT",
+      "dbRows": 1,
+      "pass": true,
+      "summary": {
+        "bookingCode": "BK-20261206-HNJA3LBS",
+        "firstStatus": 201,
+        "changedContentStatus": 409
+      }
+    }
+  ]
+}

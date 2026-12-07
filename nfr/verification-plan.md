@@ -4,7 +4,7 @@
 
 Mỗi NFR có một TC-NFR; tiêu chí chính thức nằm ở [đặc tả yêu cầu](non-functional-requirements.md). Mục tiêu số và cấu hình dưới đây là đề xuất nghiệm thu cho đồ án, chưa phải số đo hoặc năng lực đã được xác nhận của VPS hiện tại.
 
-Chỉ dùng môi trường kiểm thử có DB/tài khoản/provider test tách khỏi dữ liệu vận hành. Tài liệu này là kế hoạch. Đã thực hiện một phần tại [báo cáo đo local ngày 06/12/2026](reports/2026-12-06-local-01/README.md); các mục thiếu điều kiện và sai khác E1/D1/L1 được ghi trong báo cáo. Lượt local dùng provider giả lập, không phải giao dịch VNPay/R2 thực.
+Chỉ dùng môi trường kiểm thử có DB/tài khoản/provider test tách khỏi dữ liệu vận hành. Tài liệu này là kế hoạch. Đã thực hiện một phần tại [báo cáo đo local Run 01 (06/12/2026)](reports/2026-12-06-local-01/README.md) và kiểm chứng lại sau sửa lỗi tại [báo cáo Run 02 (07/12/2026)](reports/2026-12-07-local-02/README.md); các mục thiếu điều kiện và sai khác E1/D1/L1 được ghi trong báo cáo. Các lượt local dùng provider giả lập, không phải giao dịch VNPay/R2 thực.
 
 ## 2. Môi trường, dữ liệu và tải
 

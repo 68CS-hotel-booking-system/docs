@@ -66,6 +66,7 @@ Nguồn cấu trúc là `src/main/resources/db/migration/V*.sql` của backend, 
 | Payment và hợp đồng | [hotel_financial_access](#hotel_financial_access) | 9 | Còn schema; không dùng làm nguồn nghiệp vụ hiện hành |
 | Payment và hợp đồng | [hotel_financial_access_history](#hotel_financial_access_history) | 10 | Còn schema; không dùng làm nguồn nghiệp vụ hiện hành |
 | Media | [media_objects](#media_objects) | 14 |  |
+| Media | [media_cleanup_tasks](#media_cleanup_tasks) | 10 | Hàng đợi đối soát bền vững cho upload lỗi/timeout (NFR-013) |
 | Media | [hotel_image_albums](#hotel_image_albums) | 7 |  |
 | Media | [hotel_images](#hotel_images) | 7 |  |
 | Media | [room_type_images](#room_type_images) | 5 |  |
@@ -1749,6 +1750,40 @@ Metadata object ảnh lưu R2, phạm vi khách sạn/người dùng, checksum v
 | `idx_media_objects_status_created_at` | `CREATE INDEX idx_media_objects_status_created_at ON public.media_objects USING btree (status, created_at)` |
 | `media_objects_pkey` | `CREATE UNIQUE INDEX media_objects_pkey ON public.media_objects USING btree (id)` |
 | `uq_media_objects_storage_key` | `CREATE UNIQUE INDEX uq_media_objects_storage_key ON public.media_objects USING btree (storage_provider, bucket_name, object_key)` |
+
+### media_cleanup_tasks
+
+Hàng đợi đối soát và dọn dẹp bền vững cho object media có kết quả upload chưa xác định (timeout/lỗi storage hoặc `PUT` hoàn tất muộn).
+
+**Nguồn tạo/thay cấu trúc:** `V20261206120000000__add_media_cleanup_tasks.sql`.
+
+| Cột | Kiểu PostgreSQL | Cho NULL | Mặc định/identity | Khóa | Ý nghĩa |
+| --- | --- | --- | --- | --- | --- |
+| `media_object_id` | `uuid` | Không | — | PK; FK → media_objects | Định danh bản ghi media cần đối soát dọn object trên storage. |
+| `object_key` | `character varying(512)` | Không | — | — | Khóa object trên R2/S3 cần gửi lệnh `DELETE` đối soát. |
+| `status` | `character varying(16)` | Không | `'PENDING'` | — | `PENDING` hoặc `COMPLETED`. |
+| `attempt_count` | `integer` | Không | `0` | — | Số lần thực hiện quét/dọn đã thử. |
+| `next_attempt_at` | `timestamp with time zone` | Không | — | — | Mốc thời gian sớm nhất cho lượt quét tiếp theo. |
+| `reconcile_until` | `timestamp with time zone` | Không | — | — | Mốc kết thúc cửa sổ ân hạn để bắt các `PUT` hoàn tất muộn trước khi chốt `DELETED`. |
+| `last_error` | `character varying(500)` | Có | — | — | Tóm tắt lỗi gần nhất (đã loại ký tự điều khiển và cắt độ dài). |
+| `created_at` | `timestamp with time zone` | Không | `now()` | — | Thời điểm tạo task đối soát. |
+| `updated_at` | `timestamp with time zone` | Không | `now()` | — | Thời điểm cập nhật gần nhất. |
+| `completed_at` | `timestamp with time zone` | Có | — | — | Thời điểm hoàn tất đối soát và chốt `COMPLETED`. |
+
+**Ràng buộc thật trong schema:**
+
+- `ck_media_cleanup_tasks_attempt_count`: `CHECK (attempt_count >= 0)`.
+- `ck_media_cleanup_tasks_completed_at`: `CHECK ((status = 'COMPLETED' AND completed_at IS NOT NULL) OR (status = 'PENDING' AND completed_at IS NULL))`.
+- `ck_media_cleanup_tasks_status`: `CHECK (status IN ('PENDING', 'COMPLETED'))`.
+- `media_cleanup_tasks_media_object_id_fkey`: `FOREIGN KEY (media_object_id) REFERENCES media_objects(id) ON DELETE CASCADE`.
+- `media_cleanup_tasks_pkey`: `PRIMARY KEY (media_object_id)`.
+
+**Index (gồm index phục vụ PK/UNIQUE):**
+
+| Tên | Định nghĩa PostgreSQL |
+| --- | --- |
+| `idx_media_cleanup_tasks_due` | `CREATE INDEX idx_media_cleanup_tasks_due ON public.media_cleanup_tasks USING btree (status, next_attempt_at) WHERE (status = 'PENDING')` |
+| `media_cleanup_tasks_pkey` | `CREATE UNIQUE INDEX media_cleanup_tasks_pkey ON public.media_cleanup_tasks USING btree (media_object_id)` |
 
 ### hotel_image_albums
 

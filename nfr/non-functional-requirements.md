@@ -1,6 +1,6 @@
 # Yêu cầu phi chức năng
 
-> Phiên bản tài liệu 1.1-draft, ngày 06/12/2026. Mục tiêu nghiệm thu đề xuất cho đồ án StayHub; đã bổ sung [báo cáo đo local ngày 06/12/2026](reports/2026-12-06-local-01/README.md). Ngưỡng yêu cầu giữ nguyên. Backend HEAD 8489b76; phạm vi môi trường và working tree xem báo cáo.
+> Phiên bản tài liệu 1.2-draft, ngày 07/12/2026. Mục tiêu nghiệm thu đề xuất cho đồ án StayHub; đã bổ sung [báo cáo đo local Run 01 (06/12/2026)](reports/2026-12-06-local-01/README.md) và [báo cáo kiểm chứng lại Run 02 (07/12/2026)](reports/2026-12-07-local-02/README.md). Ngưỡng yêu cầu giữ nguyên. Backend HEAD `7de8d7d`, Frontend HEAD `562aeb8`.
 
 ## 1. Phạm vi và nguyên tắc
 
@@ -78,7 +78,7 @@ Hệ thống phải xử lý các thao tác ghi cốt lõi và đăng nhập n�
 | Phương pháp đo và bằng chứng | Tag write và auth, đồng thời tách từng operation. Đếm cả timeout/lỗi vào mẫu hiệu năng và báo tỷ lệ lỗi riêng; xác minh status/body và dữ liệu ghi sau chạy. |
 | Hướng đáp ứng | Giữ transaction ngắn, thống nhất thứ tự khóa, theo dõi thời gian chờ DB/pool. Chọn ngân sách CPU phù hợp PBKDF2; không giảm chi phí băm chỉ để làm đẹp benchmark. |
 | Truy vết | UC-001, UC-014, UC-059; IV-03, IV-04, PR-08. |
-| Hiện trạng hỗ trợ | EVD-01, EVD-03 trong [đánh giá source](implementation-status.md). Trạng thái lượt local: **CHUA_DU_DIEU_KIEN**; phạm vi/giới hạn xem [báo cáo đo local ngày 06/12/2026](reports/2026-12-06-local-01/README.md). |
+| Hiện trạng hỗ trợ | EVD-01, EVD-03 trong [đánh giá source](implementation-status.md). Trạng thái Run 02: **CHUA_DU_DIEU_KIEN** (đã sửa bug trùng mã booking ở `7de8d7d`, chưa chạy lại 3 lượt E1); xem [báo cáo Run 02](reports/2026-12-07-local-02/README.md). |
 | Kịch bản kiểm chứng | [TC-NFR-002](verification-plan.md#tc-nfr-002) |
 
 ### NFR-003
@@ -96,7 +96,7 @@ Hệ thống phải hạn chế việc thử mật khẩu liên tiếp bằng c�
 | Phương pháp đo và bằng chứng | Kiểm cửa sổ bằng clock điều khiển hoặc test có mốc thời gian; thử thêm cặp khóa khác, khóa hết hạn và địa chỉ qua proxy được tin cậy. Kiểm không phát sinh log chứa mật khẩu. |
 | Hướng đáp ứng | Bổ sung bộ đếm và thời hạn ở lớp phù hợp, lấy IP theo cấu hình proxy tin cậy; tách cooldown gửi email khỏi giới hạn login. Khi có nhiều instance cần dùng bộ đếm chia sẻ hoặc cơ chế gateway tương đương. |
 | Truy vết | UC-001; API auth/login và lỗi RATE_LIMIT_EXCEEDED. |
-| Hiện trạng hỗ trợ | EVD-03, EVD-04 trong [đánh giá source](implementation-status.md). Trạng thái lượt local: **KHONG_DAT**; phạm vi/giới hạn xem [báo cáo đo local ngày 06/12/2026](reports/2026-12-06-local-01/README.md). |
+| Hiện trạng hỗ trợ | EVD-03, EVD-04 trong [đánh giá source](implementation-status.md). Trạng thái Run 02: **DAT** *(phạm vi local)*; phạm vi/bằng chứng xem [báo cáo Run 02](reports/2026-12-07-local-02/README.md). |
 | Kịch bản kiểm chứng | [TC-NFR-003](verification-plan.md#tc-nfr-003) |
 
 ### NFR-004
@@ -276,7 +276,7 @@ Khi dịch vụ ngoài treo/lỗi hoặc kết quả chưa xác định, hệ th
 | Phương pháp đo và bằng chứng | Đo thời gian đầu-cuối riêng khỏi L1, kiểm DB và lịch sử lệnh/trace khi tiêm lỗi ở từng bước. Cần kiểm cả thời gian cleanup/retry của SDK, không chỉ timeout một lần gọi. |
 | Hướng đáp ứng | Giữ timeout theo dependency, thêm deadline toàn request/giới hạn retry và dấu vết đối soát khi cần; tách cleanup dài khỏi đường phản hồi. Hoàn gateway nằm ngoài transaction DB nên cần cơ chế theo dõi kết quả chưa chốt. |
 | Truy vết | UC-001, UC-047, UC-050, UC-052, UC-053, UC-055; PM-05–11. |
-| Hiện trạng hỗ trợ | EVD-05, EVD-08, EVD-11 trong [đánh giá source](implementation-status.md). Trạng thái lượt local: **KHONG_DAT**; phạm vi/giới hạn xem [báo cáo đo local ngày 06/12/2026](reports/2026-12-06-local-01/README.md). |
+| Hiện trạng hỗ trợ | EVD-05, EVD-08, EVD-11 trong [đánh giá source](implementation-status.md). Trạng thái Run 02: **CHUA_DU_DIEU_KIEN** (đã khắc phục lỗi đối soát upload trên S3 test double với `media_cleanup_tasks`; còn thiếu diễn tập lỗi VNPay/Google/SMTP và refund gateway); xem [báo cáo Run 02](reports/2026-12-07-local-02/README.md). |
 | Kịch bản kiểm chứng | [TC-NFR-013](verification-plan.md#tc-nfr-013) |
 
 ### NFR-014
@@ -330,7 +330,7 @@ Thay đổi mã phải được kiểm chứng tự động bằng các kiểm t
 | Phương pháp đo và bằng chứng | Lưu commit, lệnh, exit code, báo cáo test và điều kiện Docker/Testcontainers. Suite bị skip hoặc test count=0 không được báo đạt. |
 | Hướng đáp ứng | Dùng cổng module công khai, giữ domain/use case kiểm thử được, dependency tái lập và chạy CI clean verify; FE chạy npm run check. Chọn case rủi ro thực thay vì đặt một tỷ lệ coverage hình thức cho toàn dự án. |
 | Truy vết | Tất cả module và các luồng tiền/phòng/quyền. |
-| Hiện trạng hỗ trợ | EVD-13 trong [đánh giá source](implementation-status.md). Trạng thái lượt local: **KHONG_DAT**; phạm vi/giới hạn xem [báo cáo đo local ngày 06/12/2026](reports/2026-12-06-local-01/README.md). |
+| Hiện trạng hỗ trợ | EVD-13 trong [đánh giá source](implementation-status.md). Trạng thái Run 02: **DAT** (`1.141` BE test & `688` FE test qua, CI PR #50 & PR #47 SUCCESS); xem [báo cáo Run 02](reports/2026-12-07-local-02/README.md). |
 | Kịch bản kiểm chứng | [TC-NFR-016](verification-plan.md#tc-nfr-016) |
 
 ### NFR-017
@@ -366,7 +366,7 @@ Các luồng đăng nhập, tìm/chọn phòng, tạo booking và quản lý đ�
 | Phương pháp đo và bằng chứng | Dùng kiểm tự động kèm bàn phím và screen reader; lưu trang/trạng thái/viewport/công cụ. Bộ tiêu chí này là phạm vi chọn lọc, chỉ tuyên bố tuân thủ WCAG AA toàn bộ khi đã kiểm đầy đủ các tiêu chí áp dụng. |
 | Hướng đáp ứng | Dùng thành phần semantic, label, mô tả lỗi, quản lý focus khi mở/đóng dialog và thiết kế tương phản; đưa case vào hồi quy FE. |
 | Truy vết | UC-001, UC-029, UC-038, UC-014, UC-018; luồng client/management. |
-| Hiện trạng hỗ trợ | EVD-14 trong [đánh giá source](implementation-status.md). Trạng thái lượt local: **KHONG_DAT**; phạm vi/giới hạn xem [báo cáo đo local ngày 06/12/2026](reports/2026-12-06-local-01/README.md). |
+| Hiện trạng hỗ trợ | EVD-14 trong [đánh giá source](implementation-status.md). Trạng thái Run 02: **CHUA_DU_DIEU_KIEN** (`0` lỗi axe serious/critical trên 20/20 tổ hợp Chromium; còn thiếu kiểm thủ công bàn phím/screen reader); xem [báo cáo Run 02](reports/2026-12-07-local-02/README.md). |
 | Kịch bản kiểm chứng | [TC-NFR-018](verification-plan.md#tc-nfr-018) |
 
 ### NFR-019
@@ -384,7 +384,7 @@ Các luồng cốt lõi phải hoạt động nhất quán trên ma trận trìn
 | Phương pháp đo và bằng chứng | Chạy cùng fixture và case trên từng cặp trình duyệt/viewport, đối chiếu API network và ảnh bằng chứng; môi trường chưa kiểm phải ghi chưa đánh giá. |
 | Hướng đáp ứng | Giữ layout linh hoạt, kiểm form/ngày/tiền, route guard và cookie cross-browser theo cấu hình thực; duy trì regression cho các luồng chính. |
 | Truy vết | UC-001, UC-014–019, UC-029, UC-038, UC-052. |
-| Hiện trạng hỗ trợ | EVD-14 trong [đánh giá source](implementation-status.md). Trạng thái lượt local: **KHONG_DAT**; phạm vi/giới hạn xem [báo cáo đo local ngày 06/12/2026](reports/2026-12-06-local-01/README.md). |
+| Hiện trạng hỗ trợ | EVD-14 trong [đánh giá source](implementation-status.md). Trạng thái Run 02: **CHUA_DU_DIEU_KIEN** (`0` tràn ngang trên 21/21 case Chromium 360/390/768/1366 px; còn thiếu Edge/Firefox/thiết bị thật và zoom 200%); xem [báo cáo Run 02](reports/2026-12-07-local-02/README.md). |
 | Kịch bản kiểm chứng | [TC-NFR-019](verification-plan.md#tc-nfr-019) |
 
 ### NFR-020

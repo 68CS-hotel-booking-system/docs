@@ -1,0 +1,589 @@
+{
+  "startedAt": "2026-12-06T15:38:28.879Z",
+  "base": "http://127.0.0.1:15174",
+  "backend": "fresh run-02 backend :18085",
+  "axeVersion": "4.14.1",
+  "engines": [
+    {
+      "channel": "chromium",
+      "version": "153.0.8010.12"
+    }
+  ],
+  "cases": [
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 6
+          }
+        ],
+        "passes": 29
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 5
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 360,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 6
+          }
+        ],
+        "passes": 24
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 5
+          }
+        ],
+        "passes": 29
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 4
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 6
+          }
+        ],
+        "passes": 24
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 5
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 4
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ],
+        "passes": 23
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "login",
+      "path": "/login",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "forgot-password",
+      "path": "/forgot-password",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [],
+        "passes": 28
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "search",
+      "path": "/explore",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": 8
+          }
+        ],
+        "passes": 27
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "page": "hotel",
+      "path": "/stays/20000000-0000-4000-8000-000000000001?checkIn=2026-12-20&checkOut=2026-12-22&adults=2&children=0",
+      "status": 200,
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ],
+        "passes": 25
+      },
+      "runtimeErrors": [],
+      "layout": {
+        "innerWidth": 1366,
+        "scrollWidth": 1366,
+        "horizontalOverflow": false
+      },
+      "seriousCritical": 0,
+      "pass": true
+    },
+    {
+      "channel": "chromium",
+      "page": "login-functional",
+      "path": "/login -> /my-bookings",
+      "pass": true,
+      "finalPath": "/my-bookings"
+    }
+  ],
+  "finishedAt": "2026-12-06T15:39:14.499Z"
+}
