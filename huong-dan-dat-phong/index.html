@@ -1,0 +1,781 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hướng dẫn đặt phòng khách sạn trên StayHub — từng bước</title>
+<meta name="description" content="Hướng dẫn đặt phòng khách sạn trực tuyến trên StayHub (hotelbooking.id.vn): chọn điểm đến, ngày, khách, hạng phòng, áp mã giảm giá và thanh toán VNPay. Kèm ảnh chụp từng bước." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --red: #c8102e;
+    --red-dark: #9c0b23;
+    --red-soft: #fdf1f3;
+    --ink: #17181c;
+    --muted: #626873;
+    --line: #e6e3de;
+    --paper: #ffffff;
+    --bg: #f4f1ec;
+    --green: #1b7a4a;
+    --radius: 14px;
+    --shadow: 0 18px 50px rgb(23 24 28 / 9%);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 8% 0%, #fff7f4 0, transparent 34rem),
+      radial-gradient(circle at 96% 12rem, #f9ece7 0, transparent 28rem),
+      var(--bg);
+    color: var(--ink);
+    font-family: Inter, "Be Vietnam Pro", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--red-dark); }
+  a:hover { color: var(--red); }
+  h1, h2, h3, .brand, .eyebrow, .step-number, .toc-title {
+    font-family: "Be Vietnam Pro", Inter, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .topbar {
+    background: rgb(255 255 255 / 86%);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-size: 21px;
+  }
+  .brand svg { color: var(--red); flex: none; }
+  .brand small {
+    display: block;
+    font-family: Inter, sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin-top: -2px;
+  }
+  .topbar-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 999px;
+    padding: 9px 16px;
+    white-space: nowrap;
+  }
+
+  .shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 28px 72px;
+  }
+  .article {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .article-head {
+    padding: 46px 54px 34px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #fff 0%, #fffbf9 100%);
+  }
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .breadcrumb a { color: var(--muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--red); }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red-soft);
+    color: var(--red-dark);
+    border: 1px solid #f2cfd6;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(32px, 4.6vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    margin: 0 0 16px;
+    font-weight: 800;
+    max-width: 820px;
+  }
+  .lede {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #3e434c;
+    max-width: 800px;
+    margin: 0 0 26px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+  }
+  .meta span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: #b9b2aa; display: inline-block; }
+
+  .content { padding: 38px 54px 54px; }
+  .lead-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 34px;
+  }
+  .callout {
+    background: var(--red-soft);
+    border: 1px solid #f1d3d9;
+    border-left: 4px solid var(--red);
+    border-radius: 12px;
+    padding: 18px 20px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #4a3035;
+  }
+  .callout strong { color: var(--red-dark); }
+  .callout h3 { margin: 0 0 8px; font-size: 15px; color: var(--red-dark); }
+  .callout ul { margin: 0; padding-left: 18px; }
+  .callout li + li { margin-top: 6px; }
+  .soft-card {
+    background: #fbfaf7;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    font-size: 14.5px;
+    color: #4b5059;
+  }
+  .soft-card h3 { margin: 0 0 10px; font-size: 15px; color: var(--ink); }
+  .soft-card ol { margin: 0; padding-left: 20px; }
+  .soft-card li + li { margin-top: 6px; }
+
+  .toc {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin: 0 0 44px;
+    background: #fcfbf9;
+  }
+  .toc-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 28px;
+  }
+  .toc li { counter-increment: toc; }
+  .toc a {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    text-decoration: none;
+    color: #2b2e34;
+    font-size: 14.5px;
+    padding: 5px 0;
+  }
+  .toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+    min-width: 22px;
+  }
+  .toc a:hover { color: var(--red-dark); }
+
+  .figure {
+    margin: 26px 0 0;
+  }
+  .figure-frame {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #f6f4f1;
+    box-shadow: 0 10px 26px rgb(23 24 28 / 7%);
+  }
+  .figure-frame img { display: block; width: 100%; height: auto; }
+  .figure figcaption {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 9px;
+    line-height: 1.5;
+  }
+  .figure figcaption strong { color: #373b42; }
+  .figure-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 26px;
+  }
+  .figure-pair .figure { margin-top: 0; }
+
+  .step {
+    padding: 34px 0 38px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+  .step:first-of-type { border-top: 0; padding-top: 6px; }
+  .step-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .step-number {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--red);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 6px 14px rgb(200 16 46 / 22%);
+  }
+  .step h2 {
+    margin: 2px 0 0;
+    font-size: clamp(21px, 2.5vw, 25px);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .step-body { padding-left: 58px; }
+  .step-body p { margin: 0 0 12px; color: #3f444c; }
+  .step-body p:last-child { margin-bottom: 0; }
+  .step-body ul, .step-body ol { margin: 0 0 14px; padding-left: 20px; color: #3f444c; }
+  .step-body li + li { margin-top: 5px; }
+  .step-body strong { color: var(--ink); }
+  .tip {
+    margin: 18px 0 0;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: #f7f6f2;
+    border: 1px dashed #d9d4cc;
+    font-size: 14px;
+    color: #4b5059;
+    line-height: 1.55;
+  }
+  .tip b { color: var(--ink); }
+  .tip.warn { background: #fff8ec; border-color: #eedcb9; }
+  .tip.warn b { color: #8a5a12; }
+  .tip.ok { background: #f1f8f4; border-color: #cfe7d9; }
+  .tip.ok b { color: var(--green); }
+
+  .split-note {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .split-note .tip { margin: 0; }
+
+  .faq {
+    margin-top: 48px;
+    padding-top: 34px;
+    border-top: 1px solid var(--line);
+  }
+  .faq h2 {
+    font-size: 26px;
+    letter-spacing: -0.025em;
+    margin: 0 0 18px;
+  }
+  .faq details {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fcfbf9;
+    padding: 0 18px;
+    margin-bottom: 10px;
+  }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 15px 0;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--red); font-size: 20px; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { margin: 0 0 15px; font-size: 14.5px; color: #4b5059; }
+
+  .article-footer {
+    padding: 26px 54px 34px;
+    border-top: 1px solid var(--line);
+    background: #fcfbf9;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .article-footer strong { color: var(--ink); }
+  .article-footer a { text-decoration: none; font-weight: 600; }
+
+  .screen-only { display: block; }
+
+  @media (max-width: 820px) {
+    .shell { padding: 20px 12px 40px; }
+    .article-head { padding: 30px 24px 24px; }
+    .content { padding: 26px 22px 36px; }
+    .article-footer { padding: 22px 24px 28px; }
+    .lead-grid, .figure-pair, .split-note { grid-template-columns: 1fr; }
+    .toc ol { grid-template-columns: 1fr; }
+    .step-body { padding-left: 0; }
+    .step-head { gap: 12px; }
+    .step-number { width: 36px; height: 36px; font-size: 14px; }
+    .step { padding: 26px 0 30px; }
+  }
+
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .topbar, .screen-only { display: none !important; }
+    .shell { max-width: none; padding: 0; }
+    .article { border: 0; border-radius: 0; box-shadow: none; }
+    .article-head, .content, .article-footer { padding-left: 0; padding-right: 0; }
+    .step { break-inside: avoid; page-break-inside: avoid; }
+    .figure { break-inside: avoid; page-break-inside: avoid; }
+    .faq details { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar screen-only">
+  <div class="topbar-inner">
+    <a class="brand" href="https://hotelbooking.id.vn/" target="_blank" rel="noreferrer">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+      <span>StayHub<small>CHỖ NGHỈ &amp; TRẢI NGHIỆM</small></span>
+    </a>
+    <a class="topbar-link" href="https://hotelbooking.id.vn/" target="_blank" rel="noreferrer">hotelbooking.id.vn ↗</a>
+  </div>
+</header>
+
+<div class="shell">
+  <article class="article">
+    <header class="article-head">
+      <nav class="breadcrumb" aria-label="Đường dẫn">
+        <a href="https://hotelbooking.id.vn/">Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <span>Hướng dẫn đặt phòng</span>
+      </nav>
+      <div class="eyebrow">Hướng dẫn từng bước</div>
+      <h1>Đặt phòng khách sạn online trên StayHub</h1>
+      <p class="lede">Chỉ với vài thao tác, bạn có thể tự chọn điểm đến, ngày lưu trú, số khách và hạng phòng phù hợp; áp mã ưu đãi nếu có rồi thanh toán trực tuyến qua VNPay. Bài viết đi kèm ảnh chụp trực tiếp từng bước trên website <strong>hotelbooking.id.vn</strong>.</p>
+      <div class="meta">
+        <span>Cập nhật: 08/12/2026</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Ảnh chụp trên hotelbooking.id.vn</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Áp dụng cho khách đặt phòng lẻ</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="lead-grid">
+        <div class="callout">
+          <h3>Trước khi bắt đầu</h3>
+          <ul>
+            <li>Bạn cần một <strong>tài khoản StayHub đã xác minh email</strong>. Nếu chưa có, bấm <strong>Đăng ký</strong> ngay trên trang đăng nhập và làm theo email xác minh.</li>
+            <li>Chuẩn bị sẵn <strong>họ tên, email và số điện thoại</strong> của người sẽ nhận phòng.</li>
+            <li>Nếu thanh toán online, chuẩn bị <strong>ứng dụng ngân hàng/thẻ</strong> hỗ trợ VNPay.</li>
+          </ul>
+        </div>
+        <div class="soft-card">
+          <h3>Luồng đặt phòng trong 1 phút</h3>
+          <ol>
+            <li>Chọn điểm đến, ngày và số khách.</li>
+            <li>Chọn khách sạn và hạng phòng.</li>
+            <li>Kiểm tra thông tin, áp mã giảm giá.</li>
+            <li>Xác nhận đơn và thanh toán VNPay.</li>
+            <li>Theo dõi đơn trong “Đặt phòng của tôi”.</li>
+          </ol>
+        </div>
+      </div>
+
+      <figure class="figure">
+        <div class="figure-frame">
+          <img src="images/01-trang-chu.jpg" width="1137" height="851" alt="Trang chủ StayHub với ô tìm kiếm điểm đến, ngày lưu trú và số khách" />
+        </div>
+        <figcaption><strong>Trang chủ StayHub.</strong> Ô tìm kiếm nằm ngay dưới khung giới thiệu; phía dưới là danh sách chỗ nghỉ và các thành phố phổ biến.</figcaption>
+      </figure>
+
+      <div class="toc">
+        <p class="toc-title">Nội dung hướng dẫn</p>
+        <ol>
+          <li><a href="#buoc-1">Chọn điểm đến</a></li>
+          <li><a href="#buoc-2">Chọn ngày nhận, trả phòng</a></li>
+          <li><a href="#buoc-3">Chọn số khách</a></li>
+          <li><a href="#buoc-4">Tìm kiếm chỗ nghỉ</a></li>
+          <li><a href="#buoc-5">Chọn khách sạn</a></li>
+          <li><a href="#buoc-6">Chọn hạng phòng</a></li>
+          <li><a href="#buoc-7">Kiểm tra và bấm Đặt phòng</a></li>
+          <li><a href="#buoc-8">Xác nhận thông tin đặt phòng</a></li>
+          <li><a href="#buoc-9">Áp dụng mã giảm giá</a></li>
+          <li><a href="#buoc-10">Xác nhận tạo đơn</a></li>
+          <li><a href="#buoc-11">Thanh toán qua VNPay</a></li>
+          <li><a href="#buoc-12">Theo dõi đơn đặt phòng</a></li>
+        </ol>
+      </div>
+
+      <section class="step" id="buoc-1">
+        <div class="step-head">
+          <span class="step-number">1</span>
+          <h2>Chọn điểm đến</h2>
+        </div>
+        <div class="step-body">
+          <p>Tại ô <strong>Điểm đến</strong> trên trang chủ, bấm vào ô hoặc gõ tên thành phố bạn muốn đến. Danh sách gợi ý sẽ hiện ra; bấm chọn thành phố phù hợp.</p>
+          <ul>
+            <li>Gõ không dấu vẫn tìm được, ví dụ “ha noi”, “da nang”.</li>
+            <li>Nếu muốn xem tất cả chỗ nghỉ, bỏ trống ô điểm đến.</li>
+          </ul>
+          <figure class="figure">
+            <div class="figure-frame">
+              <img src="images/02-chon-diem-den.jpg" width="1137" height="851" alt="Ô chọn điểm đến mở ra, gõ Hà Nội và chọn thành phố gợi ý" loading="lazy" />
+            </div>
+            <figcaption><strong>Chọn “Hà Nội”</strong> từ danh sách gợi ý. Ô tìm kiếm sẽ hiển thị thành phố đã chọn.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="step" id="buoc-2">
+        <div class="step-head">
+          <span class="step-number">2</span>
+          <h2>Chọn ngày nhận, trả phòng</h2>
+        </div>
+        <div class="step-body">
+          <p>Bấm ô <strong>Nhận phòng · Trả phòng</strong>. Trong bảng lịch, bấm lần lượt ngày nhận phòng và ngày trả phòng. Hệ thống hiển thị số đêm và tổng tiền tạm tính ngay khi chọn.</p>
+          <ul>
+            <li>Một lần đặt tối đa <strong>30 đêm</strong>.</li>
+            <li>Ngày trong quá khứ sẽ bị khóa; bấm mũi tên để chuyển tháng.</li>
+            <li>Bấm <strong>Xóa ngày</strong> nếu muốn chọn lại từ đầu.</li>
+          </ul>
+          <figure class="figure">
+            <div class="figure-frame">
+              <img src="images/03-chon-ngay.jpg" width="1137" height="851" alt="Bảng chọn ngày lưu trú với ngày nhận 22/12/2026 và trả 24/12/2026, tổng 2 đêm" loading="lazy" />
+            </div>
+            <figcaption><strong>Ví dụ:</strong> nhận phòng 22/12/2026, trả phòng 24/12/2026 — 2 đêm. Bấm <strong>Đóng</strong> để quay lại ô tìm kiếm.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="step" id="buoc-3">
+        <div class="step-head">
+          <span class="step-number">3</span>
+          <h2>Chọn số khách</h2>
+        </div>
+        <div class="step-body">
+          <p>Bấm ô <strong>Khách</strong>, dùng nút <strong>+ / −</strong> để chọn số người lớn và trẻ em. Sau đó bấm <strong>Đóng</strong>.</p>
+          <ul>
+            <li>Người lớn: từ 13 tuổi; trẻ em: 2–12 tuổi.</li>
+            <li>Số khách phải phù hợp với sức chứa hạng phòng bạn chọn ở bước sau.</li>
+            <li>Với tìm kiếm trên trang chủ, mỗi đơn tạm tính cho <strong>một phòng</strong>, tối đa 50 khách.</li>
+          </ul>
+          <figure class="figure">
+            <div class="figure-frame">
+              <img src="images/04-chon-khach.jpg" width="1137" height="851" alt="Bảng chọn số khách với 2 người lớn và 0 trẻ em" loading="lazy" />
+            </div>
+            <figcaption><strong>2 người lớn, 0 trẻ em.</strong> Số khách đã chọn hiển thị ngay trên ô tìm kiếm.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="step" id="buoc-4">
+        <div class="step-head">
+          <span class="step-number">4</span>
+          <h2>Tìm kiếm chỗ nghỉ</h2>
+        </div>
+        <div class="step-body">
+          <p>Bấm nút <strong>Tìm kiếm</strong>. Website chuyển sang trang kết quả, chỉ hiển thị những chỗ nghỉ còn phù hợp với điểm đến, ngày và số khách bạn đã chọn.</p>
+          <ul>
+            <li>Dùng <strong>Sắp xếp</strong> để đổi thứ tự (tên, giá…).</li>
+            <li>Dùng <strong>Bộ lọc</strong> để thu hẹp theo giá, số sao, tiện ích.</li>
+            <li>Giá hiển thị là giá mỗi đêm và tổng tạm tính cho số đêm đã chọn.</li>
+          </ul>
+          <figure class="figure">
+            <div class="figure-frame">
+              <img src="images/05-ket-qua-tim-kiem.jpg" width="1137" height="1080" alt="Trang kết quả tìm kiếm chỗ nghỉ tại Hà Nội với 7 chỗ nghỉ phù hợp" loading="lazy" />
+            </div>
+            <figcaption><strong>Kết quả tại Hà Nội:</strong> 7 chỗ nghỉ phù hợp. Mỗi thẻ hiển thị ảnh, số sao, địa chỉ, giá/đêm và tổng tiền cho kỳ lưu trú.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="step" id="buoc-5">
+        <div class="step-head">
+          <span class="step-number">5</span>
+          <h2>Chọn khách sạn</h2>
+        </div>
+        <div class="step-body">
+          <p>Bấm vào tên hoặc ảnh của khách sạn để xem chi tiết: ảnh, giới thiệu, tiện ích, hạng phòng, đánh giá, chính sách và vị trí.</p>
+          <p>Kéo xuống phần <strong>Hạng phòng</strong> để xem các lựa chọn còn trống. Nếu khách sạn có nhiều hạng phòng, so sánh diện tích, sức chứa và quyền lợi đi kèm trước khi chọn.</p>
+          <figure class="figure">
+            <div class="figure-frame">
+              <img src="images/06-chi-tiet-khach-san.jpg" width="1137" height="851" alt="Trang chi tiết khách sạn La Siesta Hoàn Kiếm Boutique với ảnh, đánh giá và các tab thông tin" loading="lazy" />
+            </div>
+            <figcaption><strong>Trang chi tiết khách sạn.</strong> Các tab <em>Giới thiệu, Tiện ích, Hạng phòng, Đánh giá, Chính sách &amp; Vị trí</em> giúp kiểm tra thông tin trước khi đặt.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="step" id="buoc-6">
+        <div class="step-head">
+          <span class="step-number">6</span>
+          <h2>Chọn hạng phòng</h2>
+        </div>
+        <div class="step-body">
+          <p>Ở mỗi hạng phòng, kiểm tra <strong>sức chứa</strong>, tiện nghi, <strong>giá mỗi đêm</strong> và dòng <strong>tổng tiền cho số đêm</strong>. Bấm <strong>Chọn phòng</strong> ở hạng phòng bạn muốn.</p>
+          <ul>
+            <li>Dòng màu xanh cho biết số phòng còn trống.</li>
+            <li>Giá có thể thay đổi theo ngày; giá cuối cùng luôn được hệ thống kiểm tra lại ở bước xác nhận.</li>
+          </ul>
+          <figure class="figure">
+            <div class="figure-frame">
+              <img src="images/07-chon-hang-phong.jpg" width="1137" height="851" alt="Danh sách hạng phòng với giá mỗi đêm, tổng tiền và nút Chọn phòng" loading="lazy" />
+            </div>
+            <figcaption><strong>Chọn hạng phòng.</strong> Ví dụ hạng <em>Deluxe Phố Cổ</em>: 1.450.000 ₫/đêm, tạm tính 2.900.000 ₫ cho 2 đêm.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="step" id="buoc-7">
+        <div class="step-head">
+          <span class="step-number">7</span>
+          <h2>Kiểm tra lựa chọn và bấm Đặt phòng</h2>
+        </div>
+        <div class="step-body">
+          <p>Khung xác nhận hiện ra từ cuối trang, tóm tắt <strong>ngày nhận/trả phòng, số khách, hạng phòng</strong> và tổng tiền. Kiểm tra lại một lần rồi bấm <strong>Đặt phòng</strong>.</p>
+          <p>Nếu chưa đăng nhập, hệ thống sẽ chuyển bạn đến trang đăng nhập trước khi tiếp tục. Tài khoản phải được xác minh email.</p>
+          <figure class="figure">
+            <div class="figure-frame">
+              <img src="images/08-xac-nhan-lua-chon.jpg" width="1137" height="851" alt="Khung xác nhận lựa chọn phòng với ngày, khách, hạng phòng, giá và nút Đặt phòng" loading="lazy" />
+            </div>
+            <figcaption><strong>Kiểm tra lần cuối.</strong> Bấm <strong>Đặt phòng</strong> để sang bước nhập/xác nhận thông tin. Hệ thống chưa trừ tiền ở bước này.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-frame">
+              <img src="images/00-dang-nhap.jpg" width="1137" height="851" alt="Hộp thoại đăng nhập StayHub với email, mật khẩu, ghi nhớ đăng nhập và đăng nhập bằng Google" loading="lazy" />
+            </div>
+            <figcaption>Nếu chưa đăng nhập, bạn sẽ thấy hộp thoại này. Có thể đăng nhập bằng email hoặc Google; tài khoản phải xác minh email trước khi đặt phòng.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="step" id="buoc-8">
+        <div class="step-head">
+          <span class="step-number">8</span>
+          <h2>Xác nhận thông tin đặt phòng</h2>
+        </div>
+        <div class="step-body">
+          <p>Trang <strong>Xác nhận đặt phòng</strong> (bước 2/3) cho phép rà lại toàn bộ chuyến đi và thông tin người nhận phòng trước khi tạo đơn.</p>
+          <ul>
+            <li><strong>Chuyến đi của bạn:</strong> ngày lưu trú, số khách, hạng phòng. Bấm <strong>Chỉnh sửa</strong> nếu muốn đổi.</li>
+            <li><strong>Người nhận phòng:</strong> họ tên, email, số điện thoại. Tích <em>“Người nhận phòng khác với người đặt”</em> nếu đặt hộ người khác.</li>
+            <li><strong>Chính sách:</strong> giờ nhận/trả phòng, hạn hủy miễn phí, mức hoàn tiền.</li>
+          </ul>
+          <div class="split-note">
+            <div class="tip ok"><b>Mẹo:</b> kiểm tra kỹ email và số điện thoại — đây là kênh khách sạn liên hệ khi nhận phòng.</div>
+            <div class="tip"><b>Lưu ý:</b> chính sách hủy và mốc hoàn tiền hiển thị ngay trên trang này; hãy đọc trước khi thanh toán.</div>
+          </div>
+          <div class="figure-pair">
+            <figure class="figure">
+              <div class="figure-frame">
+                <img src="images/09-xac-nhan-thong-tin.jpg" width="1137" height="851" alt="Đầu trang Xác nhận đặt phòng với các bước Chọn phòng, Thông tin, Thanh toán và thông tin chuyến đi" loading="lazy" />
+              </div>
+              <figcaption>Thanh tiến trình cho biết bạn đang ở bước <strong>Thông tin</strong>.</figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-frame">
+                <img src="images/09b-thong-tin-nguoi-nhan.jpg" width="1137" height="851" alt="Form thông tin người nhận phòng gồm họ tên, email, số điện thoại và chính sách nhận trả phòng" loading="lazy" />
+              </div>
+              <figcaption>Thông tin người nhận phòng được điền sẵn từ tài khoản; có thể sửa nếu đặt hộ.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="buoc-9">
+        <div class="step-head">
+          <span class="step-number">9</span>
+          <h2>Áp dụng mã giảm giá (nếu có)</h2>
+        </div>
+        <div class="step-body">
+          <p>Kéo xuống phần <strong>Mã giảm giá</strong>. Nhập mã ưu đãi của khách sạn rồi bấm <strong>Áp dụng</strong>, hoặc chọn một mã gợi ý đang hiển thị. Tổng tiền sẽ được cập nhật ngay.</p>
+          <ul>
+            <li>Hệ thống chỉ hiện các mã phù hợp với đơn của bạn.</li>
+            <li>Mỗi đơn thường chỉ áp dụng một mã; bấm <strong>Bỏ mã</strong> nếu muốn đổi mã khác.</li>
+            <li>Kiểm tra điều kiện: giá trị đơn tối thiểu, hạn sử dụng, mức giảm tối đa.</li>
+          </ul>
+          <figure class="figure">
+            <div class="figure-frame">
+              <img src="images/10-ma-giam-gia.jpg" width="1137" height="851" alt="Mục mã giảm giá đã áp dụng mã HN0115, giảm 435.000 đồng, tổng còn 2.465.000 đồng" loading="lazy" />
+            </div>
+            <figcaption><strong>Ví dụ:</strong> mã <em>HN0115</em> giảm 435.000 ₫; tổng cần thanh toán cập nhật từ 2.900.000 ₫ xuống <strong>2.465.000 ₫</strong>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="step" id="buoc-10">
+        <div class="step-head">
+          <span class="step-number">10</span>
+          <h2>Xác nhận tạo đơn</h2>
+        </div>
+        <div class="step-body">
+          <p>Bấm <strong>Xác nhận đặt phòng</strong> ở cuối trang. Hệ thống tạo đơn ở trạng thái <strong>Chờ thanh toán</strong> và giữ phòng cho bạn trong thời gian đếm ngược (ví dụ 15 phút).</p>
+          <p>Sang trang <strong>Hoàn tất thanh toán</strong>, bạn sẽ thấy mã đơn, hạn thanh toán, tóm tắt giá và các phương thức thanh toán.</p>
+          <div class="tip warn"><b>Quan trọng:</b> đơn chưa thanh toán sẽ <strong>tự hủy khi hết hạn</strong> và nhả phòng. Hãy hoàn tất thanh toán trước đồng hồ đếm ngược.</div>
+          <figure class="figure">
+            <div class="figure-frame">
+              <img src="images/11-hoan-tat-thanh-toan.jpg" width="1137" height="851" alt="Trang Hoàn tất thanh toán với mã đơn, hạn thanh toán, tiền phòng, giảm giá và tổng tiền" loading="lazy" />
+            </div>
+            <figcaption>Trang <strong>Hoàn tất thanh toán</strong>: mã đơn, đếm ngược giữ phòng, chi tiết giá và tổng tiền.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="step" id="buoc-11">
+        <div class="step-head">
+          <span class="step-number">11</span>
+          <h2>Thanh toán qua VNPay</h2>
+        </div>
+        <div class="step-body">
+          <p>Chọn phương thức <strong>VNPay</strong> rồi bấm <strong>Thanh toán</strong>. Website chuyển bạn sang cổng thanh toán VNPay. Tại đây, chọn hình thức phù hợp:</p>
+          <ul>
+            <li><strong>App ngân hàng / ví điện tử</strong> — quét mã VNPay QR.</li>
+            <li><strong>Thẻ nội địa / tài khoản ngân hàng</strong> — nhập thông tin thẻ theo hướng dẫn.</li>
+            <li><strong>Thẻ thanh toán quốc tế</strong> hoặc <strong>App VNPay</strong>.</li>
+          </ul>
+          <p>Sau khi hoàn tất, VNPay chuyển bạn quay lại StayHub và trạng thái đơn được cập nhật.</p>
+          <div class="tip warn"><b>Bảo mật:</b> chỉ thanh toán trên cổng VNPay mở từ StayHub. Không chia sẻ mã OTP, mật khẩu ngân hàng hay thông tin thẻ cho bất kỳ ai.</div>
+          <div class="figure-pair">
+            <figure class="figure">
+              <div class="figure-frame">
+                <img src="images/12-thanh-toan-vnpay.jpg" width="1137" height="851" alt="Chọn VNPay và nút Thanh toán 2.465.000 đồng trên trang Hoàn tất thanh toán" loading="lazy" />
+              </div>
+              <figcaption>Chọn <strong>VNPay</strong> và bấm <strong>Thanh toán</strong>.</figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-frame">
+                <img src="images/13-cong-vnpay.jpg" width="1118" height="851" alt="Trang chọn phương thức thanh toán của VNPay sandbox" loading="lazy" />
+              </div>
+              <figcaption>Cổng VNPay: chọn phương thức thanh toán và làm theo hướng dẫn.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="buoc-12">
+        <div class="step-head">
+          <span class="step-number">12</span>
+          <h2>Theo dõi đơn đặt phòng</h2>
+        </div>
+        <div class="step-body">
+          <p>Vào mục <strong>Đặt phòng của tôi</strong> (trong menu tài khoản) để xem toàn bộ đơn: trạng thái, mã đơn, ngày lưu trú, khách sạn, tổng tiền. Từ đây bạn có thể mở chi tiết, hủy đặt phòng hoặc liên hệ hỗ trợ.</p>
+          <ul>
+            <li>Tab <strong>Sắp tới</strong> gồm các đơn chưa hoàn tất kỳ lưu trú, kể cả đơn <em>Chờ thanh toán</em>.</li>
+            <li>Tab <strong>Đã hoàn thành</strong> và <strong>Đã hủy</strong> lưu lịch sử đơn.</li>
+            <li>Bấm <strong>Xem chi tiết</strong> để xem lại thông tin, hoặc <strong>Hủy đặt phòng</strong> nếu cần (theo chính sách hủy).</li>
+          </ul>
+          <figure class="figure">
+            <div class="figure-frame">
+              <img src="images/14-dat-phong-cua-toi.jpg" width="1137" height="851" alt="Trang Đặt phòng của tôi hiển thị đơn La Siesta Hoàn Kiếm Boutique ở trạng thái Chờ thanh toán" loading="lazy" />
+            </div>
+            <figcaption><strong>Đặt phòng của tôi.</strong> Đơn vừa tạo hiển thị ở tab <em>Sắp tới</em> với trạng thái <em>Chờ thanh toán</em>; đơn đã thanh toán sẽ chuyển sang <em>Đã xác nhận</em>.</figcaption>
+          </figure>
+          <div class="tip ok"><b>Hoàn tất!</b> Bạn đã đi hết luồng đặt phòng. Lưu lại <strong>mã đơn</strong> để tra cứu nhanh khi cần hỗ trợ.</div>
+        </div>
+      </section>
+
+      <section class="faq">
+        <h2>Câu hỏi thường gặp</h2>
+        <details>
+          <summary>Chưa đăng nhập có đặt phòng được không?</summary>
+          <p>Bạn có thể tìm kiếm và xem phòng, nhưng cần đăng nhập bằng tài khoản đã xác minh email ở bước xác nhận đặt phòng. Nếu chưa có tài khoản, bấm <strong>Đăng ký</strong> trên trang đăng nhập.</p>
+        </details>
+        <details>
+          <summary>Đơn được giữ phòng trong bao lâu?</summary>
+          <p>Thời gian giữ phòng hiển thị bằng đồng hồ đếm ngược trên trang <strong>Hoàn tất thanh toán</strong> (ví dụ 15 phút). Quá hạn, đơn tự chuyển sang trạng thái hết hạn và phòng được nhả ra.</p>
+        </details>
+        <details>
+          <summary>Có thể đặt phòng cho người khác không?</summary>
+          <p>Có. Ở trang xác nhận đặt phòng, tích <strong>“Người nhận phòng khác với người đặt”</strong> rồi nhập họ tên, email và số điện thoại của người nhận phòng. Thông tin này chỉ áp dụng cho đơn, không thay đổi hồ sơ tài khoản.</p>
+        </details>
+        <details>
+          <summary>Hủy đơn và hoàn tiền như thế nào?</summary>
+          <p>Vào <strong>Đặt phòng của tôi</strong>, mở đơn và chọn <strong>Hủy đặt phòng</strong>. Mức hoàn tiền phụ thuộc chính sách hủy của khách sạn và thời điểm hủy, được hiển thị rõ ở bước xác nhận. Tiền hoàn (nếu có) về tài khoản/thẻ VNPay đã thanh toán ban đầu.</p>
+        </details>
+        <details>
+          <summary>Không thấy email xác minh tài khoản?</summary>
+          <p>Kiểm tra thư mục Spam/Quảng cáo và đảm bảo nhập đúng địa chỉ email. Nếu vẫn không thấy, dùng chức năng gửi lại email xác minh (nếu có) hoặc liên hệ bộ phận hỗ trợ của StayHub.</p>
+        </details>
+      </section>
+    </div>
+
+    <footer class="article-footer">
+      <div><strong>StayHub</strong> — Chỗ nghỉ &amp; trải nghiệm · <a href="https://hotelbooking.id.vn/" target="_blank" rel="noreferrer">hotelbooking.id.vn</a></div>
+      <div>Ảnh chụp minh họa ngày 08/12/2026 bằng tài khoản test. Giá, tình trạng phòng và giao diện có thể thay đổi theo thời điểm.</div>
+    </footer>
+  </article>
+</div>
+
+</body>
+</html>
